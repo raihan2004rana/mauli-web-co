@@ -4,9 +4,7 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Project } from '@/lib/types';
-import { Badge } from '@/components/ui/Badge';
-import { Button } from '@/components/ui/Button';
-import { Search, Sparkles, ArrowUpRight, ExternalLink, Filter, Layers } from 'lucide-react';
+import { Search, ArrowUpRight, Sparkles, Filter } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 export default function PortfolioPage() {
@@ -29,7 +27,6 @@ export default function PortfolioPage() {
   useEffect(() => {
     async function loadProjects() {
       try {
-        // Fetch all projects (including draft placeholders for initial showcase)
         const res = await fetch('/api/portfolio?status=all&admin=true');
         const data = await res.json();
         if (data.projects) {
@@ -45,7 +42,6 @@ export default function PortfolioPage() {
   }, []);
 
   const filteredProjects = projects.filter((project) => {
-    // 1. Filter Tab matching
     let matchesTab = true;
     if (activeFilter === 'Custom Development') {
       matchesTab = project.platform === 'Custom';
@@ -57,7 +53,6 @@ export default function PortfolioPage() {
       matchesTab = project.category === activeFilter;
     }
 
-    // 2. Search Query matching
     let matchesSearch = true;
     if (searchQuery.trim() !== '') {
       const q = searchQuery.toLowerCase();
@@ -72,175 +67,150 @@ export default function PortfolioPage() {
   });
 
   return (
-    <div className="pt-28 pb-24 bg-lightBg min-h-screen">
-      {/* Header */}
-      <section className="bg-navy text-white py-16 mb-12 relative overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center max-w-3xl space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 text-sky text-xs font-bold uppercase tracking-wider border border-white/10">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>Curated Agency Showcase</span>
+    <div className="pt-36 pb-32 bg-ink text-white min-h-screen relative overflow-hidden">
+      
+      {/* Background Blueprint Grid */}
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff08_1px,transparent_1px),linear-gradient(to_bottom,#ffffff08_1px,transparent_1px)] bg-[size:4rem_4rem] pointer-events-none" />
+
+      <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-12 relative z-10 space-y-16">
+        
+        {/* Editorial Header */}
+        <div className="space-y-6 max-w-4xl border-b border-white/10 pb-12">
+          <div className="flex items-center gap-3">
+            <span className="w-2.5 h-2.5 rounded-full bg-royal animate-pulse-subtle" />
+            <span className="text-xs uppercase font-mono tracking-widest text-softGrey">
+              Selected Works &bull; 2024 &ndash; 2026
+            </span>
           </div>
-          <h1 className="font-heading font-black text-4xl sm:text-5xl text-white tracking-tight">
-            Portfolio & Case Studies
+
+          <h1 className="font-heading font-black text-5xl sm:text-7xl lg:text-8xl tracking-tightest uppercase text-white leading-[0.95]">
+            A Digital <br />
+            <span className="font-serif italic font-normal text-royal lowercase tracking-normal text-6xl sm:text-8xl lg:text-9xl">
+              exhibition.
+            </span>
           </h1>
-          <p className="text-slate-300 text-base sm:text-lg leading-relaxed">
-            Discover how we apply Custom Next.js, Wix Studio, and Squarespace to create high-performing digital experiences for brands worldwide.
+
+          <p className="text-base sm:text-xl text-softGrey font-normal leading-relaxed max-w-2xl">
+            A curated showcase of bespoke digital applications, luxury e-commerce storefronts, and architectural monographs across Custom Next.js, Wix Studio, and Squarespace.
           </p>
         </div>
-      </section>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Controls: Search & Filter Tabs */}
-        <div className="space-y-6 mb-12">
+        {/* Filter Controls & Search */}
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-white/10">
           
-          {/* Search bar */}
-          <div className="relative max-w-md mx-auto sm:mx-0">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+          {/* Platform & Category Filter Pills */}
+          <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
+            {filterTabs.map((tab) => {
+              const isSelected = activeFilter === tab;
+              return (
+                <button
+                  key={tab}
+                  type="button"
+                  onClick={() => setActiveFilter(tab)}
+                  className={cn(
+                    'px-4 py-2 rounded-sm uppercase tracking-wider transition-all duration-200 font-bold border',
+                    isSelected
+                      ? 'bg-royal border-royal text-white shadow-glow-royal'
+                      : 'bg-white/5 border-white/10 text-softGrey hover:text-white hover:bg-white/10'
+                  )}
+                >
+                  {tab}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Search Box */}
+          <div className="relative w-full lg:w-72">
+            <Search className="w-4 h-4 text-softGrey absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
-              placeholder="Search by keyword, industry, or tech..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full h-11 pl-10 pr-4 rounded-xl border border-slate-200 bg-white text-sm text-navy placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-royal/30 focus:border-royal shadow-sm"
+              placeholder="Filter by keyword or stack..."
+              className="w-full h-10 pl-10 pr-4 rounded-sm bg-white/5 border border-white/10 text-xs font-mono text-white placeholder:text-softGrey focus:outline-none focus:border-royal transition-colors"
             />
           </div>
 
-          {/* Filter Pills */}
-          <div className="flex flex-wrap items-center gap-2">
-            {filterTabs.map((tab) => (
-              <button
-                key={tab}
-                onClick={() => setActiveFilter(tab)}
-                className={cn(
-                  'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200',
-                  activeFilter === tab
-                    ? 'bg-navy text-white shadow-md shadow-navy/20'
-                    : 'bg-white text-slate-600 border border-slate-200 hover:border-slate-300 hover:text-navy hover:bg-slate-50'
-                )}
-              >
-                {tab}
-              </button>
-            ))}
-          </div>
-
         </div>
 
-        {/* Projects Grid */}
+        {/* Exhibition Projects Display */}
         {loading ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {[1, 2, 3, 4].map((i) => (
-              <div key={i} className="h-96 rounded-2xl bg-white border border-slate-200 animate-pulse" />
-            ))}
+          <div className="text-center py-24 font-mono text-xs text-softGrey animate-pulse">
+            Loading digital exhibition archive...
           </div>
-        ) : filteredProjects.length === 0 ? (
-          <div className="bg-white rounded-2xl p-12 text-center border border-slate-200 max-w-lg mx-auto space-y-4">
-            <div className="w-12 h-12 rounded-xl bg-slate-100 flex items-center justify-center mx-auto text-slate-400">
-              <Filter className="w-6 h-6" />
-            </div>
-            <h3 className="font-heading font-bold text-xl text-navy">No Matching Projects</h3>
-            <p className="text-xs text-slate-500">
-              No projects found for &ldquo;{activeFilter}&rdquo; {searchQuery && `and &ldquo;${searchQuery}&rdquo;`}. Try clearing filters or search terms.
-            </p>
-            <Button
-              onClick={() => {
-                setActiveFilter('All Projects');
-                setSearchQuery('');
-              }}
-              variant="outline"
-              size="sm"
-            >
-              Reset Filters
-            </Button>
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {filteredProjects.map((project) => (
-              <div
-                key={project.slug || project._id}
-                className="group bg-white rounded-2xl border border-surfaceBorder overflow-hidden hover:shadow-premium-hover transition-all duration-300 flex flex-col"
-              >
-                {/* Cover Image */}
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100">
+        ) : filteredProjects.length > 0 ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-16">
+            {filteredProjects.map((project, idx) => (
+              <div key={project._id || project.id || project.slug} className="group space-y-4">
+                
+                <Link href={`/portfolio/${project.slug}`} className="block relative aspect-[16/11] w-full overflow-hidden rounded-sm bg-neutral-900 border border-white/10">
                   <Image
                     src={project.coverImage}
                     alt={project.title}
                     fill
-                    className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
-                    sizes="(max-width: 768px) 100vw, 50vw"
+                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-105 opacity-90 group-hover:opacity-100"
+                    sizes="(max-width: 1024px) 100vw, 50vw"
                   />
-                  <div className="absolute top-4 left-4 flex flex-wrap gap-2 z-10">
-                    <Badge platform={project.platform} size="md" className="shadow-sm" />
-                    <span className="bg-navy/80 backdrop-blur-md text-white text-[11px] font-semibold px-2.5 py-1 rounded-full border border-white/10">
-                      {project.category}
-                    </span>
-                    {project.status === 'draft' && (
-                      <span className="bg-amber-500/90 backdrop-blur-md text-white text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">
-                        Concept Showcase
-                      </span>
-                    )}
+                  <div className="absolute top-4 left-4 bg-ink/80 backdrop-blur-md px-3 py-1 rounded-sm text-[10px] font-mono uppercase text-white tracking-wider border border-white/10">
+                    {project.platform}
                   </div>
-                </div>
-
-                {/* Details */}
-                <div className="p-7 flex-1 flex flex-col justify-between space-y-5">
-                  <div>
-                    <div className="flex items-center justify-between gap-4 mb-2">
-                      <h3 className="font-heading font-black text-2xl text-navy group-hover:text-royal transition-colors">
-                        {project.title}
-                      </h3>
-                      <span className="text-xs text-slate-400 font-medium whitespace-nowrap">
-                        {project.projectDuration}
-                      </span>
+                  {project.isPlaceholder && (
+                    <div className="absolute top-4 right-4 bg-amber-500/20 text-amber-300 border border-amber-500/30 px-2.5 py-0.5 rounded-sm text-[9px] font-mono uppercase">
+                      Concept Showcase
                     </div>
+                  )}
+                </Link>
 
-                    <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">
-                      Industry: {project.industry}
-                    </p>
-
-                    <p className="text-slate-600 text-sm leading-relaxed mb-4 line-clamp-2">
-                      {project.shortDescription}
-                    </p>
-
-                    {/* Technologies */}
-                    <div className="flex flex-wrap gap-1.5">
-                      {project.technologies.slice(0, 5).map((tech, i) => (
-                        <span
-                          key={i}
-                          className="text-[11px] bg-lightBg border border-slate-200 text-slate-600 px-2 py-0.5 rounded font-mono"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
+                <div className="space-y-2 pt-2">
+                  <div className="flex items-center justify-between text-xs font-mono text-softGrey">
+                    <span>Piece 0{idx + 1} / {project.category}</span>
+                    <span>{project.projectDuration}</span>
                   </div>
 
-                  {/* Action Link */}
-                  <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
-                    <Link
-                      href={`/portfolio/${project.slug}`}
-                      className="inline-flex items-center gap-1.5 text-sm font-bold text-royal hover:text-royal-hover group-hover:translate-x-1 transition-transform"
-                    >
-                      <span>Read Case Study</span>
-                      <ArrowUpRight className="w-4 h-4" />
+                  <h3 className="font-heading font-black text-2xl sm:text-3xl text-white tracking-tight uppercase group-hover:text-royal transition-colors flex items-center justify-between">
+                    <Link href={`/portfolio/${project.slug}`}>
+                      {project.title}
                     </Link>
-                    {project.liveUrl && (
-                      <a
-                        href={project.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-xs text-slate-400 hover:text-navy flex items-center gap-1 transition-colors"
-                      >
-                        <span>Live Site</span>
-                        <ExternalLink className="w-3.5 h-3.5" />
-                      </a>
-                    )}
+                    <ArrowUpRight className="w-5 h-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+                  </h3>
+
+                  <p className="text-xs sm:text-sm text-softGrey leading-relaxed line-clamp-2">
+                    {project.shortDescription}
+                  </p>
+
+                  <div className="flex flex-wrap gap-2 pt-2">
+                    {project.technologies.slice(0, 4).map((tech, i) => (
+                      <span key={i} className="text-[10px] font-mono px-2 py-0.5 rounded-sm bg-white/5 border border-white/10 text-softGrey">
+                        {tech}
+                      </span>
+                    ))}
                   </div>
                 </div>
+
               </div>
             ))}
           </div>
+        ) : (
+          <div className="text-center py-24 space-y-4 font-mono text-xs text-softGrey">
+            <p>No project entries match your current filter criteria.</p>
+            <button
+              type="button"
+              onClick={() => { setActiveFilter('All Projects'); setSearchQuery(''); }}
+              className="text-royal underline uppercase font-bold"
+            >
+              Reset Filters
+            </button>
+          </div>
         )}
+
+        {/* Ethical Transparency Note */}
+        <div className="p-6 rounded-sm bg-white/5 border border-white/10 max-w-2xl text-xs font-mono text-softGrey space-y-1">
+          <span className="text-royal font-bold uppercase block">[ Authenticity Standard ]</span>
+          <p className="leading-relaxed">
+            Placeholder showcase entries are clearly marked and reflect architectural design concepts. Verified client case studies replace placeholders upon live commercial deployment.
+          </p>
+        </div>
 
       </div>
     </div>

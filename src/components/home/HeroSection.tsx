@@ -1,160 +1,239 @@
-import React from 'react';
+'use client';
+
+import React, { useState } from 'react';
 import Link from 'next/link';
-import { Button } from '@/components/ui/Button';
-import { ArrowUpRight, CheckCircle2, Sparkles, Layers, ShieldCheck, Code, Globe2 } from 'lucide-react';
+import { ArrowUpRight, ArrowDown, Code2, Palette, Layout, Sparkles, Globe, Shield } from 'lucide-react';
+import { cn } from '@/lib/utils';
 
 export const HeroSection = () => {
-  return (
-    <section className="relative min-h-[92vh] flex items-center pt-32 pb-20 overflow-hidden bg-hero-mesh text-white">
-      {/* Decorative background grid and gradients */}
-      <div className="absolute inset-0 opacity-15 bg-[radial-gradient(#60A5FA_1px,transparent_1px)] [background-size:32px_32px] pointer-events-none" />
-      <div className="absolute -top-32 -left-32 w-96 h-96 bg-royal/30 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-sky/15 rounded-full blur-3xl pointer-events-none" />
+  const [activePlatformIndex, setActivePlatformIndex] = useState(0);
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+  const platformShowcases = [
+    {
+      id: 'custom',
+      number: '01',
+      name: 'Custom Next.js & TS',
+      tagline: 'Proprietary Cloud Applications & Enterprise SaaS',
+      stack: ['Next.js 14 App Router', 'TypeScript', 'MongoDB', 'Cloud APIs'],
+      speedScore: '100/100',
+      autonomy: 'Full Source Code & Git Transfer',
+      highlight: 'For complex computation, proprietary business logic, and venture-scale applications.',
+      accentColor: 'text-royal',
+      accentBg: 'bg-royal/10',
+      badge: 'Full Stack',
+    },
+    {
+      id: 'wix',
+      number: '02',
+      name: 'Wix Studio Websites',
+      tagline: 'Pixel-Crafted Visual Commerce & Dynamic Portals',
+      stack: ['Wix Studio Engine', 'Fluid Grids', 'CMS Collections', 'Velo JS'],
+      speedScore: '96/100',
+      autonomy: 'Complete Marketing Team Autonomy',
+      highlight: 'For modern businesses who demand visual prestige without writing code to edit content.',
+      accentColor: 'text-emerald-400',
+      accentBg: 'bg-emerald-500/10',
+      badge: 'Certified Partner',
+    },
+    {
+      id: 'squarespace',
+      number: '03',
+      name: 'Squarespace Monograph',
+      tagline: 'Editorial Typography & Spatial Architecture',
+      stack: ['Squarespace 7.1', 'Fluid Engine', 'Custom Typekit', 'Zero Ops'],
+      speedScore: '98/100',
+      autonomy: 'Zero Maintenance & Automatic Hosting',
+      highlight: 'For architects, creative directors, and luxury consultancies demanding pristine typography.',
+      accentColor: 'text-sky',
+      accentBg: 'bg-sky/10',
+      badge: 'Editorial Standard',
+    },
+  ];
+
+  const activePlatform = platformShowcases[activePlatformIndex];
+
+  return (
+    <section className="relative min-h-screen flex flex-col justify-between pt-36 pb-16 bg-ink text-white overflow-hidden">
+      
+      {/* Background Architectural Blueprint Guides */}
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff08_1px,transparent_1px),linear-gradient(to_bottom,#ffffff08_1px,transparent_1px)] bg-[size:4rem_4rem] pointer-events-none" />
+      <div className="absolute top-0 right-1/4 w-[600px] h-[600px] bg-royal/15 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute bottom-10 left-10 w-96 h-96 bg-sky/10 rounded-full blur-[120px] pointer-events-none" />
+
+      {/* Top Studio Metadata Ticker */}
+      <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-12 w-full relative z-10">
+        <div className="flex flex-wrap items-center justify-between gap-4 pb-8 border-b border-white/10 text-xs font-mono text-softGrey">
+          <div className="flex items-center gap-3">
+            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse-subtle" />
+            <span className="text-white font-medium uppercase tracking-widest">
+              Available for New Projects &bull; Q1 / Q2
+            </span>
+          </div>
+          <div className="hidden sm:flex items-center gap-6">
+            <span>[ 51.5074° N, 0.1278° W ]</span>
+            <span>&bull;</span>
+            <span>INDEPENDENT DIGITAL STUDIO</span>
+            <span>&bull;</span>
+            <span className="text-royal font-bold">TRIPLE-PLATFORM CRAFT</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Main Hero Stage */}
+      <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-12 w-full relative z-10 py-12 lg:py-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-end">
           
-          {/* Main Hero Copy */}
-          <div className="lg:col-span-7 space-y-8 text-center lg:text-left">
-            {/* Tagline Badge */}
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs sm:text-sm font-medium text-sky tracking-wide shadow-sm">
-              <span className="w-2 h-2 rounded-full bg-sky animate-pulse" />
-              <span>Web Design &bull; Development &bull; Digital Growth</span>
+          {/* Left Column: Monumental Editorial Typography */}
+          <div className="lg:col-span-8 space-y-8">
+            
+            {/* Studio Badge */}
+            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-white/10 bg-white/5 text-[11px] font-mono tracking-widest uppercase text-softGrey-light">
+              <Sparkles className="w-3.5 h-3.5 text-royal" />
+              <span>Turn Your Vision Into Digital Reality</span>
             </div>
 
-            {/* Main Headline */}
-            <h1 className="font-heading font-black text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.08] text-white">
-              Websites That Turn Your Vision Into{' '}
-              <span className="bg-gradient-to-r from-sky via-sky-light to-white bg-clip-text text-transparent">
-                Digital Reality.
+            {/* Main Typographic Composition */}
+            <h1 className="font-heading font-black tracking-tightest text-5xl sm:text-7xl lg:text-[92px] leading-[0.95] uppercase text-white">
+              We make the <br />
+              <span className="font-serif italic font-normal text-royal lowercase tracking-normal text-6xl sm:text-8xl lg:text-[110px] mr-3">
+                digital
               </span>
+              feel different.
             </h1>
 
-            {/* Supporting Text */}
-            <p className="text-lg sm:text-xl text-slate-300 font-normal leading-relaxed max-w-2xl mx-auto lg:mx-0">
-              We design and develop exceptional digital experiences for businesses worldwide — from custom-coded applications to beautiful Wix and Squarespace websites.
+            {/* Supporting Editorial Statement */}
+            <p className="text-lg sm:text-2xl text-softGrey leading-relaxed font-normal max-w-2xl">
+              Turn Your Vision Into Digital Reality &mdash; We design and build distinctive digital experiences for ambitious brands &mdash; from custom-coded platforms to beautifully crafted Wix and Squarespace websites.
             </p>
 
-            {/* CTA Buttons */}
-            <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
-              <Button
+            {/* Primary Action Buttons */}
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-4">
+              <Link
                 href="/contact"
-                size="lg"
-                className="w-full sm:w-auto bg-royal hover:bg-royal-hover text-white shadow-glow-royal font-semibold text-base px-8 h-14"
+                className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-royal hover:bg-royal-hover text-white font-heading font-black uppercase tracking-wider text-xs rounded-sm shadow-glow-royal transition-all duration-300 group"
               >
                 <span>Start Your Project</span>
-                <ArrowUpRight className="w-5 h-5 ml-2" />
-              </Button>
+                <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+              </Link>
 
-              <Button
-                href="/portfolio"
-                variant="outline"
-                size="lg"
-                className="w-full sm:w-auto bg-white/10 hover:bg-white/20 text-white border-white/20 backdrop-blur-sm text-base px-8 h-14"
+              <Link
+                href="/services"
+                className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/5 hover:bg-white/10 text-white border border-white/15 font-heading font-bold uppercase tracking-wider text-xs rounded-sm transition-all duration-300"
               >
-                <span>Explore Our Work</span>
-              </Button>
+                <span>Curated Services Marketplace</span>
+              </Link>
+
+              <Link
+                href="/portfolio"
+                className="inline-flex items-center justify-center gap-2 text-xs font-mono uppercase tracking-widest text-softGrey hover:text-white px-4 py-4 transition-colors"
+              >
+                <span>Explore Works (04) &rarr;</span>
+              </Link>
             </div>
 
-            {/* Highlights Bar */}
-            <div className="pt-6 border-t border-white/10 grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0 text-left">
-              <div>
-                <p className="font-heading font-bold text-2xl text-white">3</p>
-                <p className="text-xs text-slate-400 mt-0.5">Flexible Platforms</p>
-              </div>
-              <div>
-                <p className="font-heading font-bold text-2xl text-white">100%</p>
-                <p className="text-xs text-slate-400 mt-0.5">Client Ownership</p>
-              </div>
-              <div>
-                <p className="font-heading font-bold text-2xl text-white">Global</p>
-                <p className="text-xs text-slate-400 mt-0.5">Client Acquisition</p>
-              </div>
-            </div>
           </div>
 
-          {/* Interactive Hero Visual Showcase */}
-          <div className="lg:col-span-5 relative">
-            <div className="relative mx-auto max-w-md lg:max-w-none">
-              {/* Main Preview Glass Card */}
-              <div className="bg-navy-surface/90 border border-white/15 rounded-2xl p-6 sm:p-7 shadow-2xl backdrop-blur-xl space-y-6">
-                
-                {/* Header of Card */}
-                <div className="flex items-center justify-between pb-4 border-b border-white/10">
-                  <div className="flex items-center gap-2">
-                    <span className="w-3 h-3 rounded-full bg-rose-500/80 inline-block" />
-                    <span className="w-3 h-3 rounded-full bg-amber-500/80 inline-block" />
-                    <span className="w-3 h-3 rounded-full bg-emerald-500/80 inline-block" />
+          {/* Right Column: Interactive Platform Architecture Console */}
+          <div className="lg:col-span-4">
+            <div className="p-6 sm:p-7 rounded-sm bg-ink-subtle border border-white/10 shadow-editorial space-y-6">
+              
+              {/* Header / Mode Indicator */}
+              <div className="flex items-center justify-between pb-4 border-b border-white/10">
+                <span className="text-[10px] font-mono uppercase tracking-widest text-softGrey">
+                  [ 03 Dedicated Platforms ]
+                </span>
+                <span className="text-[10px] font-mono text-royal font-bold uppercase">
+                  Vendor-Neutral Selection
+                </span>
+              </div>
+
+              {/* Platform Selector Tabs */}
+              <div className="grid grid-cols-3 gap-1 p-1 rounded-sm bg-black/40 border border-white/5 text-[11px] font-mono">
+                {platformShowcases.map((p, idx) => (
+                  <button
+                    key={p.id}
+                    type="button"
+                    onClick={() => setActivePlatformIndex(idx)}
+                    className={cn(
+                      'py-2 px-2 text-center rounded-sm transition-all duration-200 font-bold',
+                      activePlatformIndex === idx
+                        ? 'bg-royal text-white shadow-sm'
+                        : 'text-softGrey hover:text-white hover:bg-white/5'
+                    )}
+                  >
+                    <span>{p.number} {p.id.toUpperCase()}</span>
+                  </button>
+                ))}
+              </div>
+
+              {/* Active Platform Breakdown */}
+              <div className="space-y-4 pt-1 animate-in fade-in duration-300">
+                <div className="space-y-1">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs uppercase font-mono tracking-wider text-softGrey">
+                      Platform {activePlatform.number}
+                    </span>
+                    <span className={cn('text-[10px] font-mono px-2 py-0.5 rounded-full font-bold', activePlatform.accentBg, activePlatform.accentColor)}>
+                      {activePlatform.badge}
+                    </span>
                   </div>
-                  <span className="text-xs font-mono text-sky/80 font-medium">mauliweb.co/platform-match</span>
+                  <h3 className="font-heading font-black text-xl text-white">
+                    {activePlatform.name}
+                  </h3>
+                  <p className="text-xs text-softGrey font-medium leading-relaxed">
+                    {activePlatform.tagline}
+                  </p>
                 </div>
 
-                {/* Platform Card 1: Custom */}
-                <div className="p-3.5 rounded-xl bg-white/5 border border-white/10 hover:border-royal/50 transition-all flex items-start gap-3.5">
-                  <div className="w-10 h-10 rounded-lg bg-blue-600/30 border border-blue-400/30 flex items-center justify-center shrink-0 text-sky">
-                    <Code className="w-5 h-5" />
+                <div className="p-3.5 rounded-sm bg-black/30 border border-white/5 space-y-2 text-xs font-mono">
+                  <div className="flex items-center justify-between text-softGrey">
+                    <span>Performance Benchmark:</span>
+                    <span className="text-emerald-400 font-bold">{activePlatform.speedScore}</span>
                   </div>
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center justify-between">
-                      <h4 className="text-sm font-bold text-white">Custom Development</h4>
-                      <span className="text-[10px] bg-blue-500/20 text-blue-300 px-2 py-0.5 rounded font-mono">Next.js &bull; TS</span>
-                    </div>
-                    <p className="text-xs text-slate-300 mt-1 line-clamp-2">
-                      Tailored web applications, portals & scalable SaaS solutions with limitless possibilities.
-                    </p>
+                  <div className="flex items-center justify-between text-softGrey">
+                    <span>Client Governance:</span>
+                    <span className="text-white text-[11px] truncate max-w-[180px]">{activePlatform.autonomy}</span>
                   </div>
                 </div>
 
-                {/* Platform Card 2: Wix Studio */}
-                <div className="p-3.5 rounded-xl bg-white/5 border border-white/10 hover:border-amber-400/50 transition-all flex items-start gap-3.5">
-                  <div className="w-10 h-10 rounded-lg bg-amber-500/20 border border-amber-400/30 flex items-center justify-center shrink-0 text-amber-300">
-                    <Layers className="w-5 h-5" />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center justify-between">
-                      <h4 className="text-sm font-bold text-white">Wix Studio</h4>
-                      <span className="text-[10px] bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded font-mono">E-Commerce & CMS</span>
-                    </div>
-                    <p className="text-xs text-slate-300 mt-1 line-clamp-2">
-                      Dynamic visual designs, flexible CMS collections & easy client autonomy.
-                    </p>
-                  </div>
-                </div>
+                <p className="text-xs text-softGrey leading-relaxed italic border-l-2 border-royal pl-3">
+                  &ldquo;{activePlatform.highlight}&rdquo;
+                </p>
 
-                {/* Platform Card 3: Squarespace */}
-                <div className="p-3.5 rounded-xl bg-white/5 border border-white/10 hover:border-emerald-400/50 transition-all flex items-start gap-3.5">
-                  <div className="w-10 h-10 rounded-lg bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center shrink-0 text-emerald-300">
-                    <Sparkles className="w-5 h-5" />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center justify-between">
-                      <h4 className="text-sm font-bold text-white">Squarespace</h4>
-                      <span className="text-[10px] bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded font-mono">Editorial Portfolio</span>
-                    </div>
-                    <p className="text-xs text-slate-300 mt-1 line-clamp-2">
-                      Timeless typography, aesthetic minimalism & zero-maintenance tranquility.
-                    </p>
-                  </div>
-                </div>
-
-                {/* Bottom Trust Tag */}
-                <div className="pt-2 flex items-center justify-between text-xs text-slate-300">
-                  <span className="flex items-center gap-1.5">
-                    <ShieldCheck className="w-4 h-4 text-sky" />
-                    <span>Vendor-Neutral Advisory</span>
-                  </span>
-                  <Link href="/services#comparison" className="text-sky hover:underline flex items-center gap-1 font-medium">
-                    <span>Compare All</span>
+                <div className="pt-2">
+                  <Link
+                    href={`/services#${activePlatform.id}`}
+                    className="inline-flex items-center gap-1.5 text-xs uppercase font-mono tracking-wider font-bold text-royal hover:text-white transition-colors"
+                  >
+                    <span>Deep Dive Into {activePlatform.name}</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
                   </Link>
                 </div>
 
               </div>
+
             </div>
           </div>
 
         </div>
       </div>
+
+      {/* Bottom Editorial Coordinates & Scroll Indicator */}
+      <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-12 w-full relative z-10 pt-8 border-t border-white/10">
+        <div className="flex items-center justify-between text-xs font-mono text-softGrey">
+          <div className="flex items-center gap-8">
+            <span className="hidden md:inline">01 / ARCHITECTURE</span>
+            <span className="hidden md:inline">02 / CRAFTSMANSHIP</span>
+            <span className="hidden md:inline">03 / PERFORMANCE</span>
+          </div>
+
+          <div className="flex items-center gap-2 text-softGrey-light animate-pulse-subtle">
+            <span className="text-[10px] uppercase tracking-widest font-bold">Scroll To Explore</span>
+            <ArrowDown className="w-3.5 h-3.5" />
+          </div>
+        </div>
+      </div>
+
     </section>
   );
 };

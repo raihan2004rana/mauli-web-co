@@ -1,89 +1,87 @@
 'use client';
 
 import React, { useState } from 'react';
-import { ChevronDown, HelpCircle } from 'lucide-react';
-import { cn } from '@/lib/utils';
+import { Plus, Minus, ArrowUpRight } from 'lucide-react';
+import Link from 'next/link';
 
 export const FaqSection = () => {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   const faqs = [
     {
-      q: 'How does Mauli Web Co. decide whether to use Custom Code, Wix, or Squarespace?',
-      a: 'We evaluate four key criteria: functional complexity, required maintenance autonomy, launch timeline, and budget. If you need bespoke SaaS portals, multi-tenant databases, or unique computational logic, we engineer a Custom Next.js solution. If you need a flexible e-commerce store or booking platform your marketing team can update daily, Wix Studio is ideal. If you want a pristine visual portfolio or editorial presence with zero maintenance, Squarespace is unbeatable.',
+      q: 'How does Mauli Web Co. decide whether to recommend Custom Next.js, Wix, or Squarespace?',
+      a: 'We evaluate four key criteria: required computational complexity, long-term content editing workflow, launch deadline, and budget. If you demand bespoke computational portals, multi-tenant databases, or unique user logins, we engineer a Custom Next.js web application. If you need a flexible e-commerce storefront or booking portal your internal marketing team can edit daily, Wix Studio is ideal. If you want a pristine visual portfolio or architectural monograph with zero security maintenance, Squarespace is unbeatable.',
     },
     {
-      q: 'Do I own my website and domain completely after launch?',
-      a: 'Yes, 100%. Upon final project handover, we transfer full administrative ownership of your Wix or Squarespace site, or deliver the full source code repository for Custom Next.js builds. We never hold your digital assets hostage.',
+      q: 'Do we own the full website code and assets after handover?',
+      a: 'Yes, 100%. Upon project completion, we transfer complete administrative ownership of your Wix or Squarespace site, or transfer the full private GitHub source code repository for Custom Next.js builds. You retain total sovereignty &mdash; zero vendor lock-in.',
     },
     {
-      q: 'Can we migrate between platforms in the future as our business grows?',
-      a: 'Absolutely. Many of our clients start with a high-velocity Squarespace or Wix site to validate product-market fit, and later transition to custom Next.js applications when enterprise functionality is required. We design our content models with future migration flexibility in mind.',
+      q: 'Can we purchase website packages directly without requesting a custom quote first?',
+      a: 'Yes. In addition to custom enterprise engagements, our Public Services Marketplace (/services) offers predefined website packages with transparent fixed pricing, guaranteed delivery schedules, and direct online checkout.',
     },
     {
-      q: 'How long does a typical website development project take?',
-      a: 'Squarespace projects typically take 2 to 3 weeks. Wix Studio e-commerce and booking platforms take 3 to 4 weeks. Custom-coded Next.js web applications generally take 4 to 8 weeks depending on database schemas, third-party integrations, and scope.',
+      q: 'Can we transition between platforms in the future as our company scales?',
+      a: 'Absolutely. Many clients start on Squarespace or Wix Studio for rapid market validation, and subsequently transition to custom Next.js architectures when proprietary API logic or enterprise roles are required. We architect content structures with future migration in mind.',
     },
     {
-      q: 'Do you provide ongoing support, training, and maintenance?',
-      a: 'Yes. Every project includes comprehensive video training recorded specifically for your website. We also provide 30 days of post-launch warranty support, alongside optional monthly retainer plans for continuous design, SEO, and functional evolution.',
+      q: 'How long does a typical website development cycle take?',
+      a: 'Squarespace monographs take 2 to 3 weeks. Wix Studio flagships take 2 to 4 weeks. Custom Next.js full-stack applications take 4 to 8 weeks depending on database schemas and API integrations.',
     },
     {
-      q: 'How do payments and project milestones work?',
-      a: 'Projects are structured around milestone deliverables: typically a 50% deposit upon contract initiation and platform discovery, and the remaining 50% upon successful completion, client sign-off, and handover.',
+      q: 'Do you provide post-launch training, support, and maintenance?',
+      a: 'Yes. Every engagement includes personalized video training recorded specifically for your website. We also provide a 30-day technical warranty, with optional ongoing retainer support for continuous growth.',
     },
   ];
 
   return (
-    <section className="py-24 bg-white border-b border-surfaceBorder/60">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="py-28 lg:py-36 bg-warm text-ink border-b border-softGrey/30">
+      <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-12 space-y-20">
         
         {/* Header */}
-        <div className="text-center mb-16 space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-royal/10 text-royal text-xs font-bold uppercase tracking-wider">
-            <HelpCircle className="w-3.5 h-3.5" />
-            <span>Got Questions?</span>
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 pb-8 border-b border-softGrey/30">
+          <div className="space-y-4 max-w-2xl">
+            <span className="text-xs font-mono uppercase tracking-widest text-royal font-bold block">
+              10 / FREQUENTLY ASKED QUESTIONS
+            </span>
+            <h2 className="font-heading font-black text-4xl sm:text-6xl tracking-tightest uppercase text-ink">
+              Clarity Before{' '}
+              <span className="font-serif italic font-normal text-royal lowercase tracking-normal text-5xl sm:text-7xl">
+                commitment.
+              </span>
+            </h2>
+            <p className="text-softGrey-dark text-sm sm:text-base leading-relaxed">
+              Transparent answers regarding platform selection, intellectual property, timelines, and our direct purchasing marketplace.
+            </p>
           </div>
-          <h2 className="font-heading font-black text-3xl sm:text-4xl text-navy tracking-tight">
-            Frequently Asked Questions
-          </h2>
-          <p className="text-slate-600 text-base sm:text-lg">
-            Everything you need to know about our platforms, process, and client relationships.
-          </p>
+
+          <div className="text-xs font-mono text-softGrey-dark">
+            <span>Direct Studio Dialogue &bull; Zero Sales Friction</span>
+          </div>
         </div>
 
-        {/* Accordion */}
-        <div className="space-y-4">
+        {/* Minimal Accordion List */}
+        <div className="max-w-4xl divide-y divide-softGrey/40 border-y border-softGrey/40">
           {faqs.map((faq, idx) => {
             const isOpen = openIndex === idx;
             return (
-              <div
-                key={idx}
-                className={cn(
-                  'rounded-xl border transition-all duration-200 overflow-hidden',
-                  isOpen
-                    ? 'border-royal/30 bg-blue-50/20 shadow-sm'
-                    : 'border-surfaceBorder bg-white hover:border-slate-300'
-                )}
-              >
+              <div key={idx} className="py-6">
                 <button
+                  type="button"
                   onClick={() => setOpenIndex(isOpen ? null : idx)}
-                  className="w-full text-left p-6 flex items-center justify-between gap-4 focus:outline-none"
+                  className="w-full flex items-start justify-between text-left gap-6 group"
                 >
-                  <span className="font-heading font-bold text-base sm:text-lg text-navy">
+                  <span className="font-heading font-black text-lg sm:text-2xl text-ink uppercase tracking-tight group-hover:text-royal transition-colors">
                     {faq.q}
                   </span>
-                  <ChevronDown
-                    className={cn(
-                      'w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200',
-                      isOpen && 'rotate-180 text-royal'
-                    )}
-                  />
+                  <span className="w-8 h-8 rounded-full border border-softGrey/50 flex items-center justify-center shrink-0 text-ink group-hover:border-royal group-hover:text-royal transition-colors">
+                    {isOpen ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
+                  </span>
                 </button>
 
                 {isOpen && (
-                  <div className="px-6 pb-6 pt-0 text-sm sm:text-base text-slate-600 leading-relaxed border-t border-slate-100/60 mt-1">
-                    <p className="pt-3">{faq.a}</p>
+                  <div className="pt-4 pr-12 text-sm sm:text-base text-ink/80 leading-relaxed font-normal animate-in fade-in duration-200">
+                    {faq.a}
                   </div>
                 )}
               </div>

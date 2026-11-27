@@ -8,40 +8,82 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        navy: {
-          DEFAULT: '#102A56',
-          dark: '#0A1C38',
-          light: '#1B3F7D',
-          surface: '#153266',
+        // Awwwards Editorial Palette
+        ink: {
+          DEFAULT: '#101010',
+          pure: '#0A0A0A',
+          subtle: '#171717',
+          muted: '#262626',
+        },
+        warm: {
+          DEFAULT: '#F5F3EE',
+          light: '#FAF9F5',
+          dark: '#EAE6DD',
+          border: '#DDD8CE',
         },
         royal: {
-          DEFAULT: '#2563EB',
-          hover: '#1D4ED8',
-          light: '#3B82F6',
-          subtle: '#EFF6FF',
+          DEFAULT: '#245BDB',
+          hover: '#1B4BC2',
+          light: '#3D73EE',
+          subtle: '#EEF3FF',
+        },
+        softGrey: {
+          DEFAULT: '#B8B8B3',
+          light: '#E5E3DC',
+          dark: '#767672',
+        },
+        // Legacy backward compatibility for admin & utilities
+        navy: {
+          DEFAULT: '#101010',
+          dark: '#0A0A0A',
+          light: '#1B3F7D',
+          surface: '#153266',
         },
         sky: {
           DEFAULT: '#60A5FA',
           light: '#93C5FD',
-          glow: 'rgba(96, 165, 250, 0.15)',
+          glow: 'rgba(36, 91, 219, 0.15)',
         },
-        lightBg: '#F8FAFC',
-        surfaceBorder: '#E2E8F0',
+        lightBg: '#F5F3EE',
+        surfaceBorder: '#E5E3DC',
       },
       fontFamily: {
-        sans: ['var(--font-inter)', 'sans-serif'],
-        heading: ['var(--font-manrope)', 'sans-serif'],
+        serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+        display: ['"Instrument Serif"', 'Georgia', 'serif'],
+        heading: ['Manrope', 'sans-serif'],
+        sans: ['Inter', 'sans-serif'],
+        mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
+      },
+      letterSpacing: {
+        tightest: '-0.04em',
+        tighter: '-0.025em',
+        widestEditorial: '0.15em',
       },
       boxShadow: {
-        'premium': '0 20px 40px -15px rgba(16, 42, 86, 0.08)',
-        'premium-hover': '0 30px 60px -15px rgba(16, 42, 86, 0.14)',
-        'glow-royal': '0 0 35px -5px rgba(37, 99, 235, 0.25)',
-        'card': '0 4px 20px -2px rgba(16, 42, 86, 0.05)',
+        'editorial': '0 25px 50px -12px rgba(16, 16, 16, 0.08)',
+        'editorial-hover': '0 35px 70px -15px rgba(16, 16, 16, 0.16)',
+        'premium': '0 20px 40px -15px rgba(16, 16, 16, 0.08)',
+        'glow-royal': '0 0 40px -5px rgba(36, 91, 219, 0.35)',
       },
-      backgroundImage: {
-        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
-        'hero-gradient': 'linear-gradient(135deg, #102A56 0%, #153266 50%, #0A1C38 100%)',
-        'card-gradient': 'linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%)',
+      keyframes: {
+        marquee: {
+          '0%': { transform: 'translateX(0%)' },
+          '100%': { transform: 'translateX(-50%)' },
+        },
+        marqueeReverse: {
+          '0%': { transform: 'translateX(-50%)' },
+          '100%': { transform: 'translateX(0%)' },
+        },
+        pulseSubtle: {
+          '0%, 100%': { opacity: '1' },
+          '50%': { opacity: '0.4' },
+        },
+      },
+      animation: {
+        marquee: 'marquee 30s linear infinite',
+        'marquee-slow': 'marquee 45s linear infinite',
+        'marquee-reverse': 'marqueeReverse 30s linear infinite',
+        'pulse-subtle': 'pulseSubtle 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
       },
     },
   },

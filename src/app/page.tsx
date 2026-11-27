@@ -1,9 +1,10 @@
 import { HeroSection } from '@/components/home/HeroSection';
-import { TrustedTechSection } from '@/components/home/TrustedTechSection';
-import { ServicesOverviewSection } from '@/components/home/ServicesOverviewSection';
+import { StudioManifestoSection } from '@/components/home/StudioManifestoSection';
 import { FeaturedPortfolioSection } from '@/components/home/FeaturedPortfolioSection';
-import { WhyChooseUsSection } from '@/components/home/WhyChooseUsSection';
+import { ServicesOverviewSection } from '@/components/home/ServicesOverviewSection';
 import { DevelopmentProcessSection } from '@/components/home/DevelopmentProcessSection';
+import { ProductizedServicesPreview } from '@/components/home/ProductizedServicesPreview';
+import { StudioStatementSection } from '@/components/home/StudioStatementSection';
 import { PlatformComparisonSection } from '@/components/home/PlatformComparisonSection';
 import { PricingSection } from '@/components/home/PricingSection';
 import { TestimonialsSection } from '@/components/home/TestimonialsSection';
@@ -13,37 +14,40 @@ import { FinalCtaSection } from '@/components/home/FinalCtaSection';
 export default function HomePage() {
   return (
     <>
-      {/* 1 & 2. Hero Section with Inquiry CTAs */}
+      {/* Section B: Hero Experience */}
       <HeroSection />
 
-      {/* 3. Trusted Technology / Platform Section */}
-      <TrustedTechSection />
+      {/* Section D: Studio Manifesto & Philosophy */}
+      <StudioManifestoSection />
 
-      {/* 4. Services Overview */}
-      <ServicesOverviewSection />
-
-      {/* 5. Featured Portfolio Projects */}
+      {/* Section C: Selected Works (Digital Exhibition) */}
       <FeaturedPortfolioSection />
 
-      {/* 6. Why Choose Mauli Web Co. */}
-      <WhyChooseUsSection />
+      {/* Section E: Services & Three Platforms */}
+      <ServicesOverviewSection />
 
-      {/* 7. Our Development Process */}
+      {/* Section F: Methodology & Process */}
       <DevelopmentProcessSection />
 
-      {/* 8. Platform Comparison: Custom vs Wix vs Squarespace */}
+      {/* Section G: Productized Services (Direct Purchase Marketplace Preview) */}
+      <ProductizedServicesPreview />
+
+      {/* Section H: Studio Statement */}
+      <StudioStatementSection />
+
+      {/* Section 8: Platform Matrix Comparison */}
       <PlatformComparisonSection />
 
-      {/* 9. Pricing Starting-Point Section */}
+      {/* Section 9: Pricing Starting-Point Section */}
       <PricingSection />
 
-      {/* 10. Testimonials Section (Strict verified policy) */}
+      {/* Section 10: Testimonials Section (Strict verified policy) */}
       <TestimonialsSection />
 
-      {/* 11. FAQ */}
+      {/* Section 11: FAQ */}
       <FaqSection />
 
-      {/* 12. Strong Final CTA */}
+      {/* Section I: Final CTA ("HAVE SOMETHING GOOD IN MIND?") */}
       <FinalCtaSection />
     </>
   );
