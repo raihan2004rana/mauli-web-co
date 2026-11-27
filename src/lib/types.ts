@@ -9,6 +9,18 @@ export type WebsiteCategory =
   | 'Landing Page'
   | 'Creative & Editorial';
 
+export type ServiceMarketplaceCategory =
+  | 'Custom Development'
+  | 'Wix'
+  | 'Squarespace'
+  | 'E-commerce'
+  | 'Business Websites'
+  | 'Landing Pages'
+  | 'Website Redesign'
+  | 'Maintenance'
+  | 'Web Applications'
+  | 'Portfolio';
+
 export interface Project {
   _id?: string;
   id?: string;
@@ -28,7 +40,7 @@ export interface Project {
   isFeatured: boolean;
   status: 'draft' | 'published';
   displayOrder: number;
-  isPlaceholder?: boolean; // Clearly marks placeholder showcase entries in the admin dashboard
+  isPlaceholder?: boolean;
   seoTitle?: string;
   seoDescription?: string;
   createdAt: string;
@@ -55,20 +67,170 @@ export interface Inquiry {
   updatedAt: string;
 }
 
-export interface ServiceItem {
+export interface ServiceAddOn {
+  id: string;
+  name: string;
+  price: number;
+  description: string;
+  deliveryTimeAddedDays?: number;
+}
+
+export interface ServicePackage {
   _id?: string;
   id?: string;
-  title: string;
-  tagline: string;
-  description: string;
-  platformBadge?: string;
-  platform: 'Custom' | 'Wix' | 'Squarespace' | 'Universal';
+  serviceId?: string;
+  tier: 'Starter' | 'Professional' | 'Premium' | 'Custom';
+  name: string;
+  price: number;
+  salePrice?: number;
   features: string[];
-  idealFor: string;
-  startingPrice: string;
   deliveryTime: string;
-  iconName: string;
+  revisions: string;
+  scopePages: string;
+  ctaText?: string;
+  isVisible: boolean;
   displayOrder: number;
+}
+
+export interface ProductizedService {
+  _id?: string;
+  id?: string;
+  name: string;
+  slug: string;
+  thumbnail: string;
+  shortDescription: string;
+  detailedDescription: string;
+  platform: PlatformType;
+  category: ServiceMarketplaceCategory;
+  regularPrice: number;
+  salePrice?: number;
+  discountPercentage?: number;
+  isDiscountActive?: boolean;
+  discountStartDate?: string;
+  discountEndDate?: string;
+  scopePages: string;
+  revisions: string;
+  deliveryTime: string;
+  features: string[];
+  packages?: ServicePackage[];
+  addOns?: ServiceAddOn[];
+  faqs?: { q: string; a: string }[];
+  customerRequirements?: string[];
+  isDirectPurchaseEnabled: boolean;
+  isFeatured: boolean;
+  status: 'published' | 'draft' | 'archived';
+  displayOrder: number;
+  createdAt?: string;
+  updatedAt?: string;
+}
+
+export type OrderStatus =
+  | 'Pending Payment'
+  | 'Paid'
+  | 'Under Review'
+  | 'In Progress'
+  | 'Awaiting Client Feedback'
+  | 'Revision Requested'
+  | 'Completed'
+  | 'Cancelled'
+  | 'Refunded';
+
+export type PaymentStatus = 'Pending' | 'Completed' | 'Failed' | 'Refunded';
+
+export interface OrderCustomerInfo {
+  name: string;
+  email: string;
+  company?: string;
+  existingUrl?: string;
+  projectDescription: string;
+  preferredPlatform: PlatformType;
+  referenceWebsites?: string;
+  specialRequirements?: string;
+}
+
+export interface Order {
+  _id?: string;
+  id?: string;
+  orderNumber: string;
+  customerId?: string;
+  customerInfo: OrderCustomerInfo;
+  serviceId: string;
+  serviceName: string;
+  serviceSlug: string;
+  platform: PlatformType;
+  packageId?: string;
+  packageName: string;
+  packagePrice: number;
+  selectedAddOns: {
+    id: string;
+    name: string;
+    price: number;
+  }[];
+  couponCode?: string;
+  discountAmount: number;
+  subtotal: number;
+  totalAmount: number;
+  currency: 'USD';
+  orderStatus: OrderStatus;
+  paymentStatus: PaymentStatus;
+  paymentProvider?: 'stripe' | 'manual';
+  paymentIntentId?: string;
+  stripeSessionId?: string;
+  internalAdminNotes?: string;
+  orderToken: string;
+  customerMessages?: {
+    sender: 'customer' | 'admin';
+    message: string;
+    timestamp: string;
+  }[];
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface PaymentRecord {
+  _id?: string;
+  id?: string;
+  orderId: string;
+  orderNumber: string;
+  provider: 'stripe' | 'manual';
+  transactionId: string;
+  amount: number;
+  currency: 'USD';
+  status: 'succeeded' | 'failed' | 'refunded';
+  metadata?: any;
+  createdAt: string;
+}
+
+export interface Coupon {
+  _id?: string;
+  id?: string;
+  code: string;
+  discountType: 'percentage' | 'fixed';
+  discountValue: number;
+  expiryDate?: string;
+  maxUsage: number;
+  currentUsage: number;
+  minOrderAmount: number;
+  isActive: boolean;
+  createdAt: string;
+}
+
+export interface OrderActivity {
+  _id?: string;
+  id?: string;
+  orderId: string;
+  orderNumber: string;
+  type:
+    | 'status_change'
+    | 'order_created'
+    | 'payment_verified'
+    | 'payment_failed'
+    | 'note_added'
+    | 'customer_message'
+    | 'refund_recorded';
+  description: string;
+  actor: 'system' | 'admin' | 'customer';
+  timestamp: string;
 }
 
 export interface PricingTier {

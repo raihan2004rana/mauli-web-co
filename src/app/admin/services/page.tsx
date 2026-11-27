@@ -1,27 +1,39 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { ServiceItem } from '@/lib/types';
+import Link from 'next/link';
+import Image from 'next/image';
+import { ProductizedService } from '@/lib/types';
 import { Button } from '@/components/ui/Button';
 import { Badge } from '@/components/ui/Badge';
-import { Briefcase, Edit, Save, CheckCircle2 } from 'lucide-react';
+import {
+  Briefcase,
+  PlusCircle,
+  Search,
+  Edit,
+  Trash2,
+  ExternalLink,
+  ShoppingBag,
+  CheckCircle2,
+  Tag,
+} from 'lucide-react';
 
-export default function AdminServicesPage() {
-  const [services, setServices] = useState<ServiceItem[]>([]);
+export default function AdminServicesManagementPage() {
+  const [services, setServices] = useState<ProductizedService[]>([]);
   const [loading, setLoading] = useState(true);
-  const [editingService, setEditingService] = useState<ServiceItem | null>(null);
-  const [saving, setSaving] = useState(false);
+  const [search, setSearch] = useState('');
+  const [platformFilter, setPlatformFilter] = useState('All');
 
   const fetchServices = async () => {
     setLoading(true);
     try {
-      const res = await fetch('/api/services');
+      const res = await fetch('/api/services?status=All');
       const data = await res.json();
       if (data.services) {
         setServices(data.services);
       }
     } catch (err) {
-      console.error('Failed to load services:', err);
+      console.error(err);
     } finally {
       setLoading(false);
     }
@@ -31,168 +43,233 @@ export default function AdminServicesPage() {
     fetchServices();
   }, []);
 
-  const handleSave = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!editingService) return;
-    setSaving(true);
+  const handleDelete = async (id: string) => {
+    if (!confirm('Are you sure you want to permanently delete this productized service?')) return;
     try {
-      const res = await fetch('/api/services', {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(editingService),
-      });
+      const res = await fetch(`/api/services/${id}`, { method: 'DELETE' });
       if (res.ok) {
-        setServices((prev) =>
-          prev.map((s) => (s._id === editingService._id || s.id === editingService.id ? editingService : s))
-        );
-        setEditingService(null);
+        setServices((prev) => prev.filter((s) => s._id !== id && s.id !== id));
       }
     } catch (err) {
-      console.error('Failed to update service:', err);
-    } finally {
-      setSaving(false);
+      console.error(err);
     }
   };
 
+  const handleToggleDirectPurchase = async (service: ProductizedService) => {
+    const newVal = !service.isDirectPurchaseEnabled;
+    try {
+      const res = await fetch(`/api/services/${service._id || service.id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ isDirectPurchaseEnabled: newVal }),
+      });
+      if (res.ok) {
+        setServices((prev) =>
+          prev.map((s) =>
+            s._id === service._id || s.id === service.id
+              ? { ...s, isDirectPurchaseEnabled: newVal }
+              : s
+          )
+        );
+      }
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
+  const filtered = services.filter((s) => {
+    if (platformFilter !== 'All' && s.platform !== platformFilter) return false;
+    if (search.trim()) {
+      const q = search.toLowerCase();
+      return (
+        s.name.toLowerCase().includes(q) ||
+        s.category.toLowerCase().includes(q) ||
+        s.shortDescription.toLowerCase().includes(q)
+      );
+    }
+    return true;
+  });
+
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="font-heading font-black text-2xl sm:text-3xl text-navy">
-          Agency Services Management
-        </h1>
-        <p className="text-xs sm:text-sm text-slate-500 mt-1">
-          Manage services specifications, platform tags, and delivery expectations.
-        </p>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {services.map((item) => (
-          <div
-            key={item._id || item.id || item.title}
-            className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between"
-          >
-            <div className="space-y-3">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-royal uppercase tracking-wider font-mono">
-                  {item.platform}
-                </span>
-                <span className="text-xs font-bold text-navy bg-slate-100 px-2 py-0.5 rounded">
-                  {item.startingPrice}
-                </span>
-              </div>
-
-              <h3 className="font-heading font-black text-xl text-navy">{item.title}</h3>
-              <p className="text-xs text-slate-500">{item.description}</p>
-
-              <div className="space-y-1.5 pt-2">
-                {item.features.map((f, i) => (
-                  <div key={i} className="flex items-center gap-2 text-xs text-slate-700">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-royal shrink-0" />
-                    <span>{f}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="pt-4 mt-4 border-t border-slate-100">
-              <Button
-                onClick={() => setEditingService({ ...item })}
-                variant="outline"
-                size="sm"
-                className="w-full"
-              >
-                <Edit className="w-3.5 h-3.5 mr-1.5" />
-                <span>Edit Service</span>
-              </Button>
-            </div>
-          </div>
-        ))}
-      </div>
-
-      {editingService && (
-        <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
-          <form
-            onSubmit={handleSave}
-            className="bg-white rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl space-y-4"
-          >
-            <h3 className="font-heading font-black text-xl text-navy pb-3 border-b border-slate-100">
-              Edit Service: {editingService.title}
-            </h3>
-
-            <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
-                Title
-              </label>
-              <input
-                type="text"
-                value={editingService.title}
-                onChange={(e) => setEditingService({ ...editingService, title: e.target.value })}
-                className="w-full h-10 px-3 rounded-lg border border-slate-200 text-sm text-navy"
-              />
-            </div>
-
-            <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
-                Tagline
-              </label>
-              <input
-                type="text"
-                value={editingService.tagline}
-                onChange={(e) => setEditingService({ ...editingService, tagline: e.target.value })}
-                className="w-full h-10 px-3 rounded-lg border border-slate-200 text-sm text-navy"
-              />
-            </div>
-
-            <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
-                Description
-              </label>
-              <textarea
-                rows={3}
-                value={editingService.description}
-                onChange={(e) => setEditingService({ ...editingService, description: e.target.value })}
-                className="w-full p-3 rounded-lg border border-slate-200 text-xs text-navy"
-              />
-            </div>
-
-            <div className="grid grid-cols-2 gap-4">
-              <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
-                  Starting Price
-                </label>
-                <input
-                  type="text"
-                  value={editingService.startingPrice}
-                  onChange={(e) => setEditingService({ ...editingService, startingPrice: e.target.value })}
-                  className="w-full h-10 px-3 rounded-lg border border-slate-200 text-xs text-navy"
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
-                  Delivery Time
-                </label>
-                <input
-                  type="text"
-                  value={editingService.deliveryTime}
-                  onChange={(e) => setEditingService({ ...editingService, deliveryTime: e.target.value })}
-                  className="w-full h-10 px-3 rounded-lg border border-slate-200 text-xs text-navy"
-                />
-              </div>
-            </div>
-
-            <div className="pt-3 border-t border-slate-100 flex items-center justify-end gap-3">
-              <Button type="button" variant="outline" size="md" onClick={() => setEditingService(null)}>
-                Cancel
-              </Button>
-              <Button type="submit" variant="primary" size="md" isLoading={saving}>
-                <Save className="w-4 h-4 mr-1.5" />
-                <span>Save Changes</span>
-              </Button>
-            </div>
-          </form>
+      {/* Header */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h1 className="font-heading font-black text-2xl sm:text-3xl text-navy">
+            Services Marketplace Catalog
+          </h1>
+          <p className="text-xs sm:text-sm text-slate-500 mt-1">
+            Manage productized website packages, pricing tiers, promotional discounts, and direct purchasing controls.
+          </p>
         </div>
-      )}
+
+        <Button href="/admin/services/new" variant="primary" size="md">
+          <PlusCircle className="w-4 h-4 mr-2" />
+          <span>Add New Service</span>
+        </Button>
+      </div>
+
+      {/* Filter and Search Bar */}
+      <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex flex-col md:flex-row items-center justify-between gap-4">
+        <div className="relative w-full md:w-80">
+          <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+          <input
+            type="text"
+            placeholder="Search services..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            className="w-full h-10 pl-9 pr-3 rounded-lg border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-royal/30 text-navy"
+          />
+        </div>
+
+        <div className="flex items-center gap-2 w-full md:w-auto">
+          {['All', 'Custom', 'Wix', 'Squarespace'].map((p) => (
+            <button
+              key={p}
+              onClick={() => setPlatformFilter(p)}
+              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors ${
+                platformFilter === p
+                  ? 'bg-navy text-white shadow-sm'
+                  : 'bg-lightBg text-slate-600 hover:bg-slate-100 hover:text-navy'
+              }`}
+            >
+              {p}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Services Table */}
+      <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div className="overflow-x-auto">
+          <table className="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr className="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase tracking-wider font-bold">
+                <th className="py-3.5 px-4">Service</th>
+                <th className="py-3.5 px-4">Platform</th>
+                <th className="py-3.5 px-4">Category</th>
+                <th className="py-3.5 px-4">Base Pricing</th>
+                <th className="py-3.5 px-4">Direct Purchasing</th>
+                <th className="py-3.5 px-4">Status</th>
+                <th className="py-3.5 px-4 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100">
+              {loading ? (
+                <tr>
+                  <td colSpan={7} className="py-12 text-center text-slate-400">
+                    Loading services catalog...
+                  </td>
+                </tr>
+              ) : filtered.length === 0 ? (
+                <tr>
+                  <td colSpan={7} className="py-12 text-center text-slate-400">
+                    No services found. Click &ldquo;Add New Service&rdquo; to create one.
+                  </td>
+                </tr>
+              ) : (
+                filtered.map((service) => (
+                  <tr key={service._id || service.id} className="hover:bg-slate-50/70 transition-colors">
+                    
+                    {/* Thumbnail & Title */}
+                    <td className="py-3.5 px-4">
+                      <div className="flex items-center gap-3">
+                        <div className="w-12 h-9 rounded-lg overflow-hidden relative bg-slate-100 shrink-0 border border-slate-200">
+                          <Image src={service.thumbnail} alt={service.name} fill className="object-cover" />
+                        </div>
+                        <div>
+                          <span className="font-bold text-sm text-navy block">{service.name}</span>
+                          <span className="text-[10px] text-slate-400 font-mono">/{service.slug}</span>
+                        </div>
+                      </div>
+                    </td>
+
+                    {/* Platform */}
+                    <td className="py-3.5 px-4">
+                      <Badge platform={service.platform} size="sm" />
+                    </td>
+
+                    {/* Category */}
+                    <td className="py-3.5 px-4 font-medium text-slate-700">
+                      {service.category}
+                    </td>
+
+                    {/* Pricing */}
+                    <td className="py-3.5 px-4">
+                      <div className="font-mono">
+                        <span className="font-bold text-navy text-sm block">
+                          ${(service.salePrice || service.regularPrice)?.toLocaleString()} USD
+                        </span>
+                        {service.salePrice && (
+                          <span className="text-[10px] text-slate-400 line-through block">
+                            ${service.regularPrice?.toLocaleString()} USD
+                          </span>
+                        )}
+                      </div>
+                    </td>
+
+                    {/* Direct Purchasing Toggle */}
+                    <td className="py-3.5 px-4">
+                      <button
+                        onClick={() => handleToggleDirectPurchase(service)}
+                        className={`px-2.5 py-1 rounded-full font-bold text-[11px] transition-colors ${
+                          service.isDirectPurchaseEnabled
+                            ? 'bg-emerald-100 text-emerald-800'
+                            : 'bg-slate-100 text-slate-600'
+                        }`}
+                      >
+                        {service.isDirectPurchaseEnabled ? 'Enabled' : 'Disabled'}
+                      </button>
+                    </td>
+
+                    {/* Status */}
+                    <td className="py-3.5 px-4">
+                      <span
+                        className={`px-2 py-0.5 rounded-full font-bold text-[10px] ${
+                          service.status === 'published'
+                            ? 'bg-blue-50 text-royal border border-blue-200'
+                            : 'bg-slate-100 text-slate-600'
+                        }`}
+                      >
+                        {service.status}
+                      </span>
+                    </td>
+
+                    {/* Actions */}
+                    <td className="py-3.5 px-4 text-right">
+                      <div className="flex items-center justify-end gap-2">
+                        <Link
+                          href={`/services/${service.slug}`}
+                          target="_blank"
+                          className="p-1 rounded text-slate-400 hover:text-navy"
+                          title="View Live in Marketplace"
+                        >
+                          <ExternalLink className="w-4 h-4" />
+                        </Link>
+                        <Link
+                          href={`/admin/services/${service._id || service.id}/edit`}
+                          className="p-1 rounded text-royal hover:bg-blue-50"
+                          title="Edit Service"
+                        >
+                          <Edit className="w-4 h-4" />
+                        </Link>
+                        <button
+                          onClick={() => handleDelete(service._id || service.id || '')}
+                          className="p-1 rounded text-slate-400 hover:text-rose-600"
+                          title="Delete Service"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      </div>
+                    </td>
+
+                  </tr>
+                ))
+              )}
+            </tbody>
+          </table>
+        </div>
+      </div>
     </div>
   );
 }

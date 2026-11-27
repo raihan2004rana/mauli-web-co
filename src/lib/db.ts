@@ -29,6 +29,12 @@ function ensureFallbackStore(): Record<string, any[]> {
     projects: [],
     inquiries: [],
     services: [],
+    service_packages: [],
+    orders: [],
+    payments: [],
+    coupons: [],
+    customers: [],
+    order_activity: [],
     pricing: [],
     testimonials: [],
     settings: [],
@@ -46,6 +52,26 @@ function saveFallbackStore(data: Record<string, any[]>) {
   } catch (err) {
     console.error('Failed to persist fallback store:', err);
   }
+}
+
+function matchesFilter(item: any, filter: any): boolean {
+  if (!filter || Object.keys(filter).length === 0) return true;
+  for (const [key, val] of Object.entries(filter)) {
+    if (key === '_id' || key === 'id') {
+      if (item._id !== val && item.id !== val) return false;
+    } else if (val && typeof val === 'object') {
+      if ((val as any).$exists !== undefined) {
+        const exists = item[key] !== undefined && item[key] !== null;
+        if ((val as any).$exists !== exists) return false;
+      }
+      if ((val as any).$ne !== undefined) {
+        if (item[key] === (val as any).$ne) return false;
+      }
+    } else if (item[key] !== val) {
+      return false;
+    }
+  }
+  return true;
 }
 
 // Memory cache of fallback store for high speed
@@ -154,16 +180,7 @@ export async function getCollection<T = any>(collectionName: string) {
       let list = [...(memoryStore[collectionName] || [])];
       
       // Filter logic
-      list = list.filter((item) => {
-        for (const [key, val] of Object.entries(filter)) {
-          if (key === '_id' || key === 'id') {
-            if (item._id !== val && item.id !== val) return false;
-          } else if (item[key] !== val) {
-            return false;
-          }
-        }
-        return true;
-      });
+      list = list.filter((item) => matchesFilter(item, filter));
 
       // Sort logic
       if (options.sort) {
@@ -183,16 +200,7 @@ export async function getCollection<T = any>(collectionName: string) {
     },
     findOne: async (filter: any) => {
       const list = memoryStore[collectionName] || [];
-      const found = list.find((item) => {
-        for (const [key, val] of Object.entries(filter)) {
-          if (key === '_id' || key === 'id') {
-            if (item._id === val || item.id === val) return true;
-          } else if (item[key] === val) {
-            return true;
-          }
-        }
-        return false;
-      });
+      const found = list.find((item) => matchesFilter(item, filter));
       return found ? { ...found } : null;
     },
     insertOne: async (doc: any) => {
@@ -212,16 +220,7 @@ export async function getCollection<T = any>(collectionName: string) {
     },
     updateOne: async (filter: any, update: any) => {
       const list = memoryStore[collectionName] || [];
-      const index = list.findIndex((item) => {
-        for (const [key, val] of Object.entries(filter)) {
-          if (key === '_id' || key === 'id') {
-            if (item._id === val || item.id === val) return true;
-          } else if (item[key] === val) {
-            return true;
-          }
-        }
-        return false;
-      });
+      const index = list.findIndex((item) => matchesFilter(item, filter));
 
       if (index === -1) return { matchedCount: 0, modifiedCount: 0 };
       
@@ -236,30 +235,25 @@ export async function getCollection<T = any>(collectionName: string) {
     },
     deleteOne: async (filter: any) => {
       const list = memoryStore[collectionName] || [];
+      const index = list.findIndex((item) => matchesFilter(item, filter));
+      if (index !== -1) {
+        list.splice(index, 1);
+        saveFallbackStore(memoryStore);
+        return { deletedCount: 1, acknowledged: true };
+      }
+      return { deletedCount: 0, acknowledged: true };
+    },
+    deleteMany: async (filter: any = {}) => {
+      const list = memoryStore[collectionName] || [];
       const initialLen = list.length;
-      memoryStore[collectionName] = list.filter((item) => {
-        for (const [key, val] of Object.entries(filter)) {
-          if (key === '_id' || key === 'id') {
-            if (item._id === val || item.id === val) return false;
-          } else if (item[key] === val) {
-            return false;
-          }
-        }
-        return true;
-      });
-      const deletedCount = initialLen - memoryStore[collectionName].length;
+      memoryStore[collectionName] = list.filter((item) => !matchesFilter(item, filter));
       saveFallbackStore(memoryStore);
-      return { deletedCount, acknowledged: true };
+      return { deletedCount: initialLen - memoryStore[collectionName].length, acknowledged: true };
     },
     countDocuments: async (filter: any = {}) => {
       const list = memoryStore[collectionName] || [];
       if (!filter || Object.keys(filter).length === 0) return list.length;
-      return list.filter((item) => {
-        for (const [key, val] of Object.entries(filter)) {
-          if (item[key] !== val) return false;
-        }
-        return true;
-      }).length;
+      return list.filter((item) => matchesFilter(item, filter)).length;
     },
   };
 }

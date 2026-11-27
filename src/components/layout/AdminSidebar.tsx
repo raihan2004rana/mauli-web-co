@@ -8,12 +8,13 @@ import {
   FolderKanban,
   PlusCircle,
   Inbox,
-  DollarSign,
+  ShoppingBag,
+  Ticket,
   Briefcase,
+  DollarSign,
   Settings,
   LogOut,
   ExternalLink,
-  Shield,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -33,10 +34,12 @@ export const AdminSidebar = () => {
 
   const navItems = [
     { name: 'Overview', href: '/admin', icon: LayoutDashboard },
+    { name: 'Orders & Production', href: '/admin/orders', icon: ShoppingBag },
+    { name: 'Services Marketplace', href: '/admin/services', icon: Briefcase },
+    { name: 'Coupons & Promos', href: '/admin/coupons', icon: Ticket },
+    { name: 'Client Inquiries', href: '/admin/inquiries', icon: Inbox },
     { name: 'Portfolio CMS', href: '/admin/portfolio', icon: FolderKanban },
     { name: 'Add Project', href: '/admin/portfolio/new', icon: PlusCircle },
-    { name: 'Client Inquiries', href: '/admin/inquiries', icon: Inbox },
-    { name: 'Services CMS', href: '/admin/services', icon: Briefcase },
     { name: 'Pricing CMS', href: '/admin/pricing', icon: DollarSign },
     { name: 'Settings & SEO', href: '/admin/settings', icon: Settings },
   ];
@@ -55,7 +58,7 @@ export const AdminSidebar = () => {
                 MAULI <span className="text-sky">ADMIN</span>
               </span>
               <span className="text-[10px] uppercase font-mono text-slate-400 block tracking-wider">
-                Agency Control Hub
+                Agency & Marketplace Hub
               </span>
             </div>
           </Link>
@@ -88,13 +91,13 @@ export const AdminSidebar = () => {
       {/* Footer controls */}
       <div className="p-4 border-t border-white/10 space-y-2">
         <Link
-          href="/"
+          href="/services"
           target="_blank"
           className="flex items-center justify-between px-3.5 py-2 rounded-lg text-xs font-medium text-slate-300 hover:text-white hover:bg-white/5 transition-colors"
         >
           <span className="flex items-center gap-2">
             <ExternalLink className="w-3.5 h-3.5 text-sky" />
-            <span>View Public Site</span>
+            <span>Marketplace Store</span>
           </span>
           <span className="text-[10px] bg-white/10 px-1.5 py-0.5 rounded text-slate-400">Live</span>
         </Link>
