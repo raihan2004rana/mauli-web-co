@@ -4,7 +4,7 @@ import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ProductizedService } from '@/lib/types';
-import { ArrowUpRight, ShoppingBag, Clock, Sparkles, CheckCircle2 } from 'lucide-react';
+import { ShoppingBag, ArrowUpRight, Clock, CheckCircle2, Sparkles, Tag } from 'lucide-react';
 
 export const ProductizedServicesPreview = () => {
   const [services, setServices] = useState<ProductizedService[]>([]);
@@ -16,7 +16,6 @@ export const ProductizedServicesPreview = () => {
         const res = await fetch('/api/services');
         const data = await res.json();
         if (data.services) {
-          // Filter published and direct purchase enabled
           const direct = data.services
             .filter((s: ProductizedService) => s.status === 'published' && s.isDirectPurchaseEnabled)
             .slice(0, 3);
@@ -32,43 +31,42 @@ export const ProductizedServicesPreview = () => {
   }, []);
 
   return (
-    <section className="py-24 px-5 sm:px-8 lg:px-12 bg-[#FAF8F5] text-[#0D0D0D] border-b border-[#E8E4DA] relative overflow-hidden">
+    <section className="py-24 sm:py-32 bg-[#FAF9F6] text-deepBlack relative overflow-hidden border-b border-[#E8E1D5]">
       
-      {/* Subtle Sand Texture */}
-      <div className="absolute inset-0 bg-cream-grid opacity-40 pointer-events-none" />
+      {/* Texture */}
+      <div className="absolute inset-0 bg-subtle-grid opacity-50 pointer-events-none" />
 
-      <div className="max-w-[1400px] mx-auto relative z-10 space-y-16">
+      <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 relative z-10 space-y-16">
         
-        {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 pb-8 border-b border-[#E8E4DA]">
-          <div className="space-y-4 max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFFFFF] border border-[#E8E4DA] text-[#0D0D0D] text-xs font-mono uppercase tracking-widest shadow-sm">
-              <Sparkles className="w-3.5 h-3.5 text-[#0D0D0D]" />
-              <span>Direct Checkout &bull; Productized Marketplace</span>
+        {/* Header */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-[#E8E1D5]">
+          <div className="space-y-3 max-w-2xl">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#E8E1D5] text-deepBlack text-xs font-mono uppercase tracking-widest shadow-sm">
+              <ShoppingBag className="w-3.5 h-3.5 text-royalBlue" />
+              <span>Direct Purchasing &bull; Marketplace</span>
             </div>
-            <h2 className="font-heading font-black text-4xl sm:text-5xl lg:text-6xl tracking-tight text-[#0D0D0D]">
-              Curated Packages.{' '}
-              <span className="font-serif italic font-normal text-[#666666] lowercase text-5xl sm:text-6xl lg:text-7xl">
+            <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-deepBlack uppercase">
+              Predefined packages.{' '}
+              <span className="font-serif italic font-normal text-royalBlue lowercase text-5xl sm:text-7xl">
                 fixed
               </span>{' '}
               pricing.
             </h2>
-            <p className="text-[#525252] text-base leading-relaxed">
-              Skip lengthy scoping cycles. Browse our ready-to-purchase, predefined website packages with guaranteed delivery schedules, transparent deliverables, and secure online checkout.
+            <p className="text-[#555555] text-sm sm:text-base leading-relaxed">
+              Skip custom proposals. Purchase turnkey website packages directly with guaranteed timelines and secure Stripe checkout.
             </p>
           </div>
 
           <Link
             href="/services"
-            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#0D0D0D] hover:bg-[#262626] text-white text-xs font-heading font-bold uppercase tracking-wider transition-all duration-200 shadow-sm self-start md:self-auto group"
+            className="btn-black px-7 py-3.5 text-xs font-extrabold uppercase tracking-wider self-start lg:self-auto"
           >
-            <ShoppingBag className="w-4 h-4 text-neutral-400" />
-            <span>Open Public Marketplace</span>
-            <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+            <span>Open Marketplace</span>
+            <ArrowUpRight className="w-4 h-4" />
           </Link>
         </div>
 
-        {/* Productized Services Editorial Cards */}
+        {/* Productized Cards Grid */}
         {services.length > 0 ? (
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
             {services.map((service) => {
@@ -78,89 +76,83 @@ export const ProductizedServicesPreview = () => {
               return (
                 <div
                   key={service._id || service.id || service.slug}
-                  className="bg-[#FFFFFF] rounded-3xl border border-[#E8E4DA] shadow-clean-card hover:shadow-clean-hover hover:border-[#0D0D0D]/30 transition-all duration-300 flex flex-col justify-between overflow-hidden group"
+                  className="bg-white rounded-3xl border border-[#E8E1D5] shadow-clean-card hover:shadow-clean-hover transition-all duration-300 flex flex-col justify-between overflow-hidden group card-lift"
                 >
-                  <div className="space-y-6">
-                    
-                    {/* Thumbnail Image */}
-                    <Link href={`/services/${service.slug}`} className="block relative aspect-[16/10] overflow-hidden bg-[#FAF8F5]">
+                  <div>
+                    {/* Thumbnail */}
+                    <Link href={`/services/${service.slug}`} className="block relative aspect-[16/10] overflow-hidden bg-neutral-100">
                       <Image
                         src={service.thumbnail}
                         alt={service.name}
                         fill
-                        className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                        className="object-cover group-hover:scale-105 transition-transform duration-700"
                         sizes="(max-width: 1024px) 100vw, 33vw"
                       />
-                      <div className="absolute top-4 left-4 bg-[#FFFFFF]/90 backdrop-blur-md px-3 py-1 rounded-full text-[11px] font-mono font-semibold text-[#0D0D0D] tracking-wider border border-[#E8E4DA] shadow-sm">
+                      <div className="absolute top-4 left-4 bg-white/95 backdrop-blur-md px-3 py-1 rounded-full text-[11px] font-bold text-deepBlack tracking-wide shadow-sm">
                         {service.platform}
                       </div>
                       {hasDiscount && (
-                        <div className="absolute top-4 right-4 bg-emerald-600 text-white px-2.5 py-1 rounded-full text-[10px] font-mono font-bold shadow-sm">
-                          {service.discountPercentage}% OFF
+                        <div className="absolute top-4 right-4 bg-vibrantYellow text-deepBlack px-2.5 py-1 rounded-full text-[10px] font-mono font-extrabold shadow-sm flex items-center gap-1">
+                          <Tag className="w-3 h-3" />
+                          <span>{service.discountPercentage}% OFF</span>
                         </div>
                       )}
                     </Link>
 
                     {/* Metadata & Headline */}
-                    <div className="px-7 space-y-3">
-                      <div className="flex items-center justify-between text-xs font-mono text-[#8C8C8C]">
+                    <div className="p-7 space-y-4">
+                      <div className="flex items-center justify-between text-xs font-mono text-[#888888]">
                         <span>{service.category}</span>
-                        <span className="flex items-center gap-1 text-[#0D0D0D] font-bold">
-                          <Clock className="w-3.5 h-3.5 text-[#0D0D0D]" />
+                        <span className="flex items-center gap-1 text-deepBlack font-bold">
+                          <Clock className="w-3.5 h-3.5 text-royalBlue" />
                           <span>{service.deliveryTime}</span>
                         </span>
                       </div>
 
-                      <h3 className="font-heading font-black text-2xl text-[#0D0D0D] group-hover:underline underline-offset-4 transition-colors">
+                      <h3 className="font-heading font-black text-xl text-deepBlack group-hover:text-royalBlue transition-colors leading-snug">
                         <Link href={`/services/${service.slug}`}>
                           {service.name}
                         </Link>
                       </h3>
 
-                      <p className="text-xs text-[#525252] leading-relaxed line-clamp-2">
+                      <p className="text-xs text-[#555555] leading-relaxed line-clamp-2">
                         {service.shortDescription}
                       </p>
-                    </div>
 
-                    {/* Included Deliverables Preview */}
-                    <div className="px-7 pt-4 border-t border-[#E8E4DA] space-y-2">
-                      <span className="text-[10px] font-mono uppercase tracking-widest text-[#8C8C8C] block">
-                        Included Deliverables:
-                      </span>
-                      <ul className="space-y-1.5">
-                        {service.features.slice(0, 3).map((feat, i) => (
-                          <li key={i} className="flex items-start gap-2 text-xs text-[#525252]">
-                            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                      {/* Deliverables snippet */}
+                      <div className="pt-3 border-t border-[#E8E1D5] space-y-1.5 text-xs text-[#555555]">
+                        {service.features.slice(0, 3).map((feat, idx) => (
+                          <div key={idx} className="flex items-center gap-2">
+                            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
                             <span className="line-clamp-1">{feat}</span>
-                          </li>
+                          </div>
                         ))}
-                      </ul>
+                      </div>
                     </div>
-
                   </div>
 
-                  {/* Pricing Bar & Action Button */}
-                  <div className="p-7 pt-5 mt-6 border-t border-[#E8E4DA] flex items-center justify-between bg-[#FAF8F5]">
+                  {/* Pricing Bar & Action */}
+                  <div className="p-7 pt-4 border-t border-[#E8E1D5] bg-[#F5F0E8] flex items-center justify-between">
                     <div>
-                      <span className="text-[10px] font-mono uppercase tracking-wider text-[#8C8C8C] block">
-                        Fixed Price:
+                      <span className="text-[10px] font-mono uppercase text-[#888888] block">
+                        Fixed Rate
                       </span>
                       <div className="flex items-baseline gap-2">
                         {hasDiscount && (
-                          <span className="text-xs text-[#8C8C8C] line-through font-mono">
+                          <span className="text-xs text-[#888888] line-through font-mono">
                             ${service.regularPrice.toLocaleString()}
                           </span>
                         )}
-                        <span className="font-heading font-black text-2xl text-[#0D0D0D]">
+                        <span className="font-heading font-black text-2xl text-deepBlack">
                           ${currentPrice.toLocaleString()}
                         </span>
-                        <span className="text-[10px] font-mono text-[#8C8C8C]">USD</span>
+                        <span className="text-[10px] font-mono text-[#888888]">USD</span>
                       </div>
                     </div>
 
                     <Link
                       href={`/services/${service.slug}`}
-                      className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#0D0D0D] hover:bg-[#262626] text-white text-xs font-heading font-bold uppercase tracking-wider transition-colors"
+                      className="btn-yellow px-5 py-2.5 text-xs font-extrabold uppercase tracking-wider"
                     >
                       <span>Purchase</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />
@@ -172,8 +164,8 @@ export const ProductizedServicesPreview = () => {
             })}
           </div>
         ) : (
-          <div className="text-center py-16 text-[#8C8C8C] font-mono text-sm">
-            Loading curated marketplace collection...
+          <div className="text-center py-16 text-[#888888] font-mono text-xs">
+            Loading curated marketplace packages...
           </div>
         )}
 

@@ -1,52 +1,75 @@
 import React from 'react';
+import Link from 'next/link';
+import { ArrowUpRight, Sparkles, ShieldCheck, Globe2, Award, Zap } from 'lucide-react';
 
 export const StudioStatementSection = () => {
   return (
-    <section className="py-24 px-5 sm:px-8 lg:px-12 bg-[#F4EFE6] text-[#0D0D0D] border-b border-[#E8E4DA] relative overflow-hidden select-none">
+    <section className="py-24 sm:py-32 bg-deepBlack text-white relative overflow-hidden">
       
-      {/* Background Subtle Grid */}
-      <div className="absolute inset-0 bg-cream-grid opacity-50 pointer-events-none" />
+      {/* Background Architectural Grid */}
+      <div className="absolute inset-0 bg-dark-grid opacity-30 pointer-events-none" />
 
-      <div className="max-w-[1400px] mx-auto relative z-10 space-y-12">
+      {/* Halo Lab / AWSMD Subtle Glow Accents */}
+      <div className="absolute -top-24 right-1/4 w-96 h-96 bg-royalBlue/20 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute -bottom-24 left-1/4 w-96 h-96 bg-vibrantYellow/10 rounded-full blur-[140px] pointer-events-none" />
+
+      <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 relative z-10 space-y-16">
         
-        <div className="flex items-center justify-between pb-6 border-b border-[#E8E4DA] text-xs font-mono text-[#8C8C8C] uppercase tracking-widest">
-          <span>07 / Studio Statement</span>
-          <span>Discipline &bull; Point of View</span>
+        {/* Top Header */}
+        <div className="flex items-center justify-between pb-6 border-b border-charcoal text-xs font-mono text-neutral-400 uppercase tracking-widest">
+          <span>04 / Studio Ethos</span>
+          <span>Independent Digital Agency</span>
         </div>
 
-        <div className="max-w-5xl space-y-8">
-          <p className="font-heading font-black text-3xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.08] text-[#0D0D0D]">
-            We don&apos;t build websites that look like{' '}
-            <span className="font-serif italic font-normal text-[#666666] lowercase text-4xl sm:text-6xl lg:text-7xl">
-              every other
-            </span>{' '}
-            website on the internet.
+        {/* Statement Typography Composition */}
+        <div className="max-w-4xl space-y-6">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-vibrantYellow text-xs font-mono uppercase tracking-widest">
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>Digital Experiences With Character</span>
+          </div>
+
+          <h2 className="font-heading font-black text-3xl sm:text-5xl lg:text-6xl tracking-tight text-white uppercase leading-[1.08]">
+            We reject generic templates to build websites that{' '}
+            <span className="text-vibrantYellow">
+              command attention.
+            </span>
+          </h2>
+
+          <p className="text-sm sm:text-lg text-neutral-300 leading-relaxed font-normal max-w-2xl">
+            From custom cloud software to expressive Wix Studio and Squarespace portfolios, we align engineering discipline with world-class editorial polish.
           </p>
 
-          <p className="text-base sm:text-xl text-[#525252] leading-relaxed font-normal max-w-3xl">
-            True digital distinction is not accidental. It is the calculated intersection of editorial typography, uncompromising engineering, and intentional storytelling tailored to your international clientele.
-          </p>
+          <div className="pt-2">
+            <Link
+              href="/about"
+              className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-vibrantYellow hover:underline underline-offset-4 transition-colors group"
+            >
+              <span>Read Studio Biography</span>
+              <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+            </Link>
+          </div>
         </div>
 
-        {/* Dual Statement Tickers */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-6 border-t border-[#E8E4DA] font-mono text-xs">
-          <div className="space-y-1.5 p-6 rounded-2xl bg-[#FFFFFF] border border-[#E8E4DA] shadow-sm">
-            <span className="text-[#0D0D0D] font-bold block">01 / ART-DIRECTED</span>
-            <p className="text-[#525252] leading-relaxed">
-              Every layout is composed with deliberate visual hierarchy, intentional negative space, and custom typography pairings.
-            </p>
+        {/* Metric Impact Counters (Concise Visual Storytelling) */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 pt-6 border-t border-charcoal">
+          <div className="p-6 rounded-2xl bg-charcoal/60 border border-charcoal space-y-1">
+            <span className="text-3xl sm:text-4xl font-black text-vibrantYellow block">40+</span>
+            <span className="text-xs text-neutral-300 font-medium">Digital Builds Launched</span>
           </div>
-          <div className="space-y-1.5 p-6 rounded-2xl bg-[#FFFFFF] border border-[#E8E4DA] shadow-sm">
-            <span className="text-[#0D0D0D] font-bold block">02 / PLATFORM-AGNOSTIC</span>
-            <p className="text-[#525252] leading-relaxed">
-              We recommend the optimal technology stack for your actual operational reality &mdash; Custom Next.js, Wix, or Squarespace.
-            </p>
+
+          <div className="p-6 rounded-2xl bg-charcoal/60 border border-charcoal space-y-1">
+            <span className="text-3xl sm:text-4xl font-black text-white block">100%</span>
+            <span className="text-xs text-neutral-300 font-medium">Source Code &amp; IP Transfer</span>
           </div>
-          <div className="space-y-1.5 p-6 rounded-2xl bg-[#FFFFFF] border border-[#E8E4DA] shadow-sm">
-            <span className="text-[#0D0D0D] font-bold block">03 / COMMERCIAL FOCUS</span>
-            <p className="text-[#525252] leading-relaxed">
-              Aesthetic prestige is meaningless without high conversion rates, rapid load times, and effortless client inquiries.
-            </p>
+
+          <div className="p-6 rounded-2xl bg-charcoal/60 border border-charcoal space-y-1">
+            <span className="text-3xl sm:text-4xl font-black text-softSkyBlue block">12</span>
+            <span className="text-xs text-neutral-300 font-medium">Countries Worldwide</span>
+          </div>
+
+          <div className="p-6 rounded-2xl bg-charcoal/60 border border-charcoal space-y-1">
+            <span className="text-3xl sm:text-4xl font-black text-emerald-400 block">&lt;24h</span>
+            <span className="text-xs text-neutral-300 font-medium">Guaranteed Initial Response</span>
           </div>
         </div>
 

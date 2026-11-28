@@ -79,20 +79,20 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
         {/* Project Header Stage */}
         <div className="space-y-6 max-w-5xl border-b border-white/10 pb-12">
           <div className="flex flex-wrap items-center gap-3">
-            <span className="text-xs font-mono uppercase px-3 py-1 rounded-sm bg-royal text-white font-bold">
+            <span className="text-xs font-mono uppercase px-3 py-1 rounded-full bg-[#FFD84D] text-[#151515] font-bold">
               {project.platform} Platform
             </span>
             <span className="text-xs font-mono uppercase tracking-wider text-softGrey">
               Industry: {project.industry}
             </span>
             {project.isPlaceholder && (
-              <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">
+              <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">
                 Editorial Concept Showcase
               </span>
             )}
           </div>
 
-          <h1 className="font-heading font-black text-5xl sm:text-7xl lg:text-8xl tracking-tightest uppercase text-white leading-[0.95]">
+          <h1 className="font-heading font-black text-5xl sm:text-7xl lg:text-8xl tracking-tight uppercase text-white leading-[0.95]">
             {project.title}
           </h1>
 
@@ -120,7 +120,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
           <div className="lg:col-span-8 space-y-12">
             
             <div className="space-y-6">
-              <span className="text-xs font-mono uppercase tracking-widest text-royal font-bold block">
+              <span className="text-xs font-mono uppercase tracking-widest text-[#FFD84D] font-bold block">
                 01 / THE NARRATIVE & CHALLENGE
               </span>
               <div className="text-base sm:text-lg text-softGrey leading-relaxed font-normal space-y-4 whitespace-pre-line border-l-2 border-white/10 pl-6">
@@ -131,14 +131,14 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
             {/* Key Deliverables & Features */}
             {project.keyFeatures && project.keyFeatures.length > 0 && (
               <div className="space-y-6 pt-6 border-t border-white/10">
-                <span className="text-xs font-mono uppercase tracking-widest text-royal font-bold block">
+                <span className="text-xs font-mono uppercase tracking-widest text-[#FFD84D] font-bold block">
                   02 / ARCHITECTURAL SPECIFICATIONS & HIGHLIGHTS
                 </span>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {project.keyFeatures.map((feat, idx) => (
                     <div
                       key={idx}
-                      className="p-4 rounded-sm bg-white/5 border border-white/10 flex items-start gap-3 text-xs sm:text-sm text-softGrey-light"
+                      className="p-4 rounded-xl bg-white/5 border border-white/10 flex items-start gap-3 text-xs sm:text-sm text-softGrey-light"
                     >
                       <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
                       <span>{feat}</span>
@@ -151,7 +151,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
             {/* Gallery Image Exhibition */}
             {project.galleryImages && project.galleryImages.length > 0 && (
               <div className="space-y-6 pt-6 border-t border-white/10">
-                <span className="text-xs font-mono uppercase tracking-widest text-royal font-bold block">
+                <span className="text-xs font-mono uppercase tracking-widest text-[#FFD84D] font-bold block">
                   03 / VISUAL GALLERY EXHIBITS
                 </span>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
@@ -226,7 +226,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                     href={project.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-sm bg-white/10 hover:bg-royal text-white text-xs font-heading font-black uppercase tracking-wider transition-colors"
+                    className="w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-full bg-white/10 hover:bg-[#FFD84D] hover:text-[#151515] text-white text-xs font-heading font-black uppercase tracking-wider transition-colors"
                   >
                     <span>Inspect Live Surface</span>
                     <ExternalLink className="w-3.5 h-3.5" />
@@ -237,8 +237,8 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
             </div>
 
             {/* Direct Project Inquiry Widget */}
-            <div className="p-6 rounded-sm bg-white/5 border border-white/10 space-y-3">
-              <span className="text-xs font-mono uppercase text-royal font-bold">
+            <div className="p-6 rounded-2xl bg-white/5 border border-white/10 space-y-3">
+              <span className="text-xs font-mono uppercase text-[#FFD84D] font-bold">
                 Like this direction?
               </span>
               <p className="text-xs text-softGrey leading-relaxed">
@@ -246,10 +246,9 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
               </p>
               <Link
                 href="/contact"
-                className="w-full inline-flex items-center justify-center gap-2 py-3 rounded-sm bg-royal hover:bg-royal-hover text-white text-xs font-heading font-black uppercase tracking-wider transition-colors"
+                className="w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-full bg-[#FFD84D] hover:bg-[#ffe066] text-[#151515] text-xs font-heading font-black uppercase tracking-wider transition-colors"
               >
-                <span>Initiate Project Consultation</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
+                <span>Initiate Project Consultation &rarr;</span>
               </Link>
             </div>
 

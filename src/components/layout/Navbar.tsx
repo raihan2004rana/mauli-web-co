@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { ArrowUpRight, Menu, X, ShoppingBag, Sparkles } from 'lucide-react';
+import { ArrowUpRight, Menu, X, ShoppingBag } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 export const Navbar = () => {
@@ -19,7 +19,6 @@ export const Navbar = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Close mobile drawer on route navigation
   useEffect(() => {
     setIsOpen(false);
   }, [pathname]);
@@ -29,10 +28,10 @@ export const Navbar = () => {
   }
 
   const navLinks = [
-    { name: 'Work', href: '/portfolio', count: '04' },
-    { name: 'Services', href: '/services', count: '05' },
-    { name: 'Studio', href: '/about', count: 'About' },
-    { name: 'Contact', href: '/contact', count: 'Inquire' },
+    { name: 'Work', href: '/portfolio' },
+    { name: 'Services', href: '/services' },
+    { name: 'Studio', href: '/about' },
+    { name: 'Contact', href: '/contact' },
   ];
 
   return (
@@ -40,31 +39,29 @@ export const Navbar = () => {
       <header
         className={cn(
           'fixed top-0 left-0 right-0 z-50 transition-all duration-300',
-          scrolled
-            ? 'clean-nav-scrolled py-3.5 text-[#0D0D0D]'
-            : 'clean-nav py-4 sm:py-5 text-[#0D0D0D]'
+          scrolled ? 'nav-blur-scrolled py-3.5' : 'nav-blur py-5'
         )}
       >
         <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12">
           <div className="flex items-center justify-between">
             
-            {/* Studio Identity / Monogram (Lighthouse / AWSMD Clean Typography) */}
-            <Link href="/" className="flex items-center gap-3 group">
-              <div className="w-7 h-7 rounded-lg bg-[#0D0D0D] flex items-center justify-center text-white font-heading font-black text-xs tracking-tight transition-transform duration-200 group-hover:scale-95 shadow-sm">
+            {/* Logo: Monogram + Wordmark */}
+            <Link href="/" className="flex items-center gap-2.5 group">
+              <div className="w-8 h-8 rounded-lg bg-deepBlack flex items-center justify-center text-vibrantYellow font-heading font-black text-sm tracking-tight transition-transform duration-200 group-hover:scale-95 shadow-sm">
                 <span>M</span>
               </div>
-              <div className="flex items-baseline gap-2">
-                <span className="font-heading font-black text-base sm:text-lg tracking-tight uppercase text-[#0D0D0D]">
-                  MAULI <span className="text-[#666666] font-medium">WEB CO.</span>
+              <div className="flex items-baseline gap-1.5">
+                <span className="font-heading font-black text-lg sm:text-xl tracking-tight text-deepBlack uppercase">
+                  MAULI
                 </span>
-                <span className="hidden md:inline-block text-[10px] uppercase font-mono tracking-widest text-[#8C8C8C]">
-                  / Studio
+                <span className="text-xs font-mono tracking-widest text-[#777777] uppercase font-semibold">
+                  WEB CO.
                 </span>
               </div>
             </Link>
 
-            {/* Desktop Center Links */}
-            <nav className="hidden md:flex items-center gap-1 bg-[#FFFFFF]/80 border border-[#E8E4DA] rounded-full px-4 py-1.5 shadow-sm backdrop-blur-md">
+            {/* Desktop Navigation Links (AWSMD & Halo Lab minimal pill bar) */}
+            <nav className="hidden md:flex items-center gap-1 bg-[#FFFFFF] border border-[#E8E1D5] rounded-full px-3 py-1.5 shadow-sm">
               {navLinks.map((link) => {
                 const isActive = pathname === link.href;
                 return (
@@ -72,61 +69,50 @@ export const Navbar = () => {
                     key={link.name}
                     href={link.href}
                     className={cn(
-                      'text-xs font-semibold px-4 py-1.5 rounded-full transition-all duration-200 flex items-center gap-1.5',
+                      'text-xs font-bold px-4 py-2 rounded-full transition-all duration-200 tracking-wide',
                       isActive
-                        ? 'bg-[#0D0D0D] text-white'
-                        : 'text-[#525252] hover:text-[#0D0D0D] hover:bg-[#F3EFE6]/70'
+                        ? 'bg-deepBlack text-white'
+                        : 'text-[#444444] hover:text-deepBlack hover:bg-[#F5F0E8]'
                     )}
                   >
-                    <span>{link.name}</span>
-                    <span className={cn('text-[10px] font-mono opacity-50', isActive && 'text-neutral-400')}>
-                      {link.count}
-                    </span>
+                    {link.name}
                   </Link>
                 );
               })}
             </nav>
 
-            {/* Right Action & Studio Status */}
+            {/* Right Action Cluster */}
             <div className="hidden lg:flex items-center gap-3">
-              
-              {/* Studio Availability Pill */}
-              <div className="flex items-center gap-2 px-3 py-1.5 rounded-full text-[11px] font-mono tracking-tight bg-[#FFFFFF] border border-[#E8E4DA] text-[#525252] shadow-sm">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse-subtle" />
-                <span>Available Q1/Q2</span>
-              </div>
-
-              {/* Instant Purchase CTA */}
               <Link
                 href="/services"
-                className="inline-flex items-center gap-2 text-xs font-semibold px-4 py-2 rounded-full bg-[#FFFFFF] hover:bg-[#F3EFE6] text-[#0D0D0D] border border-[#E8E4DA] transition-all duration-200 shadow-sm"
+                className="inline-flex items-center gap-2 text-xs font-bold px-4 py-2.5 rounded-full bg-[#FFFFFF] text-deepBlack border border-[#E8E1D5] hover:bg-[#F5F0E8] transition-colors shadow-sm"
               >
-                <ShoppingBag className="w-3.5 h-3.5 text-[#525252]" />
+                <ShoppingBag className="w-3.5 h-3.5 text-royalBlue" />
                 <span>Marketplace</span>
               </Link>
 
-              {/* Start Project Primary Action */}
+              {/* Prominent Let's Talk CTA */}
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold px-5 py-2 rounded-full bg-[#0D0D0D] hover:bg-[#262626] text-white shadow-sm transition-all duration-200 group"
+                className="btn-yellow px-5 py-2.5 text-xs font-extrabold uppercase tracking-wider group"
               >
-                <span>Start Project</span>
+                <span>Let&apos;s Talk</span>
                 <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
               </Link>
             </div>
 
-            {/* Mobile Hamburger Toggle */}
+            {/* Mobile Hamburger Button */}
             <div className="flex items-center gap-2 md:hidden">
               <Link
                 href="/contact"
-                className="inline-flex items-center justify-center text-xs font-bold px-3.5 py-1.5 rounded-full bg-[#0D0D0D] text-white"
+                className="btn-yellow px-3.5 py-1.5 text-xs font-extrabold uppercase"
               >
-                Start
+                Let&apos;s Talk
               </Link>
               <button
                 type="button"
                 onClick={() => setIsOpen(!isOpen)}
-                className="p-2 rounded-full bg-[#FFFFFF] border border-[#E8E4DA] text-[#0D0D0D]"
+                className="p-2 rounded-full bg-white border border-[#E8E1D5] text-deepBlack"
                 aria-label="Toggle navigation menu"
               >
                 {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -139,20 +125,20 @@ export const Navbar = () => {
 
       {/* Mobile Drawer */}
       {isOpen && (
-        <div className="fixed inset-0 z-40 bg-[#FAF8F5]/98 backdrop-blur-2xl pt-24 px-6 md:hidden flex flex-col justify-between pb-10">
+        <div className="fixed inset-0 z-40 bg-[#FAF9F6]/98 backdrop-blur-2xl pt-24 px-6 md:hidden flex flex-col justify-between pb-10">
           <div className="space-y-6">
-            <span className="text-xs font-mono uppercase tracking-widest text-[#8C8C8C] block">
-              Navigation
+            <span className="text-xs font-mono uppercase tracking-widest text-[#888888] block">
+              Menu
             </span>
             <div className="space-y-3">
               {navLinks.map((link) => (
                 <Link
                   key={link.name}
                   href={link.href}
-                  className="flex items-center justify-between text-2xl font-black text-[#0D0D0D] py-2 border-b border-[#E8E4DA]"
+                  className="flex items-center justify-between text-3xl font-black text-deepBlack py-2.5 border-b border-[#E8E1D5]"
                 >
                   <span>{link.name}</span>
-                  <span className="text-xs font-mono text-[#8C8C8C]">({link.count})</span>
+                  <ArrowUpRight className="w-5 h-5 text-[#888888]" />
                 </Link>
               ))}
             </div>
@@ -161,17 +147,16 @@ export const Navbar = () => {
           <div className="space-y-3">
             <Link
               href="/services"
-              className="w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-full bg-[#FFFFFF] border border-[#E8E4DA] text-[#0D0D0D] font-bold text-sm"
+              className="w-full inline-flex items-center justify-center gap-2 py-4 rounded-full bg-[#FFFFFF] border border-[#E8E1D5] text-deepBlack font-bold text-sm"
             >
-              <ShoppingBag className="w-4 h-4" />
+              <ShoppingBag className="w-4 h-4 text-royalBlue" />
               <span>Browse Services Marketplace</span>
             </Link>
             <Link
               href="/contact"
-              className="w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-full bg-[#0D0D0D] text-white font-bold text-sm shadow-md"
+              className="w-full btn-yellow py-4 text-sm font-extrabold uppercase tracking-wider"
             >
-              <span>Start Your Project</span>
-              <ArrowUpRight className="w-4 h-4" />
+              <span>Let&apos;s Talk About Your Project</span>
             </Link>
           </div>
         </div>
