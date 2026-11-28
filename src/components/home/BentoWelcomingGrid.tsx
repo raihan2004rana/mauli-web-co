@@ -106,7 +106,7 @@ export const BentoWelcomingGrid = () => {
             {/* Top: Logo & Title */}
             <div className="space-y-6 relative z-10">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-2xl bg-[#FFD84D] text-[#181B1F] flex items-center justify-center font-heading font-black text-xl shadow-lg">
+                <div className="w-10 h-10 rounded-2xl bg-[#CCFF00] text-[#181B1F] flex items-center justify-center font-heading font-black text-xl shadow-lg">
                   M
                 </div>
                 <div>
@@ -120,7 +120,7 @@ export const BentoWelcomingGrid = () => {
               </div>
 
               <div className="space-y-2 pt-4 border-t border-white/10 text-xs font-mono">
-                <span className="text-[#FFD84D] uppercase font-bold tracking-wider block text-[10px]">
+                <span className="text-[#CCFF00] uppercase font-bold tracking-wider block text-[10px]">
                   Core Platform Hubs:
                 </span>
                 <div className="space-y-2">
@@ -139,20 +139,20 @@ export const BentoWelcomingGrid = () => {
                     className="flex items-center justify-between p-2.5 rounded-xl bg-white/5 hover:bg-white/15 text-white/90 hover:text-white transition-all text-xs"
                   >
                     <span className="flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#FFD84D]" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#CCFF00]" />
                       <span>02 / Wix Studio</span>
                     </span>
-                    <ArrowUpRight className="w-3.5 h-3.5 text-[#FFD84D]" />
+                    <ArrowUpRight className="w-3.5 h-3.5 text-[#CCFF00]" />
                   </Link>
                   <Link
                     href="/platform/squarespace"
                     className="flex items-center justify-between p-2.5 rounded-xl bg-white/5 hover:bg-white/15 text-white/90 hover:text-white transition-all text-xs"
                   >
                     <span className="flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#34D399]" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#FFD84D]" />
                       <span>03 / Squarespace 7.1</span>
                     </span>
-                    <ArrowUpRight className="w-3.5 h-3.5 text-[#34D399]" />
+                    <ArrowUpRight className="w-3.5 h-3.5 text-[#FFD84D]" />
                   </Link>
                   <Link
                     href="/platform/seo"
@@ -333,7 +333,7 @@ export const BentoWelcomingGrid = () => {
                 </a>
                 <Link
                   href="/contact"
-                  className="p-3 rounded-2xl bg-[#FFD84D] hover:bg-[#ffe066] text-[#151515] transition-all flex items-center justify-center font-bold"
+                  className="p-3 rounded-2xl bg-[#CCFF00] hover:bg-[#b8e600] text-[#151515] transition-all flex items-center justify-center font-bold"
                   title="Book Call"
                 >
                   <Calendar className="w-4 h-4" />
@@ -347,7 +347,7 @@ export const BentoWelcomingGrid = () => {
             </motion.div>
 
             {/* ------------------------------------------------------------ */}
-            {/* CARD 5 (MIDDLE RIGHT TALL): WIX STUDIO (VIBRANT YELLOW!)     */}
+            {/* CARD 5 (MIDDLE RIGHT TALL): WIX STUDIO (NEON LIME #CCFF00!)  */}
             {/* DIRECTION: Flies in from RIGHT (x: 120)                      */}
             {/* ------------------------------------------------------------ */}
             <motion.div
@@ -358,14 +358,14 @@ export const BentoWelcomingGrid = () => {
             >
               <Link
                 href="/platform/wix"
-                className="h-full rounded-[32px] bg-[#FFD84D] text-[#151515] p-7 sm:p-8 flex flex-col justify-between shadow-sm relative overflow-hidden group hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 min-h-[340px] block"
+                className="h-full rounded-[32px] bg-[#CCFF00] text-[#151515] p-7 sm:p-8 flex flex-col justify-between shadow-sm relative overflow-hidden group hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 min-h-[340px] block"
               >
                 <div className="space-y-4 relative z-10">
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-mono uppercase tracking-widest px-3 py-1 rounded-full bg-[#151515] text-[#FFD84D] font-bold">
-                      VIBRANT YELLOW &bull; WIX STUDIO
+                    <span className="text-[10px] font-mono uppercase tracking-widest px-3 py-1 rounded-full bg-[#151515] text-[#CCFF00] font-bold">
+                      NEON LIME &bull; WIX STUDIO
                     </span>
-                    <span className="w-8 h-8 rounded-full bg-[#151515] flex items-center justify-center text-[#FFD84D] group-hover:scale-110 transition-all">
+                    <span className="w-8 h-8 rounded-full bg-[#151515] flex items-center justify-center text-[#CCFF00] group-hover:scale-110 transition-all">
                       <ArrowUpRight className="w-4 h-4" />
                     </span>
                   </div>
@@ -374,12 +374,12 @@ export const BentoWelcomingGrid = () => {
                     Bringing Vision to Life With Fluid Design
                   </h3>
 
-                  <p className="text-xs sm:text-sm text-[#333333] leading-relaxed max-w-sm">
+                  <p className="text-xs sm:text-sm text-[#222222] leading-relaxed max-w-sm">
                     Sub-second global CDN delivery, fluid proportional responsive canvases, and complete marketing agility without developer bottlenecks.
                   </p>
 
                   <div className="pt-2">
-                    <span className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#151515] hover:bg-black text-[#FFD84D] font-heading font-bold text-xs uppercase tracking-wider transition-all shadow-md">
+                    <span className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#151515] hover:bg-black text-[#CCFF00] font-heading font-bold text-xs uppercase tracking-wider transition-all shadow-md">
                       <span>Explore Wix Studio Hub &rarr;</span>
                     </span>
                   </div>
@@ -388,16 +388,16 @@ export const BentoWelcomingGrid = () => {
                 {/* Bottom Pricing & Delivery details */}
                 <div className="relative z-10 pt-8 border-t border-black/10 flex items-center justify-between">
                   <div>
-                    <span className="text-[10px] font-mono text-[#555555] uppercase block">Starting Investment:</span>
+                    <span className="text-[10px] font-mono text-[#444444] uppercase block">Starting Investment:</span>
                     <span className="text-xl font-heading font-black text-[#151515]">$1,450 USD</span>
                   </div>
-                  <div className="text-xs font-mono text-[#333333] font-semibold">
+                  <div className="text-xs font-mono text-[#222222] font-semibold">
                     Fixed Pricing &bull; 7–10 Days Delivery
                   </div>
                 </div>
 
                 {/* Decorative background glow */}
-                <div className="absolute -bottom-16 -right-16 w-56 h-56 rounded-full bg-gradient-to-tr from-[#ffe066] to-[#FACC15] opacity-50 blur-2xl group-hover:scale-125 transition-transform duration-700 pointer-events-none" />
+                <div className="absolute -bottom-16 -right-16 w-56 h-56 rounded-full bg-gradient-to-tr from-[#b8e600] to-[#a3cc00] opacity-40 blur-2xl group-hover:scale-125 transition-transform duration-700 pointer-events-none" />
               </Link>
             </motion.div>
 
@@ -408,7 +408,7 @@ export const BentoWelcomingGrid = () => {
           {/* ============================================================== */}
 
           {/* -------------------------------------------------------------- */}
-          {/* CARD 6: SQUARESPACE 7.1 (MINT GREEN! NO MORE BROWN!)           */}
+          {/* CARD 6: SQUARESPACE 7.1 (VIBRANT YELLOW #FFD84D!)               */}
           {/* DIRECTION: Flies in from BOTTOM-LEFT (x: -100, y: 100)         */}
           {/* -------------------------------------------------------------- */}
           <motion.div
@@ -419,36 +419,39 @@ export const BentoWelcomingGrid = () => {
           >
             <Link
               href="/platform/squarespace"
-              className="h-full rounded-[32px] bg-[#0D9488] text-white p-7 sm:p-8 flex flex-col justify-between shadow-sm relative overflow-hidden group hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 min-h-[280px] block"
+              className="h-full rounded-[32px] bg-[#FFD84D] text-[#151515] p-7 sm:p-8 flex flex-col justify-between shadow-sm relative overflow-hidden group hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 min-h-[280px] block"
             >
               <div className="space-y-4 relative z-10">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-mono uppercase tracking-widest px-3 py-1 rounded-full bg-white/20 text-white border border-white/20 font-bold">
-                    MINT GREEN &bull; SQUARESPACE 7.1
+                  <span className="text-[10px] font-mono uppercase tracking-widest px-3 py-1 rounded-full bg-[#151515] text-[#FFD84D] font-bold">
+                    VIBRANT YELLOW &bull; SQUARESPACE 7.1
                   </span>
-                  <span className="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center text-white group-hover:bg-white group-hover:text-[#0D9488] group-hover:scale-110 transition-all">
+                  <span className="w-8 h-8 rounded-full bg-[#151515] flex items-center justify-center text-[#FFD84D] group-hover:scale-110 transition-all">
                     <ArrowUpRight className="w-4 h-4" />
                   </span>
                 </div>
 
-                <h3 className="text-2xl sm:text-3xl font-heading font-black tracking-tight text-white leading-tight">
+                <h3 className="text-2xl sm:text-3xl font-heading font-black tracking-tight text-[#151515] leading-tight">
                   Curated Editorial Monographs
                 </h3>
 
-                <p className="text-xs text-teal-100/90 leading-relaxed">
+                <p className="text-xs text-[#333333] leading-relaxed">
                   Pristine typography hierarchy for luxury ateliers, fine artists, and architects. Zero maintenance overhead.
                 </p>
               </div>
 
-              <div className="relative z-10 pt-6 border-t border-white/20 flex items-center justify-between">
+              <div className="relative z-10 pt-6 border-t border-black/10 flex items-center justify-between">
                 <div>
-                  <span className="text-[10px] font-mono text-teal-200 uppercase block">Starting Investment:</span>
-                  <span className="text-lg font-heading font-black text-white">$1,250 USD</span>
+                  <span className="text-[10px] font-mono text-[#555555] uppercase block">Starting Investment:</span>
+                  <span className="text-lg font-heading font-black text-[#151515]">$1,250 USD</span>
                 </div>
-                <div className="text-xs font-bold text-white group-hover:translate-x-1 transition-transform">
+                <div className="text-xs font-bold text-[#151515] group-hover:translate-x-1 transition-transform">
                   <span>Explore &rarr;</span>
                 </div>
               </div>
+
+              {/* Decorative background glow */}
+              <div className="absolute -bottom-16 -right-16 w-56 h-56 rounded-full bg-gradient-to-tr from-[#ffe066] to-[#FACC15] opacity-50 blur-2xl group-hover:scale-125 transition-transform duration-700 pointer-events-none" />
             </Link>
           </motion.div>
 

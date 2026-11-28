@@ -175,9 +175,9 @@ const PLATFORM_DATA: Record<string, PlatformConfig> = {
     subheadline: 'Crafted on Wix Studio’s advanced responsive design engine. Combines fluid typography, custom CSS animations, and seamless marketing team independence without touching code.',
     icon: Layout,
     themeColor: '#151515',
-    themeBg: 'bg-[#FFD84D]',
-    accentGradient: 'from-[#FFD84D] via-[#FACC15] to-[#EAB308]',
-    buttonClass: 'bg-[#151515] hover:bg-black text-[#FFD84D] font-black shadow-xl',
+    themeBg: 'bg-[#CCFF00]',
+    accentGradient: 'from-[#CCFF00] via-[#b8e600] to-[#a3cc00]',
+    buttonClass: 'bg-[#151515] hover:bg-black text-[#CCFF00] font-black shadow-xl',
     cardBg: 'bg-black/10 border-black/15 text-[#151515]',
     textColor: 'text-[#151515]',
     specs: [
@@ -276,12 +276,12 @@ const PLATFORM_DATA: Record<string, PlatformConfig> = {
     headline: 'Immaculate Typography & Curated Monograph Portfolios',
     subheadline: 'Designed on Squarespace 7.1 Fluid Engine. Perfect for architects, interior design studios, fine artists, and boutique consulting ateliers who demand editorial elegance with zero maintenance.',
     icon: Compass,
-    themeColor: '#6EE7B7',
-    themeBg: 'bg-[#0D9488]',
-    accentGradient: 'from-[#0D9488] via-[#0F766E] to-[#115E59]',
-    buttonClass: 'bg-[#151515] hover:bg-black text-white font-black shadow-xl',
-    cardBg: 'bg-white/10 border-white/20',
-    textColor: 'text-white',
+    themeColor: '#151515',
+    themeBg: 'bg-[#FFD84D]',
+    accentGradient: 'from-[#FFD84D] via-[#FACC15] to-[#EAB308]',
+    buttonClass: 'bg-[#151515] hover:bg-black text-[#FFD84D] font-black shadow-xl',
+    cardBg: 'bg-black/10 border-black/15 text-[#151515]',
+    textColor: 'text-[#151515]',
     specs: [
       { label: 'Hosting & Security', value: '100% Fully Managed by Squarespace' },
       { label: 'Typography Standard', value: 'Curated Editorial Typekit Grids' },
@@ -503,7 +503,7 @@ export default function DedicatedPlatformPage({ params }: PlatformPageProps) {
   }
 
   const Icon = platform.icon;
-  const isLight = platform.id === 'wix';
+  const isLight = platform.id === 'wix' || platform.id === 'squarespace';
 
   return (
     <div className={`min-h-screen ${platform.themeBg} ${isLight ? 'text-[#151515]' : platform.textColor} pt-32 pb-32 relative overflow-hidden transition-colors duration-500`}>
@@ -511,7 +511,7 @@ export default function DedicatedPlatformPage({ params }: PlatformPageProps) {
       {/* Background Architectural Ambient Glow */}
       <div 
         className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[500px] blur-[150px] opacity-40 pointer-events-none rounded-full"
-        style={{ backgroundColor: isLight ? '#FFF380' : platform.themeColor }}
+        style={{ backgroundColor: isLight ? (platform.id === 'wix' ? '#D9FF33' : '#FFF380') : platform.themeColor }}
       />
       
       {/* Subtle blueprint grid overlay */}

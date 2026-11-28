@@ -25,14 +25,19 @@ export const Footer = () => {
         {/* Top Row: Brand & Quick Actions */}
         <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 pb-14 border-b border-[#EAE6DF]">
           <div className="space-y-3 max-w-xl">
-            <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-[#151515] flex items-center justify-center text-white font-heading font-black text-sm shadow-sm">
+            <Link href="/" className="flex items-center gap-2.5 group inline-flex">
+              <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#CCFF00] flex items-center justify-center text-[#151515] font-heading font-black text-sm sm:text-base tracking-tight transition-transform duration-200 group-hover:scale-95 shadow-sm">
                 <span>M</span>
               </div>
-              <span className="font-heading font-black text-2xl tracking-tight text-[#151515] uppercase">
-                MAULI <span className="text-[#2563EB]">WEB CO.</span>
-              </span>
-            </div>
+              <div className="flex items-baseline gap-1.5">
+                <span className="font-heading font-black text-lg sm:text-xl tracking-tight text-[#151515] uppercase">
+                  MAULI
+                </span>
+                <span className="text-xs font-mono tracking-widest text-[#777777] uppercase font-semibold">
+                  WEB CO.
+                </span>
+              </div>
+            </Link>
             <p className="text-[#555555] text-sm leading-relaxed">
               We design and engineer high-performance digital experiences across Custom Next.js, Wix Studio, and Squarespace for visionary businesses worldwide.
             </p>

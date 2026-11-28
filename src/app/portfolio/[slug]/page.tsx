@@ -66,6 +66,24 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
   // Dynamic Theme Palette matching the Welcome Cards
   const theme = isWix
     ? {
+        bg: 'bg-[#CCFF00]',
+        textColor: 'text-[#151515]',
+        headingColor: 'text-[#151515]',
+        subtextColor: 'text-black/80',
+        mutedColor: 'text-black/60',
+        borderColor: 'border-black/15',
+        cardBg: 'bg-white text-[#151515] border-black/10 shadow-xl',
+        glassBg: 'bg-black/5 border-black/10 text-[#151515]',
+        badgeBg: 'bg-[#151515] text-[#CCFF00]',
+        accentTag: 'bg-[#151515] text-[#CCFF00]',
+        btnPrimary: 'bg-[#151515] hover:bg-black text-[#CCFF00]',
+        checkColor: '#151515',
+        glowBg: 'bg-[#b8e600]',
+        indicatorColor: '#151515',
+        isLight: true,
+      }
+    : isSquarespace
+    ? {
         bg: 'bg-[#FFD84D]',
         textColor: 'text-[#151515]',
         headingColor: 'text-[#151515]',
@@ -81,24 +99,6 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
         glowBg: 'bg-[#FACC15]',
         indicatorColor: '#151515',
         isLight: true,
-      }
-    : isSquarespace
-    ? {
-        bg: 'bg-[#0D9488]',
-        textColor: 'text-white',
-        headingColor: 'text-white',
-        subtextColor: 'text-teal-100/90',
-        mutedColor: 'text-white/70',
-        borderColor: 'border-white/20',
-        cardBg: 'bg-white/10 backdrop-blur-md border-white/20 text-white shadow-xl',
-        glassBg: 'bg-white/10 border-white/20 text-white',
-        badgeBg: 'bg-white text-[#0D9488]',
-        accentTag: 'bg-white/20 text-white',
-        btnPrimary: 'bg-[#151515] hover:bg-black text-white',
-        checkColor: '#6EE7B7',
-        glowBg: 'bg-[#0F766E]',
-        indicatorColor: '#6EE7B7',
-        isLight: false,
       }
     : {
         // Custom Next.js (Royal Blue)

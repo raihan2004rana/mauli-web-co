@@ -498,12 +498,19 @@ async function runTests() {
     }
   });
 
-  await test('Wix Studio Hero (/platform/wix) renders bright yellow without black blur glow', async () => {
+  await test('Wix Studio Hero (/platform/wix) renders neon lime #CCFF00 without black blur glow', async () => {
     const res = await request({ path: '/platform/wix', method: 'GET' });
     if (res.statusCode !== 200) throw new Error(`Expected 200, got ${res.statusCode}`);
-    // Verify the ambient glow div has the warm golden glow and not the dark black blur glow
-    if (!res.body.includes('#FFF380') && !res.body.includes('rgb(255, 243, 128)')) {
-      throw new Error('Wix Studio hero missing bright ambient glow #FFF380');
+    if (!res.body.includes('bg-[#CCFF00]')) {
+      throw new Error('Wix Studio hero missing neon lime #CCFF00 background');
+    }
+  });
+
+  await test('Squarespace Platform (/platform/squarespace) renders vibrant yellow #FFD84D', async () => {
+    const res = await request({ path: '/platform/squarespace', method: 'GET' });
+    if (res.statusCode !== 200) throw new Error(`Expected 200, got ${res.statusCode}`);
+    if (!res.body.includes('bg-[#FFD84D]')) {
+      throw new Error('Squarespace platform missing vibrant yellow #FFD84D background');
     }
   });
 

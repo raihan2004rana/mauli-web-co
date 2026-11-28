@@ -47,11 +47,11 @@ export const Navbar = () => {
             
             {/* Logo: Monogram + Wordmark */}
             <Link href="/" className="flex items-center gap-2.5 group">
-              <div className="w-8 h-8 rounded-lg bg-deepBlack flex items-center justify-center text-vibrantYellow font-heading font-black text-sm tracking-tight transition-transform duration-200 group-hover:scale-95 shadow-sm">
+              <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#CCFF00] flex items-center justify-center text-[#151515] font-heading font-black text-sm sm:text-base tracking-tight transition-transform duration-200 group-hover:scale-95 shadow-sm">
                 <span>M</span>
               </div>
               <div className="flex items-baseline gap-1.5">
-                <span className="font-heading font-black text-lg sm:text-xl tracking-tight text-deepBlack uppercase">
+                <span className="font-heading font-black text-lg sm:text-xl tracking-tight text-[#151515] uppercase">
                   MAULI
                 </span>
                 <span className="text-xs font-mono tracking-widest text-[#777777] uppercase font-semibold">
