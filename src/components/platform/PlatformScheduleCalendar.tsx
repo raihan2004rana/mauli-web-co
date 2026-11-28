@@ -27,7 +27,7 @@ interface PlatformScheduleCalendarProps {
 
 export const PlatformScheduleCalendar: React.FC<PlatformScheduleCalendarProps> = ({
   platformName,
-  themeColor = '#2563EB',
+  themeColor = '#0000FF',
   themeBg,
   buttonClass,
 }) => {
@@ -55,28 +55,28 @@ export const PlatformScheduleCalendar: React.FC<PlatformScheduleCalendarProps> =
   const isCustom = (platformName || '').toLowerCase().includes('custom') || (platformName || '').toLowerCase().includes('next');
 
   const selectedDayStyle = isWix
-    ? 'bg-[#151515] text-[#FFD84D] shadow-md font-black scale-105'
+    ? 'bg-[#151515] text-[#CCFF00] shadow-md font-black scale-105'
     : isSquarespace
-    ? 'bg-[#0D9488] text-white shadow-md font-bold scale-105'
-    : 'bg-[#2563EB] text-white shadow-md font-bold scale-105';
+    ? 'bg-[#151515] text-[#FFFF00] shadow-md font-black scale-105'
+    : 'bg-[#0000FF] text-white shadow-md font-bold scale-105';
 
   const dotColor = isWix
     ? 'bg-[#151515]'
     : isSquarespace
-    ? 'bg-[#0D9488]'
-    : 'bg-[#2563EB]';
+    ? 'bg-[#151515]'
+    : 'bg-[#0000FF]';
 
   const slotActiveStyle = isWix
-    ? 'border-2 border-[#151515] bg-[#FFD84D]/25 text-[#151515] font-black shadow-xs'
+    ? 'border-2 border-[#151515] bg-[#CCFF00]/30 text-[#151515] font-black shadow-xs'
     : isSquarespace
-    ? 'border-2 border-[#0D9488] bg-teal-50 text-[#0D9488] font-bold shadow-xs'
-    : 'border-2 border-[#2563EB] bg-blue-50 text-[#2563EB] font-bold shadow-xs';
+    ? 'border-2 border-[#151515] bg-[#FFFF00]/30 text-[#151515] font-black shadow-xs'
+    : 'border-2 border-[#0000FF] bg-blue-50 text-[#0000FF] font-bold shadow-xs';
 
   const confirmBtnStyle = isWix
-    ? 'bg-[#151515] hover:bg-black text-[#FFD84D]'
+    ? 'bg-[#151515] hover:bg-black text-[#CCFF00]'
     : isSquarespace
-    ? 'bg-[#0D9488] hover:bg-[#0F766E] text-white'
-    : 'bg-[#151515] hover:bg-black text-white';
+    ? 'bg-[#151515] hover:bg-black text-[#FFFF00]'
+    : 'bg-[#0000FF] hover:bg-[#0000CC] text-white font-bold';
 
   const formatSlot = (slot: string, is24: boolean) => {
     if (is24) return slot;

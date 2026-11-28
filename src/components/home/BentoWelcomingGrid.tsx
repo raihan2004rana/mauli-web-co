@@ -83,7 +83,7 @@ export const BentoWelcomingGrid = () => {
             <span>&bull;</span>
             <Link href="/about" className="hover:text-[#151515] transition-colors">Studio</Link>
             <span>&bull;</span>
-            <Link href="/contact" className="hover:text-[#2563EB] font-bold text-[#151515] transition-colors">Contact ↗</Link>
+            <Link href="/contact" className="hover:text-[#0000FF] font-bold text-[#151515] transition-colors">Contact ↗</Link>
           </div>
         </motion.div>
 
@@ -149,10 +149,10 @@ export const BentoWelcomingGrid = () => {
                     className="flex items-center justify-between p-2.5 rounded-xl bg-white/5 hover:bg-white/15 text-white/90 hover:text-white transition-all text-xs"
                   >
                     <span className="flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#FFD84D]" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#FFFF00]" />
                       <span>03 / Squarespace 7.1</span>
                     </span>
-                    <ArrowUpRight className="w-3.5 h-3.5 text-[#FFD84D]" />
+                    <ArrowUpRight className="w-3.5 h-3.5 text-[#FFFF00]" />
                   </Link>
                   <Link
                     href="/platform/seo"
@@ -199,7 +199,7 @@ export const BentoWelcomingGrid = () => {
             >
               <Link
                 href="/platform/custom"
-                className="h-full rounded-[32px] bg-[#2563EB] text-white p-7 sm:p-8 flex flex-col justify-between shadow-sm relative overflow-hidden group hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 min-h-[300px] block"
+                className="h-full rounded-[32px] bg-[#0000FF] text-white p-7 sm:p-8 flex flex-col justify-between shadow-sm relative overflow-hidden group hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 min-h-[300px] block"
               >
                 {/* Subtle blueprint grid */}
                 <div className="absolute inset-0 bg-subtle-grid opacity-20 pointer-events-none" />
@@ -207,9 +207,9 @@ export const BentoWelcomingGrid = () => {
                 <div className="space-y-4 relative z-10">
                   <div className="flex items-center justify-between">
                     <span className="text-[10px] font-mono uppercase tracking-widest px-3 py-1 rounded-full bg-white/20 text-white font-bold border border-white/20">
-                      ROYAL BLUE &bull; CUSTOM NEXT.JS
+                      ELECTRIC BLUE &bull; CUSTOM NEXT.JS
                     </span>
-                    <span className="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center text-white group-hover:bg-white group-hover:text-[#2563EB] group-hover:scale-110 transition-all">
+                    <span className="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center text-white group-hover:bg-white group-hover:text-[#0000FF] group-hover:scale-110 transition-all">
                       <ArrowUpRight className="w-4 h-4" />
                     </span>
                   </div>
@@ -265,7 +265,7 @@ export const BentoWelcomingGrid = () => {
                 </span>
                 <Link
                   href="/contact"
-                  className="text-xs font-heading font-black text-[#151515] hover:text-[#2563EB] uppercase tracking-wider flex items-center gap-1 transition-colors"
+                  className="text-xs font-heading font-black text-[#151515] hover:text-[#0000FF] uppercase tracking-wider flex items-center gap-1 transition-colors"
                 >
                   <span>Start Inquiry</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
@@ -419,14 +419,14 @@ export const BentoWelcomingGrid = () => {
           >
             <Link
               href="/platform/squarespace"
-              className="h-full rounded-[32px] bg-[#FFD84D] text-[#151515] p-7 sm:p-8 flex flex-col justify-between shadow-sm relative overflow-hidden group hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 min-h-[280px] block"
+              className="h-full rounded-[32px] bg-[#FFFF00] text-[#151515] p-7 sm:p-8 flex flex-col justify-between shadow-sm relative overflow-hidden group hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 min-h-[280px] block"
             >
               <div className="space-y-4 relative z-10">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-mono uppercase tracking-widest px-3 py-1 rounded-full bg-[#151515] text-[#FFD84D] font-bold">
-                    VIBRANT YELLOW &bull; SQUARESPACE 7.1
+                  <span className="text-[10px] font-mono uppercase tracking-widest px-3 py-1 rounded-full bg-[#151515] text-[#FFFF00] font-bold">
+                    CANARY YELLOW &bull; SQUARESPACE 7.1
                   </span>
-                  <span className="w-8 h-8 rounded-full bg-[#151515] flex items-center justify-center text-[#FFD84D] group-hover:scale-110 transition-all">
+                  <span className="w-8 h-8 rounded-full bg-[#151515] flex items-center justify-center text-[#FFFF00] group-hover:scale-110 transition-all">
                     <ArrowUpRight className="w-4 h-4" />
                   </span>
                 </div>
@@ -451,7 +451,7 @@ export const BentoWelcomingGrid = () => {
               </div>
 
               {/* Decorative background glow */}
-              <div className="absolute -bottom-16 -right-16 w-56 h-56 rounded-full bg-gradient-to-tr from-[#ffe066] to-[#FACC15] opacity-50 blur-2xl group-hover:scale-125 transition-transform duration-700 pointer-events-none" />
+              <div className="absolute -bottom-16 -right-16 w-56 h-56 rounded-full bg-gradient-to-tr from-[#FFEE00] to-[#E6E600] opacity-50 blur-2xl group-hover:scale-125 transition-transform duration-700 pointer-events-none" />
             </Link>
           </motion.div>
 
@@ -471,10 +471,10 @@ export const BentoWelcomingGrid = () => {
             >
               <div className="space-y-4 relative z-10">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-mono uppercase tracking-widest px-3 py-1 rounded-full bg-white/10 text-[#FFD84D] font-bold border border-white/15">
+                  <span className="text-[10px] font-mono uppercase tracking-widest px-3 py-1 rounded-full bg-white/10 text-[#FFFF00] font-bold border border-white/15">
                     SEO &amp; SPEED PERFORMANCE
                   </span>
-                  <span className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-[#FFD84D] group-hover:bg-[#FFD84D] group-hover:text-black group-hover:scale-110 transition-all">
+                  <span className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-[#FFFF00] group-hover:bg-[#FFFF00] group-hover:text-black group-hover:scale-110 transition-all">
                     <ArrowUpRight className="w-4 h-4" />
                   </span>
                 </div>
@@ -491,7 +491,7 @@ export const BentoWelcomingGrid = () => {
               <div className="relative z-10 pt-6 border-t border-white/10 flex items-center justify-between">
                 <div>
                   <span className="text-[10px] font-mono text-neutral-400 uppercase block">Audit Sprint:</span>
-                  <span className="text-lg font-heading font-black text-[#FFD84D]">$450 USD</span>
+                  <span className="text-lg font-heading font-black text-[#FFFF00]">$450 USD</span>
                 </div>
                 <div className="text-xs font-bold text-white group-hover:translate-x-1 transition-transform">
                   <span>View SEO Hub &rarr;</span>
@@ -558,7 +558,7 @@ export const BentoWelcomingGrid = () => {
 
               <Link
                 href="/contact"
-                className="text-xs font-mono font-bold text-[#2563EB] hover:underline"
+                className="text-xs font-mono font-bold text-[#0000FF] hover:underline"
               >
                 Schedule &rarr;
               </Link>

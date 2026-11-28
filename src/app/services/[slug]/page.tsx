@@ -95,7 +95,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                 {service.category}
               </span>
               {service.salePrice && service.salePrice < service.regularPrice && (
-                <span className="text-xs font-bold text-[#151515] bg-[#FFD84D] px-2.5 py-1 rounded-full">
+                <span className="text-xs font-bold text-[#151515] bg-[#FFFF00] px-2.5 py-1 rounded-full">
                   {service.discountPercentage}% Discount Active
                 </span>
               )}
@@ -129,7 +129,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
             <div className="pt-2">
               <a
                 href="#purchase-flow"
-                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#FFD84D] hover:bg-[#ffe066] text-[#151515] font-bold text-sm shadow-sm transition-all"
+                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#FFFF00] hover:bg-[#E6E600] text-[#151515] font-bold text-sm shadow-sm transition-all"
               >
                 <span>Select Package & Purchase</span>
                 <ArrowRight className="w-4 h-4" />
@@ -193,7 +193,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                 <div className="space-y-2">
                   {service.customerRequirements.map((req, idx) => (
                     <div key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#404040] p-3 rounded-xl bg-[#FAF9F6] border border-[#E8E1D5]">
-                      <span className="w-5 h-5 rounded-full bg-[#151515] text-[#FFD84D] font-bold text-xs flex items-center justify-center shrink-0">
+                      <span className="w-5 h-5 rounded-full bg-[#151515] text-[#FFFF00] font-bold text-xs flex items-center justify-center shrink-0">
                         {idx + 1}
                       </span>
                       <span>{req}</span>
@@ -225,7 +225,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
           <div className="lg:col-span-4 space-y-6">
             <div className="bg-[#151515] rounded-3xl p-7 text-white space-y-5 shadow-black-card border border-[#242424]">
               <div>
-                <span className="text-xs font-bold uppercase tracking-wider text-[#FFD84D] block">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#FFFF00] block">
                   Mauli Web Co. Standards
                 </span>
                 <h4 className="font-heading font-black text-xl text-white mt-1">
@@ -235,15 +235,15 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
 
               <div className="space-y-3 text-xs text-neutral-300">
                 <div className="flex items-start gap-2.5">
-                  <ShieldCheck className="w-4 h-4 text-[#FFD84D] shrink-0 mt-0.5" />
+                  <ShieldCheck className="w-4 h-4 text-[#FFFF00] shrink-0 mt-0.5" />
                   <span><strong>100% IP Ownership:</strong> Complete code and platform admin rights transferred upon launch.</span>
                 </div>
                 <div className="flex items-start gap-2.5">
-                  <ShieldCheck className="w-4 h-4 text-[#FFD84D] shrink-0 mt-0.5" />
+                  <ShieldCheck className="w-4 h-4 text-[#FFFF00] shrink-0 mt-0.5" />
                   <span><strong>Senior Execution:</strong> Designed and verified by senior international architects.</span>
                 </div>
                 <div className="flex items-start gap-2.5">
-                  <ShieldCheck className="w-4 h-4 text-[#FFD84D] shrink-0 mt-0.5" />
+                  <ShieldCheck className="w-4 h-4 text-[#FFFF00] shrink-0 mt-0.5" />
                   <span><strong>Fixed Investment:</strong> Zero unexpected developer invoices or hidden fees.</span>
                 </div>
               </div>

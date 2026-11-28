@@ -35,9 +35,9 @@ const PLATFORM_PILLARS: PlatformPillar[] = [
     id: 'custom',
     name: 'Custom Next.js & Edge APIs',
     badge: 'Bespoke Computational Scale',
-    badgeColor: 'bg-[#2563EB] text-white',
-    themeBg: 'hover:border-[#2563EB]/40',
-    accentColor: '#2563EB',
+    badgeColor: 'bg-[#0000FF] text-white',
+    themeBg: 'hover:border-[#0000FF]/40',
+    accentColor: '#0000FF',
     icon: Code2,
     whenToChoose: 'When computational logic demands bespoke API routing, microservices, complex dashboards, and 100% full Git source code rights without platform limits.',
     idealFor: 'FinTech, Enterprise SaaS, AI Tools & Custom Portals',
@@ -63,9 +63,9 @@ const PLATFORM_PILLARS: PlatformPillar[] = [
     id: 'squarespace',
     name: 'Squarespace Monographs',
     badge: 'Editorial Typography & Grid',
-    badgeColor: 'bg-[#FFD84D] text-[#151515]',
-    themeBg: 'hover:border-[#FFD84D]/40',
-    accentColor: '#FFD84D',
+    badgeColor: 'bg-[#FFFF00] text-[#151515]',
+    themeBg: 'hover:border-[#FFFF00]/40',
+    accentColor: '#FFFF00',
     icon: Compass,
     whenToChoose: 'When editorial elegance, timeless grid curation, and effortless client autonomy provide optimal business economics.',
     idealFor: 'Architects, Interior Studios, Fine Art & Monograph Portfolios',
@@ -112,7 +112,7 @@ export function ArchitecturalManifestoSection() {
         {/* Section Header: The Vendor-Neutral Web Manifesto */}
         <div className="max-w-3xl space-y-6">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#E2DFD6] text-xs font-mono uppercase tracking-widest text-[#151515] shadow-xs">
-            <Sparkles className="w-3.5 h-3.5 text-[#2563EB]" />
+            <Sparkles className="w-3.5 h-3.5 text-[#0000FF]" />
             <span>The Vendor-Neutral Web Manifesto</span>
           </div>
 
@@ -203,7 +203,7 @@ export function ArchitecturalManifestoSection() {
 
                     <Link
                       href={pillar.link}
-                      className="inline-flex items-center gap-1.5 text-xs font-heading font-bold text-[#151515] hover:text-[#2563EB] transition-colors group"
+                      className="inline-flex items-center gap-1.5 text-xs font-heading font-bold text-[#151515] hover:text-[#0000FF] transition-colors group"
                     >
                       <span>Explore</span>
                       <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
@@ -233,7 +233,7 @@ export function ArchitecturalManifestoSection() {
                 className="p-6 rounded-3xl bg-white border border-[#E2DFD6] shadow-xs hover:shadow-md transition-shadow flex flex-col justify-between space-y-4 group"
               >
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs font-bold text-[#8C8C8C] group-hover:text-[#2563EB] transition-colors">
+                  <span className="font-mono text-xs font-bold text-[#8C8C8C] group-hover:text-[#0000FF] transition-colors">
                     [{cp.num}]
                   </span>
                   <div className="w-2 h-2 rounded-full bg-emerald-500" />

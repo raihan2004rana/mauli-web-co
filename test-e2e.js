@@ -506,11 +506,19 @@ async function runTests() {
     }
   });
 
-  await test('Squarespace Platform (/platform/squarespace) renders vibrant yellow #FFD84D', async () => {
+  await test('Squarespace Platform (/platform/squarespace) renders canary yellow #FFFF00', async () => {
     const res = await request({ path: '/platform/squarespace', method: 'GET' });
     if (res.statusCode !== 200) throw new Error(`Expected 200, got ${res.statusCode}`);
-    if (!res.body.includes('bg-[#FFD84D]')) {
-      throw new Error('Squarespace platform missing vibrant yellow #FFD84D background');
+    if (!res.body.includes('bg-[#FFFF00]')) {
+      throw new Error('Squarespace platform missing canary yellow #FFFF00 background');
+    }
+  });
+
+  await test('Custom Next.js Platform (/platform/custom) renders electric blue #0000FF', async () => {
+    const res = await request({ path: '/platform/custom', method: 'GET' });
+    if (res.statusCode !== 200) throw new Error(`Expected 200, got ${res.statusCode}`);
+    if (!res.body.includes('bg-[#0000FF]')) {
+      throw new Error('Custom Next.js platform missing electric blue #0000FF background');
     }
   });
 

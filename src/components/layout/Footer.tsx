@@ -46,7 +46,7 @@ export const Footer = () => {
           <div className="flex flex-wrap items-center gap-3">
             <Link
               href="/contact"
-              className="px-7 py-3.5 rounded-full bg-[#FFD84D] hover:bg-[#FFE066] text-[#151515] text-xs font-heading font-black uppercase tracking-wider transition-all shadow-md flex items-center gap-2"
+              className="px-7 py-3.5 rounded-full bg-[#FFFF00] hover:bg-[#E6E600] text-[#151515] text-xs font-heading font-black uppercase tracking-wider transition-all shadow-md flex items-center gap-2"
             >
               <span>Let&apos;s Talk</span>
               <ArrowUpRight className="w-4 h-4" />
@@ -184,7 +184,7 @@ export const Footer = () => {
                 <span className="text-6xl sm:text-8xl md:text-9xl lg:text-[130px] font-heading font-black text-[#151515] tracking-tighter uppercase leading-none">
                   MAULI WEB CO.
                 </span>
-                <span className="w-3.5 h-3.5 sm:w-5 sm:h-5 rounded-full bg-[#FFD84D] shrink-0" />
+                <span className="w-3.5 h-3.5 sm:w-5 sm:h-5 rounded-full bg-[#FFFF00] shrink-0" />
               </div>
             ))}
           </motion.div>

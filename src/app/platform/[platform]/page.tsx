@@ -72,10 +72,10 @@ const PLATFORM_DATA: Record<string, PlatformConfig> = {
     headline: 'Custom-Coded Platforms With Complete Independence',
     subheadline: 'Engineered with Next.js 14 App Router, TypeScript, Tailwind CSS, and edge microservices for businesses requiring bespoke logic, sub-second speed, and 100% source code ownership.',
     icon: Code2,
-    themeColor: '#FFD84D',
-    themeBg: 'bg-[#2563EB]',
-    accentGradient: 'from-[#2563EB] via-[#1D4ED8] to-[#1E40AF]',
-    buttonClass: 'bg-[#FFD84D] hover:bg-[#ffe066] text-[#151515] font-black shadow-lg',
+    themeColor: '#FFFF00',
+    themeBg: 'bg-[#0000FF]',
+    accentGradient: 'from-[#0000FF] via-[#0000CC] to-[#000099]',
+    buttonClass: 'bg-[#FFFF00] hover:bg-[#E6E600] text-[#151515] font-black shadow-lg',
     cardBg: 'bg-white/10 border-white/20',
     textColor: 'text-white',
     specs: [
@@ -277,9 +277,9 @@ const PLATFORM_DATA: Record<string, PlatformConfig> = {
     subheadline: 'Designed on Squarespace 7.1 Fluid Engine. Perfect for architects, interior design studios, fine artists, and boutique consulting ateliers who demand editorial elegance with zero maintenance.',
     icon: Compass,
     themeColor: '#151515',
-    themeBg: 'bg-[#FFD84D]',
-    accentGradient: 'from-[#FFD84D] via-[#FACC15] to-[#EAB308]',
-    buttonClass: 'bg-[#151515] hover:bg-black text-[#FFD84D] font-black shadow-xl',
+    themeBg: 'bg-[#FFFF00]',
+    accentGradient: 'from-[#FFFF00] via-[#FFEE00] to-[#E6E600]',
+    buttonClass: 'bg-[#151515] hover:bg-black text-[#FFFF00] font-black shadow-xl',
     cardBg: 'bg-black/10 border-black/15 text-[#151515]',
     textColor: 'text-[#151515]',
     specs: [
@@ -378,10 +378,10 @@ const PLATFORM_DATA: Record<string, PlatformConfig> = {
     headline: 'Technical SEO & Sub-Second Speed Optimization',
     subheadline: 'Elevate your organic ranking and conversion rates. We engineer sub-500ms server response times, optimize Core Web Vitals, implement structured JSON-LD schema, and build international search authority.',
     icon: SearchCheck,
-    themeColor: '#FFD84D',
+    themeColor: '#FFFF00',
     themeBg: 'bg-[#18181B]',
     accentGradient: 'from-[#18181B] via-[#27272A] to-[#09090B]',
-    buttonClass: 'bg-[#FFD84D] hover:bg-[#FDE047] text-black font-black',
+    buttonClass: 'bg-[#FFFF00] hover:bg-[#FFEE00] text-black font-black',
     cardBg: 'bg-white/5 border-yellow-400/30',
     textColor: 'text-white',
     specs: [
@@ -511,7 +511,7 @@ export default function DedicatedPlatformPage({ params }: PlatformPageProps) {
       {/* Background Architectural Ambient Glow */}
       <div 
         className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[500px] blur-[150px] opacity-40 pointer-events-none rounded-full"
-        style={{ backgroundColor: isLight ? (platform.id === 'wix' ? '#D9FF33' : '#FFF380') : platform.themeColor }}
+        style={{ backgroundColor: isLight ? (platform.id === 'wix' ? '#D9FF33' : '#FFEE00') : (platform.id === 'custom' ? '#0000FF' : platform.themeColor) }}
       />
       
       {/* Subtle blueprint grid overlay */}
@@ -643,7 +643,7 @@ export default function DedicatedPlatformPage({ params }: PlatformPageProps) {
                 {pkg.isPopular && (
                   <span 
                     className={`absolute -top-3.5 right-8 px-3.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider shadow-lg ${
-                      isLight ? 'bg-[#151515] text-[#FFD84D]' : 'bg-[#FFD84D] text-[#151515]'
+                      isLight ? 'bg-[#151515] text-[#FFFF00]' : 'bg-[#FFFF00] text-[#151515]'
                     }`}
                   >
                     Recommended Choice

@@ -84,7 +84,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
       }
     : isSquarespace
     ? {
-        bg: 'bg-[#FFD84D]',
+        bg: 'bg-[#FFFF00]',
         textColor: 'text-[#151515]',
         headingColor: 'text-[#151515]',
         subtextColor: 'text-black/80',
@@ -92,17 +92,17 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
         borderColor: 'border-black/15',
         cardBg: 'bg-white text-[#151515] border-black/10 shadow-xl',
         glassBg: 'bg-black/5 border-black/10 text-[#151515]',
-        badgeBg: 'bg-[#151515] text-[#FFD84D]',
-        accentTag: 'bg-[#151515] text-[#FFD84D]',
-        btnPrimary: 'bg-[#151515] hover:bg-black text-[#FFD84D]',
+        badgeBg: 'bg-[#151515] text-[#FFFF00]',
+        accentTag: 'bg-[#151515] text-[#FFFF00]',
+        btnPrimary: 'bg-[#151515] hover:bg-black text-[#FFFF00]',
         checkColor: '#151515',
-        glowBg: 'bg-[#FACC15]',
+        glowBg: 'bg-[#FFEE00]',
         indicatorColor: '#151515',
         isLight: true,
       }
     : {
-        // Custom Next.js (Royal Blue)
-        bg: 'bg-[#2563EB]',
+        // Custom Next.js (Electric Blue #0000FF)
+        bg: 'bg-[#0000FF]',
         textColor: 'text-white',
         headingColor: 'text-white',
         subtextColor: 'text-white/90',
@@ -110,12 +110,12 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
         borderColor: 'border-white/15',
         cardBg: 'bg-white/10 backdrop-blur-md border-white/20 text-white shadow-xl',
         glassBg: 'bg-white/10 border-white/20 text-white',
-        badgeBg: 'bg-[#FFD84D] text-[#151515]',
-        accentTag: 'bg-[#FFD84D] text-[#151515]',
-        btnPrimary: 'bg-white hover:bg-neutral-100 text-[#2563EB]',
-        checkColor: '#FFD84D',
-        glowBg: 'bg-[#1D4ED8]',
-        indicatorColor: '#FFD84D',
+        badgeBg: 'bg-[#FFFF00] text-[#151515]',
+        accentTag: 'bg-[#FFFF00] text-[#151515]',
+        btnPrimary: 'bg-white hover:bg-neutral-100 text-[#0000FF]',
+        checkColor: '#FFFF00',
+        glowBg: 'bg-[#0000CC]',
+        indicatorColor: '#FFFF00',
         isLight: false,
       };
 
@@ -330,7 +330,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
 
             {/* Direct Project Inquiry Widget */}
             <div className={`p-6 sm:p-8 rounded-3xl ${theme.isLight ? 'bg-white text-[#151515] border border-black/15' : 'bg-white text-[#151515] border border-white/20'} shadow-2xl space-y-4`}>
-              <span className="text-xs font-mono uppercase text-[#2563EB] font-bold block">
+              <span className="text-xs font-mono uppercase text-[#0000FF] font-bold block">
                 Inspired by this aesthetic?
               </span>
               <h4 className="text-xl font-heading font-black text-[#151515]">

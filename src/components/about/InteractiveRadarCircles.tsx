@@ -166,8 +166,8 @@ export function InteractiveRadarCircles() {
                 <div
                   className={`rounded-full transition-all duration-300 shadow-md ${
                     isActive
-                      ? 'w-4 h-4 bg-[#2563EB] ring-4 ring-blue-500/20 ring-offset-2 ring-offset-white'
-                      : 'w-3 h-3 bg-[#60A5FA] group-hover:bg-[#2563EB] group-hover:scale-125'
+                      ? 'w-4 h-4 bg-[#0000FF] ring-4 ring-blue-500/20 ring-offset-2 ring-offset-white'
+                      : 'w-3 h-3 bg-[#60A5FA] group-hover:bg-[#0000FF] group-hover:scale-125'
                   }`}
                 />
               </div>
