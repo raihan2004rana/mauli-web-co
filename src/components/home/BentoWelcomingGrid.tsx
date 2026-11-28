@@ -61,8 +61,8 @@ export const BentoWelcomingGrid = () => {
   const currentTestimonial = testimonials[testimonialIndex];
 
   return (
-    <section className="pt-28 sm:pt-32 pb-16 bg-[#ECEEF2] text-[#151515]">
-      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+    <section className="py-8 sm:py-12 lg:py-16 min-h-screen flex flex-col justify-center bg-[#ECEEF2] text-[#151515]">
+      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 space-y-5 w-full">
         
         {/* Top welcoming context ticker */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-2">
@@ -73,8 +73,14 @@ export const BentoWelcomingGrid = () => {
             </span>
           </div>
 
-          <div className="flex items-center gap-3 text-xs font-mono text-[#666666]">
-            <span>Click any platform card to enter its dedicated universe</span>
+          <div className="flex items-center gap-4 text-xs font-mono text-[#666666]">
+            <Link href="/portfolio" className="hover:text-[#151515] transition-colors">Portfolio</Link>
+            <span>&bull;</span>
+            <Link href="/services" className="hover:text-[#151515] transition-colors">Services</Link>
+            <span>&bull;</span>
+            <Link href="/about" className="hover:text-[#151515] transition-colors">Studio</Link>
+            <span>&bull;</span>
+            <Link href="/contact" className="hover:text-[#151515] font-bold text-[#151515] transition-colors">Contact ↗</Link>
           </div>
         </div>
 

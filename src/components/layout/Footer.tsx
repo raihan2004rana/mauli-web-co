@@ -8,7 +8,7 @@ import { ArrowUpRight, ArrowUp, Mail } from 'lucide-react';
 export const Footer = () => {
   const pathname = usePathname();
 
-  if (pathname?.startsWith('/admin')) {
+  if (pathname?.startsWith('/admin') || pathname === '/') {
     return null;
   }
 
