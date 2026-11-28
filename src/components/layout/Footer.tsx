@@ -3,6 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { motion } from 'framer-motion';
 import { ArrowUpRight, ArrowUp } from 'lucide-react';
 
 export const Footer = () => {
@@ -18,7 +19,7 @@ export const Footer = () => {
   };
 
   return (
-    <footer className="bg-white text-[#151515] pt-20 pb-8 relative overflow-hidden border-t border-[#EAE6DF]">
+    <footer className="bg-white text-[#151515] pt-20 pb-4 relative overflow-hidden border-t border-[#EAE6DF]">
       <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 relative z-10 space-y-16">
         
         {/* Top Row: Brand & Quick Actions */}
@@ -159,13 +160,30 @@ export const Footer = () => {
           </button>
         </div>
 
-        {/* Massive Bold Agency Wordmark at the Very Bottom */}
-        <div className="pt-8 sm:pt-12 border-t border-[#EAE6DF] overflow-hidden select-none">
-          <h2 className="text-[12vw] font-heading font-black text-[#151515] tracking-tighter leading-none text-center uppercase whitespace-nowrap opacity-95">
-            MAULI WEB CO.
-          </h2>
-        </div>
+      </div>
 
+      {/* Edge-to-Edge Continuous Smooth Scrolling Marquee for MAULI WEB CO. */}
+      <div className="w-full pt-10 sm:pt-14 pb-2 border-t border-[#EAE6DF] overflow-hidden select-none bg-white">
+        <div className="flex whitespace-nowrap">
+          <motion.div
+            className="flex shrink-0 items-center gap-8 sm:gap-14"
+            animate={{ x: ['0%', '-50%'] }}
+            transition={{
+              repeat: Infinity,
+              ease: 'linear',
+              duration: 25,
+            }}
+          >
+            {[...Array(6)].map((_, i) => (
+              <div key={i} className="flex items-center gap-8 sm:gap-14">
+                <span className="text-6xl sm:text-8xl md:text-9xl lg:text-[130px] font-heading font-black text-[#151515] tracking-tighter uppercase leading-none">
+                  MAULI WEB CO.
+                </span>
+                <span className="w-3.5 h-3.5 sm:w-5 sm:h-5 rounded-full bg-[#FFD84D] shrink-0" />
+              </div>
+            ))}
+          </motion.div>
+        </div>
       </div>
     </footer>
   );
