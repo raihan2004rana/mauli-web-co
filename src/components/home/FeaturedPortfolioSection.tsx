@@ -4,13 +4,30 @@ import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Project } from '@/lib/types';
-import { Badge } from '@/components/ui/Badge';
-import { ArrowUpRight, Sparkles } from 'lucide-react';
-import { cn } from '@/lib/utils';
+import { 
+  ArrowRight, 
+  Sparkles, 
+  ExternalLink, 
+  Code2, 
+  Layout, 
+  Compass, 
+  TrendingUp, 
+  Zap, 
+  Layers,
+  Flame
+} from 'lucide-react';
+
+const CATEGORIES = [
+  { id: 'all', label: 'All Projects' },
+  { id: 'custom', label: 'Custom Next.js' },
+  { id: 'wix', label: 'Wix Studio' },
+  { id: 'squarespace', label: 'Squarespace 7.1' },
+];
 
 export const FeaturedPortfolioSection = () => {
   const [projects, setProjects] = useState<Project[]>([]);
   const [loading, setLoading] = useState(true);
+  const [activeFilter, setActiveFilter] = useState('all');
 
   useEffect(() => {
     async function loadFeatured() {
@@ -18,7 +35,7 @@ export const FeaturedPortfolioSection = () => {
         const res = await fetch('/api/portfolio?status=all&admin=true');
         const data = await res.json();
         if (data.projects) {
-          setProjects(data.projects.slice(0, 4));
+          setProjects(data.projects);
         }
       } catch (err) {
         console.error('Failed to load portfolio:', err);
@@ -29,227 +46,210 @@ export const FeaturedPortfolioSection = () => {
     loadFeatured();
   }, []);
 
+  const filteredProjects = projects.filter((p) => {
+    if (activeFilter === 'all') return true;
+    if (activeFilter === 'custom') return p.platform === 'Custom';
+    if (activeFilter === 'wix') return p.platform === 'Wix';
+    if (activeFilter === 'squarespace') return p.platform === 'Squarespace';
+    return true;
+  });
+
+  const getPlatformBadge = (platform: string) => {
+    switch (platform) {
+      case 'Custom':
+        return {
+          label: 'Custom Next.js & TS',
+          icon: Code2,
+          color: 'text-blue-400 bg-blue-500/10 border-blue-500/30',
+          glow: 'group-hover:border-blue-500/50 group-hover:shadow-glow-royal',
+        };
+      case 'Wix':
+        return {
+          label: 'Wix Studio Interactive',
+          icon: Layout,
+          color: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/30',
+          glow: 'group-hover:border-emerald-500/50 group-hover:shadow-glow-emerald',
+        };
+      case 'Squarespace':
+        return {
+          label: 'Squarespace 7.1 Editorial',
+          icon: Compass,
+          color: 'text-purple-400 bg-purple-500/10 border-purple-500/30',
+          glow: 'group-hover:border-purple-500/50 group-hover:shadow-glow-purple',
+        };
+      default:
+        return {
+          label: platform,
+          icon: Layers,
+          color: 'text-slate-300 bg-slate-800 border-slate-700',
+          glow: 'group-hover:border-slate-500',
+        };
+    }
+  };
+
   return (
-    <section className="py-28 lg:py-36 bg-ink text-white border-b border-white/10 relative overflow-hidden">
-      
-      <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-12 space-y-20">
+    <section className="relative py-28 px-4 sm:px-6 lg:px-8 bg-[#070D1E] overflow-hidden text-white">
+      {/* Radiant ambient glow */}
+      <div className="absolute top-1/4 -left-36 w-[550px] h-[550px] bg-blue-600/15 rounded-full blur-[150px] pointer-events-none" />
+      <div className="absolute bottom-1/4 -right-36 w-[550px] h-[550px] bg-purple-600/15 rounded-full blur-[150px] pointer-events-none" />
+      <div className="absolute inset-0 bg-mesh-vibrant opacity-25 pointer-events-none" />
+
+      <div className="max-w-7xl mx-auto relative z-10">
         
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 pb-8 border-b border-white/10">
-          <div className="space-y-4 max-w-2xl">
-            <span className="text-xs font-mono uppercase tracking-widest text-royal block">
-              03 / SELECTED WORKS
-            </span>
-            <h2 className="font-heading font-black text-4xl sm:text-6xl tracking-tightest uppercase text-white">
-              An Exhibition of <br />
-              <span className="font-serif italic font-normal text-royal lowercase tracking-normal text-5xl sm:text-7xl">
-                character
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-16 pb-8 border-b border-slate-800">
+          <div className="max-w-3xl space-y-4">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs font-semibold uppercase tracking-widest">
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>Selected Works & Case Studies</span>
+            </div>
+            <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-tight">
+              An Exhibition of{' '}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-cyan-400 to-purple-400">
+                High-Impact Design
               </span>{' '}
-              and precision.
+              & Speed.
             </h2>
-            <p className="text-softGrey text-sm sm:text-base leading-relaxed">
+            <p className="text-slate-300 text-base sm:text-lg leading-relaxed">
               Explore how we translate bespoke design directions across Custom Next.js web applications, Wix Studio visual systems, and Squarespace architectural portfolios.
             </p>
           </div>
 
-          <Link
-            href="/portfolio"
-            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-sm bg-white/10 hover:bg-royal text-white border border-white/15 text-xs font-heading font-black uppercase tracking-wider transition-all duration-300 self-start md:self-auto group"
-          >
-            <span>View Full Exhibition (04)</span>
-            <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-          </Link>
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+            <Link
+              href="/portfolio"
+              className="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-2xl bg-slate-900/90 hover:bg-slate-800 text-white font-semibold text-sm border border-slate-700/80 hover:border-slate-500 transition-all duration-300 shadow-sm"
+            >
+              <span>View All 4 Projects</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
         </div>
 
-        {/* Dynamic Project Exhibition Layout */}
-        {projects.length >= 4 ? (
-          <div className="space-y-24">
-            
-            {/* EXHIBITION PIECE 01: Full-Bleed Masterwork (Maison Élora / Wix) */}
-            {projects[0] && (
-              <div className="group relative">
-                <Link href={`/portfolio/${projects[0].slug}`} className="block">
-                  <div className="relative aspect-[16/9] sm:aspect-[21/9] w-full overflow-hidden rounded-sm bg-neutral-900 border border-white/10">
-                    <Image
-                      src={projects[0].coverImage}
-                      alt={projects[0].title}
-                      fill
-                      priority
-                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-105 opacity-85 group-hover:opacity-100"
-                      sizes="(max-width: 1440px) 100vw, 1440px"
+        {/* Category Filter Tabs */}
+        <div className="flex flex-wrap items-center gap-2 mb-12">
+          {CATEGORIES.map((cat) => {
+            const isActive = activeFilter === cat.id;
+            return (
+              <button
+                key={cat.id}
+                onClick={() => setActiveFilter(cat.id)}
+                className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 ${
+                  isActive
+                    ? 'bg-blue-600 text-white shadow-glow-royal'
+                    : 'bg-slate-900/60 text-slate-400 hover:text-white hover:bg-slate-800/80 border border-slate-800'
+                }`}
+              >
+                {cat.label}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Projects Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          {filteredProjects.map((project, idx) => {
+            const platformConfig = getPlatformBadge(project.platform);
+            const PlatformIcon = platformConfig.icon;
+
+            return (
+              <div
+                key={project._id || project.slug}
+                className={`group rounded-3xl bg-slate-900/80 border border-slate-800 overflow-hidden backdrop-blur-xl transition-all duration-500 hover:-translate-y-1.5 flex flex-col justify-between ${platformConfig.glow}`}
+              >
+                <div>
+                  {/* Browser Chrome Header */}
+                  <div className="px-5 py-3.5 bg-slate-950/70 border-b border-slate-800 flex items-center justify-between">
+                    <div className="flex items-center gap-1.5">
+                      <span className="w-2.5 h-2.5 rounded-full bg-rose-500/80" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
+                    </div>
+
+                    <div className="flex items-center gap-2">
+                      <span className={`inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${platformConfig.color}`}>
+                        <PlatformIcon className="w-3 h-3" />
+                        <span>{platformConfig.label}</span>
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Project Image with Zoom on Hover */}
+                  <div className="relative aspect-[16/10] overflow-hidden bg-slate-950">
+                    <img
+                      src={project.coverImage}
+                      alt={project.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-ink via-transparent to-transparent opacity-80" />
-                    
-                    {/* Floating Metadata Card */}
-                    <div className="absolute bottom-6 left-6 right-6 sm:bottom-10 sm:left-10 sm:right-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-                      <div className="space-y-2 max-w-xl">
-                        <div className="flex items-center gap-3">
-                          <span className="text-xs font-mono uppercase tracking-widest text-royal font-bold">
-                            Piece 01 / {projects[0].category}
-                          </span>
-                          <span className="text-[10px] font-mono uppercase px-2.5 py-0.5 rounded-full bg-white/15 text-white backdrop-blur-md">
-                            {projects[0].platform}
-                          </span>
-                          {projects[0].isPlaceholder && (
-                            <span className="text-[9px] font-mono uppercase px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">
-                              Concept Showcase
-                            </span>
-                          )}
-                        </div>
-                        <h3 className="font-heading font-black text-3xl sm:text-5xl text-white tracking-tight uppercase group-hover:text-royal transition-colors">
-                          {projects[0].title}
-                        </h3>
-                        <p className="text-xs sm:text-sm text-softGrey line-clamp-2 leading-relaxed">
-                          {projects[0].shortDescription}
-                        </p>
-                      </div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent opacity-80" />
 
-                      <div className="inline-flex items-center gap-2 text-xs font-heading font-bold uppercase tracking-wider text-white group-hover:text-royal transition-colors self-start sm:self-auto">
-                        <span>Inspect Case Study</span>
-                        <ArrowUpRight className="w-4 h-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
-                      </div>
+                    {/* Floating Category Tag */}
+                    <div className="absolute top-4 left-4">
+                      <span className="text-xs font-semibold px-3 py-1 rounded-lg bg-slate-950/80 text-white backdrop-blur-md border border-white/10">
+                        {project.category}
+                      </span>
+                    </div>
+
+                    {/* Duration / Status Pill */}
+                    <div className="absolute bottom-4 right-4">
+                      <span className="text-xs text-slate-300 font-mono bg-slate-900/90 backdrop-blur-md px-2.5 py-1 rounded-lg border border-slate-700">
+                        {project.projectDuration || 'Sprint Build'}
+                      </span>
                     </div>
                   </div>
-                </Link>
-              </div>
-            )}
 
-            {/* EXHIBITION PIECES 02 & 03: Asymmetric Split Rhythm */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-              
-              {/* Project 02: Atelier North / Squarespace */}
-              {projects[1] && (
-                <div className="lg:col-span-7 group">
-                  <Link href={`/portfolio/${projects[1].slug}`} className="block space-y-4">
-                    <div className="relative aspect-[4/3] w-full overflow-hidden rounded-sm bg-neutral-900 border border-white/10">
-                      <Image
-                        src={projects[1].coverImage}
-                        alt={projects[1].title}
-                        fill
-                        className="object-cover transition-transform duration-700 ease-out group-hover:scale-105 opacity-90 group-hover:opacity-100"
-                        sizes="(max-width: 1024px) 100vw, 60vw"
-                      />
-                      <div className="absolute top-4 right-4 bg-ink/70 backdrop-blur-md px-3 py-1 rounded-sm text-[10px] font-mono text-softGrey uppercase border border-white/10">
-                        {projects[1].platform}
-                      </div>
-                    </div>
+                  {/* Details Area */}
+                  <div className="p-6 sm:p-8 space-y-4">
+                    <h3 className="text-2xl sm:text-3xl font-extrabold text-white group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-blue-300 group-hover:to-cyan-200 transition-colors leading-tight">
+                      {project.title}
+                    </h3>
+                    <p className="text-sm text-slate-300 leading-relaxed line-clamp-2">
+                      {project.shortDescription}
+                    </p>
 
-                    <div className="space-y-2 pt-2">
-                      <div className="flex items-center justify-between text-xs font-mono text-softGrey">
-                        <span>Piece 02 / {projects[1].category}</span>
-                        <span>{projects[1].projectDuration}</span>
-                      </div>
-                      <h3 className="font-heading font-black text-2xl sm:text-3xl text-white tracking-tight uppercase group-hover:text-royal transition-colors flex items-center justify-between">
-                        <span>{projects[1].title}</span>
-                        <ArrowUpRight className="w-5 h-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
-                      </h3>
-                      <p className="text-xs sm:text-sm text-softGrey leading-relaxed line-clamp-2">
-                        {projects[1].shortDescription}
-                      </p>
-                    </div>
-                  </Link>
-                </div>
-              )}
-
-              {/* Project 03: Verde Living / Wix */}
-              {projects[2] && (
-                <div className="lg:col-span-5 lg:pt-16 group">
-                  <Link href={`/portfolio/${projects[2].slug}`} className="block space-y-4">
-                    <div className="relative aspect-[4/5] w-full overflow-hidden rounded-sm bg-neutral-900 border border-white/10">
-                      <Image
-                        src={projects[2].coverImage}
-                        alt={projects[2].title}
-                        fill
-                        className="object-cover transition-transform duration-700 ease-out group-hover:scale-105 opacity-90 group-hover:opacity-100"
-                        sizes="(max-width: 1024px) 100vw, 40vw"
-                      />
-                      <div className="absolute top-4 right-4 bg-ink/70 backdrop-blur-md px-3 py-1 rounded-sm text-[10px] font-mono text-softGrey uppercase border border-white/10">
-                        {projects[2].platform}
-                      </div>
-                    </div>
-
-                    <div className="space-y-2 pt-2">
-                      <div className="flex items-center justify-between text-xs font-mono text-softGrey">
-                        <span>Piece 03 / {projects[2].category}</span>
-                        <span>{projects[2].projectDuration}</span>
-                      </div>
-                      <h3 className="font-heading font-black text-2xl sm:text-3xl text-white tracking-tight uppercase group-hover:text-royal transition-colors flex items-center justify-between">
-                        <span>{projects[2].title}</span>
-                        <ArrowUpRight className="w-5 h-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
-                      </h3>
-                      <p className="text-xs sm:text-sm text-softGrey leading-relaxed line-clamp-2">
-                        {projects[2].shortDescription}
-                      </p>
-                    </div>
-                  </Link>
-                </div>
-              )}
-
-            </div>
-
-            {/* EXHIBITION PIECE 04: FlowPilot (Custom Next.js SaaS) */}
-            {projects[3] && (
-              <div className="group pt-8 border-t border-white/10">
-                <Link href={`/portfolio/${projects[3].slug}`} className="block">
-                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center p-6 sm:p-10 rounded-sm bg-ink-subtle border border-white/10 hover:border-royal/50 transition-colors">
-                    
-                    <div className="lg:col-span-6 space-y-4">
-                      <div className="flex items-center gap-3">
-                        <span className="text-xs font-mono uppercase tracking-widest text-royal font-bold">
-                          Piece 04 / {projects[3].category}
+                    {/* Tech Badges */}
+                    <div className="flex flex-wrap gap-1.5 pt-2">
+                      {project.technologies.slice(0, 4).map((tech, i) => (
+                        <span
+                          key={i}
+                          className="text-[11px] font-mono px-2.5 py-1 rounded-md bg-slate-800/80 text-slate-300 border border-slate-700/60"
+                        >
+                          {tech}
                         </span>
-                        <span className="text-[10px] font-mono uppercase px-2.5 py-0.5 rounded-full bg-royal/20 text-royal font-bold">
-                          {projects[3].platform} Development
-                        </span>
-                      </div>
-
-                      <h3 className="font-heading font-black text-3xl sm:text-4xl text-white tracking-tight uppercase group-hover:text-royal transition-colors">
-                        {projects[3].title}
-                      </h3>
-
-                      <p className="text-sm text-softGrey leading-relaxed">
-                        {projects[3].shortDescription}
-                      </p>
-
-                      <div className="flex flex-wrap gap-2 pt-2">
-                        {projects[3].technologies.slice(0, 4).map((t, idx) => (
-                          <span key={idx} className="text-[10px] font-mono px-2.5 py-1 rounded-sm bg-white/5 border border-white/10 text-softGrey">
-                            {t}
-                          </span>
-                        ))}
-                      </div>
-
-                      <div className="pt-2">
-                        <span className="inline-flex items-center gap-2 text-xs font-heading font-bold uppercase tracking-wider text-royal">
-                          <span>Explore Full Custom Architecture</span>
-                          <ArrowUpRight className="w-4 h-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
-                        </span>
-                      </div>
+                      ))}
                     </div>
-
-                    <div className="lg:col-span-6">
-                      <div className="relative aspect-[16/10] w-full overflow-hidden rounded-sm bg-neutral-900 border border-white/10">
-                        <Image
-                          src={projects[3].coverImage}
-                          alt={projects[3].title}
-                          fill
-                          className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                          sizes="(max-width: 1024px) 100vw, 50vw"
-                        />
-                      </div>
-                    </div>
-
                   </div>
-                </Link>
-              </div>
-            )}
+                </div>
 
-          </div>
-        ) : (
-          <div className="text-center py-20 text-softGrey font-mono text-sm">
-            Loading digital exhibition...
-          </div>
-        )}
+                {/* Footer Action Bar */}
+                <div className="px-6 sm:px-8 py-4 bg-slate-950/50 border-t border-slate-800/80 flex items-center justify-between">
+                  <span className="text-xs text-slate-400 font-mono">
+                    Industry: <strong className="text-slate-200">{project.industry}</strong>
+                  </span>
+
+                  <Link
+                    href={`/portfolio/${project.slug}`}
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-400 group-hover:text-blue-300 transition-colors"
+                  >
+                    <span>Read Full Case Study</span>
+                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                  </Link>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Global Exhibition Footer Banner */}
+        <div className="mt-16 text-center">
+          <Link
+            href="/portfolio"
+            className="inline-flex items-center gap-3 px-8 py-4 rounded-2xl bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 hover:from-blue-500 hover:via-indigo-500 hover:to-purple-500 text-white font-bold text-sm shadow-glow-royal transition-all duration-300 hover:scale-[1.02]"
+          >
+            <span>Explore All Client Acquisitions & Case Studies</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
 
       </div>
     </section>

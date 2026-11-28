@@ -1,233 +1,252 @@
 'use client';
 
-import React, { useState } from 'react';
+import React from 'react';
 import Link from 'next/link';
-import { ArrowUpRight, Check, Plus, Minus, Code2, Palette, Layout, Sparkles } from 'lucide-react';
-import { cn } from '@/lib/utils';
+import { 
+  Code2, 
+  Layout, 
+  Compass, 
+  ShoppingBag, 
+  Sparkles, 
+  ArrowRight, 
+  CheckCircle2, 
+  Zap, 
+  ShieldCheck, 
+  Flame,
+  Layers,
+  TrendingUp,
+  Cpu
+} from 'lucide-react';
+
+const BENTO_SERVICES = [
+  {
+    id: 'custom',
+    category: 'Full-Stack Engineering',
+    title: 'Custom Next.js & Web Applications',
+    tagline: 'Proprietary Cloud Applications, Dashboards & Bespoke Business Logic',
+    description: 'Engineered with Next.js 14 App Router, TypeScript, and native MongoDB. Ideal for scalable SaaS products, venture-backed startups, and enterprise workflows demanding uncapped performance and complete source code ownership.',
+    deliverables: [
+      'Next.js 14 App Router & TypeScript Architecture',
+      'Native MongoDB database & secure API routes',
+      'Sub-second rendering & 100/100 Core Web Vitals',
+      'Full GitHub repository & IP copyright handover',
+    ],
+    startingPrice: '$2,200',
+    turnaround: '14-21 Days',
+    accentColor: 'from-blue-600 via-indigo-600 to-cyan-500',
+    borderHover: 'group-hover:border-blue-500/50 group-hover:shadow-glow-royal',
+    badge: 'Enterprise Performance',
+    badgeClass: 'text-blue-400 bg-blue-500/10 border-blue-500/30',
+    icon: Code2,
+    serviceSlug: 'custom-web-application',
+    colSpan: 'lg:col-span-8',
+    bgTint: 'from-blue-950/40 via-slate-900/60 to-slate-900/90',
+  },
+  {
+    id: 'wix',
+    category: 'Visual Web Commerce',
+    title: 'Wix Studio Interactive Portals',
+    tagline: 'High Design Freedom with 100% Marketing Team Independence',
+    description: 'Pixel-perfect, fluid-breakpoint digital experiences built on Wix Studio’s newest engine. Delivers bespoke animations and dynamic CMS collections without requiring ongoing developer intervention.',
+    deliverables: [
+      'Bespoke visual grids & fluid tablet/mobile breakpoints',
+      'Dynamic CMS collections for services, blogs & team',
+      'Wix Stores checkout & automated client booking',
+      'Zero-code daily content management for marketing',
+    ],
+    startingPrice: '$1,100',
+    turnaround: '7-10 Days',
+    accentColor: 'from-emerald-500 via-teal-500 to-cyan-400',
+    borderHover: 'group-hover:border-emerald-500/50 group-hover:shadow-glow-emerald',
+    badge: 'Rapid Launch',
+    badgeClass: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/30',
+    icon: Layout,
+    serviceSlug: 'wix-business-website',
+    colSpan: 'lg:col-span-4',
+    bgTint: 'from-emerald-950/30 via-slate-900/60 to-slate-900/90',
+  },
+  {
+    id: 'squarespace',
+    category: 'Editorial & Luxury CMS',
+    title: 'Squarespace 7.1 Editorial Websites',
+    tagline: 'Spatial Elegance, Pristine Typography & Zero Server Ops',
+    description: 'Curated for architects, interior designers, creative directors, photographers, and luxury boutiques. Exceptional typography, full-bleed imagery, and zero maintenance headaches.',
+    deliverables: [
+      'Award-level editorial layouts & custom CSS styling',
+      'Full-bleed project galleries with responsive lightboxes',
+      'Lead capture consultation & client booking forms',
+      'Zero maintenance, zero updates, automatic cloud hosting',
+    ],
+    startingPrice: '$950',
+    turnaround: '5-7 Days',
+    accentColor: 'from-fuchsia-600 via-purple-600 to-rose-500',
+    borderHover: 'group-hover:border-purple-500/50 group-hover:shadow-glow-purple',
+    badge: 'Editorial Standard',
+    badgeClass: 'text-purple-400 bg-purple-500/10 border-purple-500/30',
+    icon: Compass,
+    serviceSlug: 'squarespace-portfolio-website',
+    colSpan: 'lg:col-span-4',
+    bgTint: 'from-purple-950/30 via-slate-900/60 to-slate-900/90',
+  },
+  {
+    id: 'ecommerce',
+    category: 'High-Conversion Commerce',
+    title: 'Modern E-Commerce Storefronts',
+    tagline: 'Direct Checkout, Multi-Currency & Seamless Inventory Sync',
+    description: 'Engineered for conversion. Streamlined cart flows, instant payment processing via Stripe or native platform checkouts, and frictionless mobile purchasing.',
+    deliverables: [
+      'Frictionless 1-step checkout & Apple/Google Pay',
+      'Product variant management & inventory alerts',
+      'Automated transactional emails & customer accounts',
+      'Abandoned cart recovery & conversion rate tuning',
+    ],
+    startingPrice: '$1,650',
+    turnaround: '10-14 Days',
+    accentColor: 'from-amber-500 via-orange-500 to-rose-500',
+    borderHover: 'group-hover:border-amber-500/50 group-hover:shadow-glow-cyan',
+    badge: 'Revenue Engine',
+    badgeClass: 'text-amber-400 bg-amber-500/10 border-amber-500/30',
+    icon: ShoppingBag,
+    serviceSlug: 'wix-business-website',
+    colSpan: 'lg:col-span-8',
+    bgTint: 'from-amber-950/30 via-slate-900/60 to-slate-900/90',
+  },
+];
 
 export const ServicesOverviewSection = () => {
-  const [openIndex, setOpenIndex] = useState<number>(0);
-
-  const platforms = [
-    {
-      num: '01',
-      name: 'Custom Next.js & Full-Stack Development',
-      platform: 'Custom Development',
-      badge: 'Full Source Code & APIs',
-      headline: 'Proprietary Cloud Applications, Dashboards & Bespoke Digital Logic',
-      description:
-        'When off-the-shelf templates cannot support your computational logic, authenticated user portals, custom databases, or scalable APIs. We build enterprise Next.js 14 App Router architectures with TypeScript, MongoDB, and sub-100ms server-side rendering.',
-      deliverables: [
-        'Next.js 14 App Router & TypeScript codebase',
-        'Native MongoDB driver & scalable schema architecture',
-        'Secure session authentication & role permissions',
-        'Complete GitHub repository transfer & CI/CD deployment',
-        'Sub-second load times & 100/100 Core Web Vitals',
-      ],
-      idealFor: 'Tech startups, SaaS platforms, high-throughput consumer apps, and venture-funded platforms.',
-      startingPrice: 'From $4,200 USD',
-      link: '/services#custom',
-    },
-    {
-      num: '02',
-      name: 'Wix Studio Flagship Website Design',
-      platform: 'Wix Website Design',
-      badge: 'Certified Partner Execution',
-      headline: 'Turnkey Responsive Portals with 100% Marketing Team Autonomy',
-      description:
-        'Launch a bespoke, world-class business website with zero developer maintenance bottlenecks. Crafted pixel-by-pixel on Wix Studio’s advanced responsive grid engine, with dynamic CMS collections, appointment booking, and custom Velo interactions.',
-      deliverables: [
-        'Bespoke visual design tailored for desktop, tablet, and mobile',
-        'Dynamic CMS database collections for services and staff',
-        'Wix Stores e-commerce or booking consultation funnels',
-        'Complete staff video walkthrough training session',
-        'Zero code required for daily marketing updates',
-      ],
-      idealFor: 'Growing businesses, consulting firms, hospitality, and retail brands needing rapid autonomy.',
-      startingPrice: 'From $1,950 USD',
-      link: '/services#wix',
-    },
-    {
-      num: '03',
-      name: 'Squarespace Editorial & Portfolio Monograph',
-      platform: 'Squarespace Website Design',
-      badge: 'Editorial Standard',
-      headline: 'Pristine Editorial Typography, Spatial Elegance & Zero Maintenance',
-      description:
-        'Designed specifically for architects, interior designers, creative directors, photographers, fine artists, and executive consultancies. Squarespace represents the international gold standard for spatial elegance and maintenance-free hosting.',
-      deliverables: [
-        'Award-worthy editorial monograph layout design',
-        'Squarespace Fluid Engine customization & bespoke CSS typography',
-        'Curated full-bleed portfolio collections with lightbox zoom',
-        'Client inquiry and consultation lead capture forms',
-        'Zero security patches, zero plugin conflicts, zero hosting headaches',
-      ],
-      idealFor: 'Architects, interior designers, creative directors, photographers, and luxury boutiques.',
-      startingPrice: 'From $1,490 USD',
-      link: '/services#squarespace',
-    },
-  ];
-
-  const additionalCapabilities = [
-    { title: 'E-Commerce Storefronts', desc: 'High-converting single-page checkouts, multi-currency pricing, and inventory sync.' },
-    { title: 'SaaS Web Applications', desc: 'Authenticated customer dashboards, subscription billing, and real-time data grids.' },
-    { title: 'Website Redesigns', desc: 'Transform outdated digital presences into international award-level brand assets.' },
-    { title: 'High-Impact Landing Pages', desc: 'Conversion-focused sprint builds engineered for venture funding drops and ad traffic.' },
-  ];
-
   return (
-    <section className="py-28 lg:py-36 bg-warm text-ink border-b border-softGrey/30 relative">
-      <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-12 space-y-20">
+    <section className="relative py-28 px-4 sm:px-6 lg:px-8 bg-[#090F24] overflow-hidden text-white">
+      {/* Background Ambience */}
+      <div className="absolute top-1/3 -right-48 w-[500px] h-[500px] bg-blue-600/10 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute bottom-10 -left-48 w-[500px] h-[500px] bg-purple-600/10 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute inset-0 bg-mesh-vibrant opacity-20 pointer-events-none" />
+
+      <div className="max-w-7xl mx-auto relative z-10">
         
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 pb-8 border-b border-softGrey/30">
-          <div className="space-y-4 max-w-2xl">
-            <span className="text-xs font-mono uppercase tracking-widest text-royal font-bold block">
-              04 / CORE SERVICES & PLATFORMS
-            </span>
-            <h2 className="font-heading font-black text-4xl sm:text-6xl tracking-tightest uppercase text-ink">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-16 pb-8 border-b border-slate-800">
+          <div className="max-w-3xl space-y-4">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/30 text-blue-400 text-xs font-semibold uppercase tracking-widest">
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>Core Service Disciplines</span>
+            </div>
+            <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-tight">
               Three Distinct Platforms.{' '}
-              <span className="font-serif italic font-normal text-royal lowercase tracking-normal text-5xl sm:text-7xl">
-                one
-              </span>{' '}
-              uncompromising standard.
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-cyan-400 to-purple-400">
+                One Elite Standard.
+              </span>
             </h2>
-            <p className="text-softGrey-dark text-sm sm:text-base leading-relaxed">
-              We never force a proprietary stack onto a client. We analyze your commercial requirements, content workflow, and growth roadmap to deliver the ideal foundation.
+            <p className="text-slate-300 text-base sm:text-lg leading-relaxed">
+              We never force a single stack onto our clients. We diagnose your specific business requirements, budget, and operational roadmap to deliver the highest-performing platform.
             </p>
           </div>
 
-          <Link
-            href="/services"
-            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-sm bg-ink hover:bg-royal text-white text-xs font-heading font-black uppercase tracking-wider transition-all duration-300 self-start md:self-auto group"
-          >
-            <span>Browse All Productized Packages</span>
-            <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-          </Link>
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+            <Link
+              href="/services"
+              className="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 hover:from-blue-500 hover:via-indigo-500 hover:to-purple-500 text-white font-bold text-sm shadow-glow-royal transition-all duration-300 hover:scale-[1.02]"
+            >
+              <span>Explore Marketplace</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
         </div>
 
-        {/* Architectural Horizontal Index / Accordion */}
-        <div className="divide-y divide-softGrey/40 border-y border-softGrey/40">
-          {platforms.map((p, idx) => {
-            const isOpen = openIndex === idx;
+        {/* Bento Grid Layout */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          {BENTO_SERVICES.map((service) => {
+            const Icon = service.icon;
             return (
-              <div key={p.num} className="py-8 transition-colors duration-300">
-                
-                {/* Clickable Header Bar */}
-                <button
-                  type="button"
-                  onClick={() => setOpenIndex(isOpen ? -1 : idx)}
-                  className="w-full flex flex-col md:flex-row md:items-center justify-between text-left gap-4 group"
-                >
-                  <div className="flex items-baseline gap-6">
-                    <span className="font-mono text-xs sm:text-sm text-royal font-bold">
-                      {p.num}
-                    </span>
-                    <h3 className="font-heading font-black text-2xl sm:text-4xl uppercase tracking-tight text-ink group-hover:text-royal transition-colors">
-                      {p.name}
-                    </h3>
-                  </div>
-
-                  <div className="flex items-center gap-6 justify-between md:justify-end">
-                    <span className="text-xs font-mono uppercase tracking-widest text-softGrey-dark hidden sm:inline">
-                      {p.startingPrice}
-                    </span>
-                    <span className="w-8 h-8 rounded-full border border-softGrey/50 flex items-center justify-center text-ink group-hover:border-royal group-hover:text-royal transition-colors">
-                      {isOpen ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
-                    </span>
-                  </div>
-                </button>
-
-                {/* Expanded Architectural Content */}
-                {isOpen && (
-                  <div className="pt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start animate-in fade-in slide-in-from-top-2 duration-300">
-                    
-                    <div className="lg:col-span-7 space-y-5">
-                      <div className="flex items-center gap-3">
-                        <span className="text-xs font-mono uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-royal text-white font-bold">
-                          {p.badge}
-                        </span>
-                        <span className="text-xs font-mono text-softGrey-dark">
-                          Platform: <strong>{p.platform}</strong>
-                        </span>
+              <div
+                key={service.id}
+                className={`${service.colSpan} group relative rounded-3xl bg-gradient-to-b ${service.bgTint} border border-slate-800/80 p-8 transition-all duration-500 hover:-translate-y-1 ${service.borderHover} flex flex-col justify-between backdrop-blur-xl`}
+              >
+                {/* Top Row: Icon + Badge + Starting Price */}
+                <div>
+                  <div className="flex items-start justify-between gap-4 mb-6">
+                    <div className="flex items-center gap-3">
+                      <div className="w-12 h-12 rounded-2xl bg-slate-800/80 border border-slate-700/80 flex items-center justify-center text-white group-hover:scale-110 transition-transform">
+                        <Icon className="w-6 h-6 text-blue-400 group-hover:text-cyan-300 transition-colors" />
                       </div>
-
-                      <h4 className="font-heading font-bold text-xl text-ink">
-                        {p.headline}
-                      </h4>
-
-                      <p className="text-sm sm:text-base text-ink/80 leading-relaxed font-normal">
-                        {p.description}
-                      </p>
-
-                      <div className="p-4 rounded-sm bg-white border border-softGrey/40 space-y-1">
-                        <span className="text-[10px] font-mono uppercase tracking-widest text-softGrey-dark block">
-                          Ideal Organizational Fit:
+                      <div>
+                        <span className="text-xs font-mono font-medium text-slate-400 uppercase tracking-wider block">
+                          {service.category}
                         </span>
-                        <p className="text-xs text-ink font-medium">
-                          {p.idealFor}
-                        </p>
-                      </div>
-
-                      <div className="pt-2 flex items-center gap-4">
-                        <Link
-                          href={`/services#${p.num === '01' ? 'custom' : p.num === '02' ? 'wix' : 'squarespace'}`}
-                          className="inline-flex items-center gap-2 text-xs font-heading font-black uppercase tracking-wider text-royal hover:underline"
-                        >
-                          <span>Explore Detailed Specifications</span>
-                          <ArrowUpRight className="w-4 h-4" />
-                        </Link>
+                        <span className={`inline-block text-[11px] font-semibold px-2.5 py-0.5 rounded-full border mt-1 ${service.badgeClass}`}>
+                          {service.badge}
+                        </span>
                       </div>
                     </div>
 
-                    <div className="lg:col-span-5 bg-white p-6 sm:p-8 rounded-sm border border-softGrey/40 shadow-sm space-y-4">
-                      <span className="text-[10px] font-mono uppercase tracking-widest text-softGrey-dark block border-b border-softGrey/20 pb-2">
-                        Standard Deliverables & Guarantees:
+                    <div className="text-right">
+                      <span className="text-xs text-slate-400 block font-medium">Starting from</span>
+                      <span className="text-2xl sm:text-3xl font-black text-white">
+                        {service.startingPrice}
                       </span>
-                      <ul className="space-y-3">
-                        {p.deliverables.map((item, i) => (
-                          <li key={i} className="flex items-start gap-3 text-xs sm:text-sm text-ink/80">
-                            <span className="w-4 h-4 rounded-full bg-emerald-500/10 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5">
-                              <Check className="w-3 h-3" />
-                            </span>
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
                     </div>
-
                   </div>
-                )}
 
+                  {/* Title & Tagline */}
+                  <h3 className="text-2xl sm:text-3xl font-extrabold text-white mb-2 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-blue-300 group-hover:to-cyan-200 transition-colors">
+                    {service.title}
+                  </h3>
+                  <p className="text-sm font-medium text-blue-300/80 mb-4">
+                    {service.tagline}
+                  </p>
+                  <p className="text-sm text-slate-300 leading-relaxed mb-6">
+                    {service.description}
+                  </p>
+
+                  {/* Deliverable Checkmarks */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 py-4 border-y border-slate-800/80 text-xs text-slate-300 mb-6">
+                    {service.deliverables.map((item, idx) => (
+                      <div key={idx} className="flex items-start gap-2">
+                        <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                        <span>{item}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Bottom Row: Turnaround + Action Button */}
+                <div className="flex items-center justify-between pt-2">
+                  <span className="text-xs text-slate-400 flex items-center gap-1.5 font-mono">
+                    <Zap className="w-3.5 h-3.5 text-amber-400" /> Turnaround: {service.turnaround}
+                  </span>
+
+                  <Link
+                    href={`/services/${service.serviceSlug}`}
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-800/80 hover:bg-blue-600 text-white font-semibold text-xs border border-slate-700/80 hover:border-blue-500 transition-all duration-300 group/btn shadow-sm"
+                  >
+                    <span>View Package & Pricing</span>
+                    <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-1 transition-transform" />
+                  </Link>
+                </div>
               </div>
             );
           })}
         </div>
 
-        {/* Additional Capabilities Grid */}
-        <div className="space-y-6 pt-4">
-          <span className="text-xs font-mono uppercase tracking-widest text-softGrey-dark block">
-            Specialized Agency Capabilities:
-          </span>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {additionalCapabilities.map((cap, i) => (
-              <div
-                key={i}
-                className="p-6 rounded-sm bg-white border border-softGrey/40 space-y-2 hover:border-royal transition-colors group"
-              >
-                <span className="text-[10px] font-mono text-royal font-bold">
-                  0{i + 1}
-                </span>
-                <h4 className="font-heading font-black text-base text-ink group-hover:text-royal transition-colors">
-                  {cap.title}
-                </h4>
-                <p className="text-xs text-softGrey-dark leading-relaxed">
-                  {cap.desc}
-                </p>
-              </div>
-            ))}
+        {/* Bottom Banner: Custom Enterprise Solutions */}
+        <div className="mt-8 p-8 rounded-3xl bg-slate-900/60 border border-slate-800/80 flex flex-col md:flex-row items-center justify-between gap-6 backdrop-blur-xl">
+          <div className="flex items-center gap-4">
+            <div className="w-12 h-12 rounded-2xl bg-purple-500/10 border border-purple-500/20 text-purple-400 flex items-center justify-center shrink-0">
+              <Cpu className="w-6 h-6" />
+            </div>
+            <div>
+              <h4 className="text-lg font-bold text-white">Need a multi-phase or customized agency solution?</h4>
+              <p className="text-sm text-slate-400 mt-0.5">
+                We prepare comprehensive architectural scopes and fixed-price contracts for enterprise inquiries.
+              </p>
+            </div>
           </div>
+
+          <Link
+            href="/contact"
+            className="px-6 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-xs border border-slate-700 transition-colors shrink-0"
+          >
+            Request Enterprise Proposal
+          </Link>
         </div>
 
       </div>
