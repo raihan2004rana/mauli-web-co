@@ -1,6 +1,7 @@
 import React from 'react';
 import { Metadata } from 'next';
 import { InquiryForm } from '@/components/contact/InquiryForm';
+import { PlatformScheduleCalendar } from '@/components/platform/PlatformScheduleCalendar';
 import { Mail, ShieldCheck, CheckCircle2 } from 'lucide-react';
 
 export const metadata: Metadata = {
@@ -96,6 +97,23 @@ export default function ContactPage({
             </div>
           </div>
 
+        </div>
+
+        {/* Interactive Consultation Scheduler (Reference Cal.com / Lighthouse UI) */}
+        <div className="mt-20 pt-16 border-t border-[#E8E4DA] space-y-8">
+          <div className="text-center space-y-2">
+            <span className="text-sm sm:text-base font-medium text-[#777777] block tracking-wide">
+              Free consultation
+            </span>
+            <h2 className="text-3xl sm:text-5xl font-heading font-black tracking-tight text-[#0D0D0D]">
+              Let&apos;s have a chat about your project
+            </h2>
+            <p className="text-xs sm:text-sm text-[#777777] max-w-lg mx-auto">
+              Prefer an interactive video call over email? Choose an available slot below to schedule a 20-minute Google Meet discovery session with our technical team.
+            </p>
+          </div>
+
+          <PlatformScheduleCalendar platformName="Agency" />
         </div>
 
       </div>

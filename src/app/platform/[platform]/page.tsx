@@ -72,11 +72,11 @@ const PLATFORM_DATA: Record<string, PlatformConfig> = {
     headline: 'Custom-Coded Platforms With Complete Independence',
     subheadline: 'Engineered with Next.js 14 App Router, TypeScript, Tailwind CSS, and edge microservices for businesses requiring bespoke logic, sub-second speed, and 100% source code ownership.',
     icon: Code2,
-    themeColor: '#60A5FA',
-    themeBg: 'bg-[#172554]',
-    accentGradient: 'from-[#1E3A8A] via-[#2563EB] to-[#172554]',
-    buttonClass: 'bg-[#2563EB] hover:bg-[#1D4ED8] text-white shadow-lg',
-    cardBg: 'bg-[#1E40AF]/30 border-blue-400/30',
+    themeColor: '#FFD84D',
+    themeBg: 'bg-[#2563EB]',
+    accentGradient: 'from-[#2563EB] via-[#1D4ED8] to-[#1E40AF]',
+    buttonClass: 'bg-[#FFD84D] hover:bg-[#ffe066] text-[#151515] font-black shadow-lg',
+    cardBg: 'bg-white/10 border-white/20',
     textColor: 'text-white',
     specs: [
       { label: 'Speed Benchmark', value: '100 / 100 Core Web Vitals' },
@@ -705,7 +705,16 @@ export default function DedicatedPlatformPage({ params }: PlatformPageProps) {
         </div>
 
         {/* 3. PLATFORM SPECIFIC INTERACTIVE SCHEDULE CALENDAR */}
-        <div id="platform-schedule" className="pt-10 border-t border-white/10 scroll-mt-24">
+        <div id="platform-schedule" className="pt-16 border-t border-white/15 scroll-mt-24 space-y-8">
+          <div className="text-center space-y-2">
+            <span className="text-sm sm:text-base font-medium text-white/70 block tracking-wide">
+              Free consultation
+            </span>
+            <h2 className="text-3xl sm:text-5xl font-heading font-black tracking-tight text-white">
+              Let&apos;s have a chat about your project
+            </h2>
+          </div>
+
           <PlatformScheduleCalendar
             platformName={platform.name}
             themeColor={platform.themeColor}
