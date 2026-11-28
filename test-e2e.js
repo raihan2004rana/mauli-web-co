@@ -41,11 +41,14 @@ async function runTests() {
   }
 
   // 1. Homepage
-  await test('Public Homepage (/) renders brand and headline', async () => {
+  await test('Public Homepage (/) renders brand, headline, and interactive color dots canvas', async () => {
     const res = await request({ path: '/', method: 'GET' });
     if (res.statusCode !== 200) throw new Error(`Expected 200, got ${res.statusCode}`);
     if (!res.body.includes('MAULI') || !res.body.includes('Turn Your Vision Into')) {
       throw new Error('Homepage did not include expected brand or headline copy');
+    }
+    if (!res.body.includes('cursor-crosshair') && !res.body.includes('Interactive Canvas')) {
+      throw new Error('Homepage missing interactive color dots canvas');
     }
   });
 

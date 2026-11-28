@@ -23,6 +23,7 @@ import {
   Zap,
   CheckCircle2
 } from 'lucide-react';
+import { InteractiveColorDots } from './InteractiveColorDots';
 
 export const BentoWelcomingGrid = () => {
   const [testimonialIndex, setTestimonialIndex] = useState(0);
@@ -168,8 +169,13 @@ export const BentoWelcomingGrid = () => {
               </div>
             </div>
 
+            {/* Interactive Color Particles Playground (Brand Colors: #0000FF, #FFFF00, #CCFF00, #FFFFFF, #A78BFA) */}
+            <div className="relative z-10 my-3">
+              <InteractiveColorDots />
+            </div>
+
             {/* Bottom Watermark & Status */}
-            <div className="relative z-10 pt-8 border-t border-white/10 space-y-2">
+            <div className="relative z-10 pt-4 border-t border-white/10 space-y-2">
               <span className="text-[10px] font-mono text-neutral-400 block uppercase">
                 International Studio
               </span>
