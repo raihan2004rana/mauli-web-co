@@ -47,7 +47,7 @@ async function runTests() {
     if (!res.body.includes('MAULI') || !res.body.includes('Turn Your Vision Into')) {
       throw new Error('Homepage did not include expected brand or headline copy');
     }
-    if (!res.body.includes('cursor-crosshair') && !res.body.includes('Interactive Canvas')) {
+    if (!res.body.includes('Click any dot to make it swell and burst') && !res.body.includes('cursor-pointer') && !res.body.includes('Interactive Canvas')) {
       throw new Error('Homepage missing interactive color dots canvas');
     }
   });

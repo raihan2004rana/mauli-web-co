@@ -170,7 +170,7 @@ export const BentoWelcomingGrid = () => {
             </div>
 
             {/* Interactive Color Particles Playground (Brand Colors: #0000FF, #FFFF00, #CCFF00, #FFFFFF, #A78BFA) */}
-            <div className="relative z-10 my-3">
+            <div className="relative z-10 my-1">
               <InteractiveColorDots />
             </div>
 
