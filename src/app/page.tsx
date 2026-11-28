@@ -1,3 +1,4 @@
+import { BentoWelcomingGrid } from '@/components/home/BentoWelcomingGrid';
 import { HeroSection } from '@/components/home/HeroSection';
 import { FeaturedPortfolioSection } from '@/components/home/FeaturedPortfolioSection';
 import { ServicesOverviewSection } from '@/components/home/ServicesOverviewSection';
@@ -10,28 +11,31 @@ import { FinalCtaSection } from '@/components/home/FinalCtaSection';
 export default function HomePage() {
   return (
     <>
-      {/* A. Hero Section (Bold visual composition & headline) */}
+      {/* 1. Welcoming Bento Grid Dashboard (Modular colored platform hubs) */}
+      <BentoWelcomingGrid />
+
+      {/* 2. Interactive Feature Sequencer & Showcase Stage */}
       <HeroSection />
 
-      {/* B. Selected Work / Portfolio (Asymmetric exhibition) */}
+      {/* 3. Selected Work / Portfolio (Asymmetric exhibition) */}
       <FeaturedPortfolioSection />
 
-      {/* C. Services Section (3 distinct platform blocks) */}
+      {/* 4. Services Section (3 distinct platform blocks) */}
       <ServicesOverviewSection />
 
-      {/* D. Productized Services (Ready-to-buy packages) */}
+      {/* 5. Productized Services (Ready-to-buy packages) */}
       <ProductizedServicesPreview />
 
-      {/* E. About / Studio Section (Concise confident statement) */}
+      {/* 6. About / Studio Section (Concise confident statement) */}
       <StudioStatementSection />
 
-      {/* F. Process Section (01 Discover to 05 Deliver) */}
+      {/* 7. Process Section (01 Discover to 05 Deliver) */}
       <DevelopmentProcessSection />
 
-      {/* G. FAQ Section (Concise answers before commitment) */}
+      {/* 8. FAQ Section (Concise answers before commitment) */}
       <FaqSection />
 
-      {/* H. Final CTA (Contrasting deep black block) */}
+      {/* 9. Final CTA (Contrasting deep black block) */}
       <FinalCtaSection />
     </>
   );
