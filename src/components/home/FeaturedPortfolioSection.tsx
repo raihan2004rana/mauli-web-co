@@ -2,19 +2,15 @@
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import { Project } from '@/lib/types';
 import { 
   ArrowRight, 
   Sparkles, 
-  ExternalLink, 
   Code2, 
   Layout, 
   Compass, 
-  TrendingUp, 
-  Zap, 
   Layers,
-  Flame
+  ArrowUpRight
 } from 'lucide-react';
 
 const CATEGORIES = [
@@ -58,59 +54,49 @@ export const FeaturedPortfolioSection = () => {
     switch (platform) {
       case 'Custom':
         return {
-          label: 'Custom Next.js & TS',
+          label: 'Custom Next.js',
           icon: Code2,
-          color: 'text-blue-400 bg-blue-500/10 border-blue-500/30',
-          glow: 'group-hover:border-blue-500/50 group-hover:shadow-glow-royal',
         };
       case 'Wix':
         return {
-          label: 'Wix Studio Interactive',
+          label: 'Wix Studio',
           icon: Layout,
-          color: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/30',
-          glow: 'group-hover:border-emerald-500/50 group-hover:shadow-glow-emerald',
         };
       case 'Squarespace':
         return {
-          label: 'Squarespace 7.1 Editorial',
+          label: 'Squarespace 7.1',
           icon: Compass,
-          color: 'text-purple-400 bg-purple-500/10 border-purple-500/30',
-          glow: 'group-hover:border-purple-500/50 group-hover:shadow-glow-purple',
         };
       default:
         return {
           label: platform,
           icon: Layers,
-          color: 'text-slate-300 bg-slate-800 border-slate-700',
-          glow: 'group-hover:border-slate-500',
         };
     }
   };
 
   return (
-    <section className="relative py-28 px-4 sm:px-6 lg:px-8 bg-[#070D1E] overflow-hidden text-white">
-      {/* Radiant ambient glow */}
-      <div className="absolute top-1/4 -left-36 w-[550px] h-[550px] bg-blue-600/15 rounded-full blur-[150px] pointer-events-none" />
-      <div className="absolute bottom-1/4 -right-36 w-[550px] h-[550px] bg-purple-600/15 rounded-full blur-[150px] pointer-events-none" />
-      <div className="absolute inset-0 bg-mesh-vibrant opacity-25 pointer-events-none" />
+    <section className="relative py-24 px-5 sm:px-8 lg:px-12 bg-[#FAF8F5] text-[#0D0D0D] border-b border-[#E8E4DA] overflow-hidden">
+      {/* Subtle Sand Texture */}
+      <div className="absolute inset-0 bg-cream-grid opacity-40 pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto relative z-10">
+      <div className="max-w-[1400px] mx-auto relative z-10">
         
         {/* Section Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-16 pb-8 border-b border-slate-800">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-16 pb-8 border-b border-[#E8E4DA]">
           <div className="max-w-3xl space-y-4">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs font-semibold uppercase tracking-widest">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Selected Works & Case Studies</span>
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFFFFF] border border-[#E8E4DA] text-[#0D0D0D] text-xs font-mono uppercase tracking-widest shadow-sm">
+              <Sparkles className="w-3.5 h-3.5 text-[#0D0D0D]" />
+              <span>Selected Works &bull; Case Studies</span>
             </div>
-            <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-tight">
+            <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-tight text-[#0D0D0D]">
               An Exhibition of{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-cyan-400 to-purple-400">
-                High-Impact Design
+              <span className="font-serif italic font-normal text-[#666666] lowercase text-5xl sm:text-6xl lg:text-7xl">
+                character
               </span>{' '}
-              & Speed.
+              and precision.
             </h2>
-            <p className="text-slate-300 text-base sm:text-lg leading-relaxed">
+            <p className="text-[#525252] text-base sm:text-lg leading-relaxed">
               Explore how we translate bespoke design directions across Custom Next.js web applications, Wix Studio visual systems, and Squarespace architectural portfolios.
             </p>
           </div>
@@ -118,10 +104,10 @@ export const FeaturedPortfolioSection = () => {
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
             <Link
               href="/portfolio"
-              className="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-2xl bg-slate-900/90 hover:bg-slate-800 text-white font-semibold text-sm border border-slate-700/80 hover:border-slate-500 transition-all duration-300 shadow-sm"
+              className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#FFFFFF] hover:bg-[#FAF8F5] text-[#0D0D0D] font-semibold text-sm border border-[#E8E4DA] shadow-sm transition-all duration-200"
             >
               <span>View All 4 Projects</span>
-              <ArrowRight className="w-4 h-4" />
+              <ArrowUpRight className="w-4 h-4" />
             </Link>
           </div>
         </div>
@@ -134,10 +120,10 @@ export const FeaturedPortfolioSection = () => {
               <button
                 key={cat.id}
                 onClick={() => setActiveFilter(cat.id)}
-                className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 ${
+                className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 ${
                   isActive
-                    ? 'bg-blue-600 text-white shadow-glow-royal'
-                    : 'bg-slate-900/60 text-slate-400 hover:text-white hover:bg-slate-800/80 border border-slate-800'
+                    ? 'bg-[#0D0D0D] text-white shadow-sm'
+                    : 'bg-[#FFFFFF] text-[#666666] hover:text-[#0D0D0D] hover:bg-[#FAF8F5] border border-[#E8E4DA]'
                 }`}
               >
                 {cat.label}
@@ -148,51 +134,51 @@ export const FeaturedPortfolioSection = () => {
 
         {/* Projects Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {filteredProjects.map((project, idx) => {
+          {filteredProjects.map((project) => {
             const platformConfig = getPlatformBadge(project.platform);
             const PlatformIcon = platformConfig.icon;
 
             return (
               <div
                 key={project._id || project.slug}
-                className={`group rounded-3xl bg-slate-900/80 border border-slate-800 overflow-hidden backdrop-blur-xl transition-all duration-500 hover:-translate-y-1.5 flex flex-col justify-between ${platformConfig.glow}`}
+                className="group rounded-3xl bg-[#FFFFFF] border border-[#E8E4DA] overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:border-[#0D0D0D]/30 hover:shadow-clean-hover flex flex-col justify-between shadow-clean-card"
               >
                 <div>
                   {/* Browser Chrome Header */}
-                  <div className="px-5 py-3.5 bg-slate-950/70 border-b border-slate-800 flex items-center justify-between">
+                  <div className="px-5 py-3.5 bg-[#FAF8F5] border-b border-[#E8E4DA] flex items-center justify-between">
                     <div className="flex items-center gap-1.5">
-                      <span className="w-2.5 h-2.5 rounded-full bg-rose-500/80" />
-                      <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
-                      <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-[#E8E4DA]" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-[#E8E4DA]" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-[#E8E4DA]" />
                     </div>
 
                     <div className="flex items-center gap-2">
-                      <span className={`inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${platformConfig.color}`}>
-                        <PlatformIcon className="w-3 h-3" />
+                      <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#FFFFFF] border border-[#E8E4DA] text-[#0D0D0D]">
+                        <PlatformIcon className="w-3 h-3 text-[#666666]" />
                         <span>{platformConfig.label}</span>
                       </span>
                     </div>
                   </div>
 
-                  {/* Project Image with Zoom on Hover */}
-                  <div className="relative aspect-[16/10] overflow-hidden bg-slate-950">
+                  {/* Project Image with Subtle Zoom on Hover */}
+                  <div className="relative aspect-[16/10] overflow-hidden bg-[#FAF8F5]">
                     <img
                       src={project.coverImage}
                       alt={project.title}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent opacity-80" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-60" />
 
                     {/* Floating Category Tag */}
                     <div className="absolute top-4 left-4">
-                      <span className="text-xs font-semibold px-3 py-1 rounded-lg bg-slate-950/80 text-white backdrop-blur-md border border-white/10">
+                      <span className="text-xs font-semibold px-3 py-1 rounded-full bg-white/90 text-[#0D0D0D] backdrop-blur-md shadow-sm border border-white/50">
                         {project.category}
                       </span>
                     </div>
 
-                    {/* Duration / Status Pill */}
+                    {/* Duration Pill */}
                     <div className="absolute bottom-4 right-4">
-                      <span className="text-xs text-slate-300 font-mono bg-slate-900/90 backdrop-blur-md px-2.5 py-1 rounded-lg border border-slate-700">
+                      <span className="text-xs text-white font-mono bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/20">
                         {project.projectDuration || 'Sprint Build'}
                       </span>
                     </div>
@@ -200,10 +186,10 @@ export const FeaturedPortfolioSection = () => {
 
                   {/* Details Area */}
                   <div className="p-6 sm:p-8 space-y-4">
-                    <h3 className="text-2xl sm:text-3xl font-extrabold text-white group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-blue-300 group-hover:to-cyan-200 transition-colors leading-tight">
+                    <h3 className="text-2xl sm:text-3xl font-extrabold text-[#0D0D0D] group-hover:underline underline-offset-4 transition-colors leading-tight">
                       {project.title}
                     </h3>
-                    <p className="text-sm text-slate-300 leading-relaxed line-clamp-2">
+                    <p className="text-sm text-[#525252] leading-relaxed line-clamp-2">
                       {project.shortDescription}
                     </p>
 
@@ -212,7 +198,7 @@ export const FeaturedPortfolioSection = () => {
                       {project.technologies.slice(0, 4).map((tech, i) => (
                         <span
                           key={i}
-                          className="text-[11px] font-mono px-2.5 py-1 rounded-md bg-slate-800/80 text-slate-300 border border-slate-700/60"
+                          className="text-[11px] font-mono px-2.5 py-1 rounded-full bg-[#FAF8F5] text-[#525252] border border-[#E8E4DA]"
                         >
                           {tech}
                         </span>
@@ -222,16 +208,16 @@ export const FeaturedPortfolioSection = () => {
                 </div>
 
                 {/* Footer Action Bar */}
-                <div className="px-6 sm:px-8 py-4 bg-slate-950/50 border-t border-slate-800/80 flex items-center justify-between">
-                  <span className="text-xs text-slate-400 font-mono">
-                    Industry: <strong className="text-slate-200">{project.industry}</strong>
+                <div className="px-6 sm:px-8 py-4 bg-[#FAF8F5] border-t border-[#E8E4DA] flex items-center justify-between">
+                  <span className="text-xs text-[#666666] font-mono">
+                    Industry: <strong className="text-[#0D0D0D]">{project.industry}</strong>
                   </span>
 
                   <Link
                     href={`/portfolio/${project.slug}`}
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-400 group-hover:text-blue-300 transition-colors"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0D0D0D] group-hover:underline underline-offset-4 transition-colors"
                   >
-                    <span>Read Full Case Study</span>
+                    <span>Read Case Study</span>
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                   </Link>
                 </div>
@@ -240,13 +226,13 @@ export const FeaturedPortfolioSection = () => {
           })}
         </div>
 
-        {/* Global Exhibition Footer Banner */}
+        {/* Global Exhibition Footer Link */}
         <div className="mt-16 text-center">
           <Link
             href="/portfolio"
-            className="inline-flex items-center gap-3 px-8 py-4 rounded-2xl bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 hover:from-blue-500 hover:via-indigo-500 hover:to-purple-500 text-white font-bold text-sm shadow-glow-royal transition-all duration-300 hover:scale-[1.02]"
+            className="inline-flex items-center gap-2.5 px-8 py-4 rounded-full bg-[#0D0D0D] hover:bg-[#262626] text-white font-bold text-sm shadow-sm transition-all duration-200"
           >
-            <span>Explore All Client Acquisitions & Case Studies</span>
+            <span>Explore All Client Acquisitions &bull; Portfolio</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>

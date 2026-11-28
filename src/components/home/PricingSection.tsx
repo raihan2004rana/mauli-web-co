@@ -28,28 +28,29 @@ export const PricingSection = () => {
   }, []);
 
   return (
-    <section id="pricing" className="py-28 lg:py-36 bg-ink text-white border-b border-white/10 scroll-mt-20">
-      <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-12 space-y-20">
+    <section id="pricing" className="py-24 px-5 sm:px-8 lg:px-12 bg-[#FAF8F5] text-[#0D0D0D] border-b border-[#E8E4DA] scroll-mt-20">
+      <div className="max-w-[1400px] mx-auto space-y-16">
         
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 pb-8 border-b border-white/10">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 pb-8 border-b border-[#E8E4DA]">
           <div className="space-y-4 max-w-2xl">
-            <span className="text-xs font-mono uppercase tracking-widest text-royal font-bold block">
-              09 / TRANSPARENT INVESTMENT BENCHMARKS
-            </span>
-            <h2 className="font-heading font-black text-4xl sm:text-6xl tracking-tightest uppercase text-white">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFFFFF] border border-[#E8E4DA] text-[#0D0D0D] text-xs font-mono uppercase tracking-widest shadow-sm">
+              <Sparkles className="w-3.5 h-3.5 text-[#0D0D0D]" />
+              <span>Investment Benchmarks</span>
+            </div>
+            <h2 className="font-heading font-black text-4xl sm:text-5xl lg:text-6xl tracking-tight text-[#0D0D0D]">
               Baseline Scopes.{' '}
-              <span className="font-serif italic font-normal text-royal lowercase tracking-normal text-5xl sm:text-7xl">
+              <span className="font-serif italic font-normal text-[#666666] lowercase text-5xl sm:text-6xl lg:text-7xl">
                 clear
               </span>{' '}
               investments.
             </h2>
-            <p className="text-softGrey text-sm sm:text-base leading-relaxed">
+            <p className="text-[#525252] text-base leading-relaxed">
               Every bespoke engagement is customized to specific brand deliverables. These baseline starting points illustrate the investment scope across our three core development platforms.
             </p>
           </div>
 
-          <div className="text-xs font-mono text-softGrey">
+          <div className="text-xs font-mono text-[#666666] px-4 py-2 rounded-full bg-[#FFFFFF] border border-[#E8E4DA]">
             <span>Dynamic CMS Pricing &bull; Editable in Admin</span>
           </div>
         </div>
@@ -58,59 +59,54 @@ export const PricingSection = () => {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
           {tiers.map((tier) => (
             <div
-              key={tier._id || tier.id || tier.name}
+              key={tier._id || tier.name}
               className={cn(
-                'rounded-sm p-8 flex flex-col justify-between transition-all duration-300 relative border',
+                'rounded-3xl p-8 flex flex-col justify-between transition-all duration-300 shadow-clean-card',
                 tier.isPopular
-                  ? 'bg-ink-subtle border-royal shadow-editorial'
-                  : 'bg-black/40 border-white/10 hover:border-white/30'
+                  ? 'bg-[#FFFFFF] border-2 border-[#0D0D0D] shadow-clean-hover -translate-y-1'
+                  : 'bg-[#FFFFFF] border border-[#E8E4DA] hover:border-[#0D0D0D]/30'
               )}
             >
-              {tier.isPopular && (
-                <div className="absolute -top-3 left-8 px-3 py-0.5 rounded-full bg-royal text-white text-[10px] font-mono uppercase tracking-widest font-bold">
-                  Flagship Selection
-                </div>
-              )}
-
               <div className="space-y-6">
                 
-                {/* Header */}
+                {/* Header Row */}
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-mono uppercase tracking-widest text-[#8C8C8C]">
+                    {tier.platform}
+                  </span>
+                  {tier.isPopular && (
+                    <span className="text-[10px] uppercase font-mono font-bold px-3 py-1 rounded-full bg-[#0D0D0D] text-white">
+                      Recommended
+                    </span>
+                  )}
+                </div>
+
+                {/* Tier Name & Price */}
                 <div className="space-y-2">
-                  <div className="flex items-center justify-between text-xs font-mono">
-                    <span className="text-softGrey uppercase">{tier.platform}</span>
-                    <span className="text-royal font-bold">{tier.turnaroundTime}</span>
-                  </div>
-                  <h3 className="font-heading font-black text-2xl text-white tracking-tight">
+                  <h3 className="font-heading font-black text-2xl text-[#0D0D0D]">
                     {tier.name}
                   </h3>
-                  <p className="text-xs text-softGrey leading-relaxed">
+                  <p className="text-xs text-[#666666] leading-relaxed">
                     {tier.description}
                   </p>
-                </div>
-
-                {/* Price Display */}
-                <div className="py-4 border-y border-white/10 space-y-1">
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-softGrey block">
-                    Baseline Starting At:
-                  </span>
-                  <div className="flex items-baseline gap-2">
-                    <span className="font-heading font-black text-4xl text-white">
+                  <div className="pt-2 flex items-baseline gap-2">
+                    <span className="text-4xl font-black text-[#0D0D0D] tracking-tight">
                       ${tier.startingPrice.toLocaleString()}
                     </span>
-                    <span className="text-xs font-mono text-softGrey">USD</span>
+                    <span className="text-xs font-mono text-[#8C8C8C]">{tier.priceNote || 'USD'}</span>
                   </div>
                 </div>
 
-                {/* Deliverables Checklist */}
-                <div className="space-y-3">
-                  <span className="text-[10px] font-mono uppercase tracking-widest text-softGrey block">
-                    Core Specifications Included:
+                {/* Features List */}
+                <div className="pt-6 border-t border-[#E8E4DA] space-y-3">
+                  <span className="text-[11px] font-mono uppercase text-[#8C8C8C] block">
+                    Core Deliverables
                   </span>
-                  <ul className="space-y-2">
-                    {tier.features.map((feat, i) => (
-                      <li key={i} className="flex items-start gap-2.5 text-xs text-softGrey-light">
-                        <span className="w-1.5 h-1.5 rounded-full bg-royal mt-1.5 shrink-0" />
-                        <span>{feat}</span>
+                  <ul className="space-y-2.5">
+                    {tier.features.map((feature, idx) => (
+                      <li key={idx} className="flex items-start gap-2.5 text-xs text-[#525252]">
+                        <Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                        <span>{feature}</span>
                       </li>
                     ))}
                   </ul>
@@ -118,18 +114,24 @@ export const PricingSection = () => {
 
               </div>
 
-              {/* Action Button */}
-              <div className="pt-8">
+              {/* Action Button & Metadata */}
+              <div className="pt-8 mt-6 border-t border-[#E8E4DA] space-y-4">
+                <div className="flex items-center justify-between text-xs font-mono text-[#8C8C8C]">
+                  <span>Turnaround:</span>
+                  <strong className="text-[#0D0D0D]">{tier.turnaroundTime || '2-4 Weeks'}</strong>
+                </div>
+
                 <Link
                   href="/contact"
                   className={cn(
-                    'w-full py-4 text-center text-xs font-heading font-black uppercase tracking-wider rounded-sm transition-all duration-300 block',
+                    'w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-full font-bold text-xs uppercase tracking-wider transition-all duration-200',
                     tier.isPopular
-                      ? 'bg-royal hover:bg-royal-hover text-white shadow-glow-royal'
-                      : 'bg-white/10 hover:bg-white/20 text-white border border-white/10'
+                      ? 'bg-[#0D0D0D] hover:bg-[#262626] text-white shadow-sm'
+                      : 'bg-[#FAF8F5] hover:bg-[#F3EFE6] text-[#0D0D0D] border border-[#E8E4DA]'
                   )}
                 >
-                  <span>{tier.ctaText || 'Start With This Scope'}</span>
+                  <span>Inquire for {tier.name}</span>
+                  <ArrowUpRight className="w-4 h-4" />
                 </Link>
               </div>
 

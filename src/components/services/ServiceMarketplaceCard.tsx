@@ -5,16 +5,12 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { ProductizedService } from '@/lib/types';
 import { Badge } from '@/components/ui/Badge';
-import { Button } from '@/components/ui/Button';
 import {
   ArrowRight,
   Clock,
-  Layers,
-  Sparkles,
   CheckCircle2,
-  Zap,
-  ShoppingBag,
   Tag,
+  ArrowUpRight,
 } from 'lucide-react';
 
 interface ServiceMarketplaceCardProps {
@@ -26,10 +22,10 @@ export const ServiceMarketplaceCard: React.FC<ServiceMarketplaceCardProps> = ({ 
   const hasDiscount = Boolean(service.salePrice && service.salePrice < service.regularPrice);
 
   return (
-    <div className="group bg-white rounded-2xl border border-surfaceBorder overflow-hidden shadow-card hover:shadow-premium-hover transition-all duration-300 flex flex-col justify-between">
+    <div className="group bg-[#FFFFFF] rounded-3xl border border-[#E8E4DA] overflow-hidden shadow-clean-card hover:shadow-clean-hover hover:border-[#0D0D0D]/30 transition-all duration-300 flex flex-col justify-between">
       <div>
         {/* Thumbnail Image Container */}
-        <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100">
+        <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#FAF8F5]">
           <Image
             src={service.thumbnail}
             alt={service.name}
@@ -39,15 +35,15 @@ export const ServiceMarketplaceCard: React.FC<ServiceMarketplaceCardProps> = ({ 
           />
 
           {/* Badges */}
-          <div className="absolute top-3.5 left-3.5 flex flex-wrap gap-2 z-10">
+          <div className="absolute top-4 left-4 flex flex-wrap gap-2 z-10">
             <Badge platform={service.platform} size="md" className="shadow-sm" />
-            <span className="bg-navy/80 backdrop-blur-md text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">
+            <span className="bg-[#FFFFFF]/90 backdrop-blur-md text-[#0D0D0D] border border-[#E8E4DA] text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider shadow-sm">
               {service.category}
             </span>
           </div>
 
           {hasDiscount && service.discountPercentage && (
-            <div className="absolute top-3.5 right-3.5 bg-rose-600 text-white text-[11px] font-extrabold px-2.5 py-0.5 rounded-full shadow-md flex items-center gap-1">
+            <div className="absolute top-4 right-4 bg-emerald-600 text-white text-[11px] font-extrabold px-3 py-1 rounded-full shadow-md flex items-center gap-1">
               <Tag className="w-3 h-3" />
               <span>{service.discountPercentage}% OFF</span>
             </div>
@@ -55,79 +51,75 @@ export const ServiceMarketplaceCard: React.FC<ServiceMarketplaceCardProps> = ({ 
         </div>
 
         {/* Content Body */}
-        <div className="p-6 space-y-4">
+        <div className="p-7 space-y-4">
           <div>
-            <h3 className="font-heading font-black text-xl text-navy group-hover:text-royal transition-colors leading-snug">
-              <Link href={`/services/${service.slug}`}>{service.name}</Link>
+            <h3 className="font-heading font-black text-xl text-[#0D0D0D] group-hover:underline underline-offset-4 transition-colors leading-snug">
+              <Link href={`/services/${service.slug}`}>
+                {service.name}
+              </Link>
             </h3>
-            <p className="text-xs text-slate-500 mt-2 line-clamp-2 leading-relaxed">
+            <p className="mt-2 text-xs text-[#525252] leading-relaxed line-clamp-2">
               {service.shortDescription}
             </p>
           </div>
 
-          {/* Scope and Turnaround Meta */}
-          <div className="flex items-center gap-4 text-xs text-slate-500 pt-1 pb-2 border-b border-slate-100 font-medium">
-            <span className="flex items-center gap-1.5">
-              <Layers className="w-3.5 h-3.5 text-royal" />
-              <span>{service.scopePages}</span>
+          {/* Highlights */}
+          <div className="space-y-2 pt-2 border-t border-[#E8E4DA]">
+            <span className="text-[10px] font-mono uppercase tracking-widest text-[#8C8C8C] block">
+              Included Deliverables:
             </span>
-            <span>&bull;</span>
-            <span className="flex items-center gap-1.5">
-              <Clock className="w-3.5 h-3.5 text-royal" />
-              <span>{service.deliveryTime}</span>
-            </span>
-          </div>
-
-          {/* Included Deliverables preview */}
-          <div className="space-y-1.5">
-            <span className="text-[10px] uppercase font-bold text-slate-400 tracking-wider block">
-              Core Package Includes:
-            </span>
-            <ul className="space-y-1">
-              {service.features.slice(0, 3).map((feat, idx) => (
-                <li key={idx} className="flex items-start gap-2 text-xs text-slate-600 truncate">
+            <ul className="space-y-1.5">
+              {service.features.slice(0, 3).map((feature, idx) => (
+                <li key={idx} className="flex items-start gap-2 text-xs text-[#525252]">
                   <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
-                  <span className="truncate">{feat}</span>
+                  <span className="line-clamp-1">{feature}</span>
                 </li>
               ))}
-              {service.features.length > 3 && (
-                <li className="text-[11px] text-royal font-semibold pt-0.5">
-                  + {service.features.length - 3} more deliverables
-                </li>
-              )}
             </ul>
           </div>
         </div>
       </div>
 
-      {/* Pricing & Purchase CTA Footer */}
-      <div className="p-6 pt-3 border-t border-slate-100/80 bg-slate-50/50 flex items-center justify-between gap-4">
-        <div>
-          <span className="text-[10px] text-slate-400 uppercase font-semibold block">
-            {service.packages && service.packages.length > 1 ? 'Starting from' : 'Package Total'}
-          </span>
-          <div className="flex items-baseline gap-1.5">
-            {hasDiscount && (
-              <span className="text-xs text-slate-400 line-through">
-                ${service.regularPrice.toLocaleString()}
-              </span>
-            )}
-            <span className="font-heading font-black text-2xl text-navy">
-              ${displayPrice.toLocaleString()}
+      {/* Pricing & Footer Actions */}
+      <div className="p-7 pt-4 border-t border-[#E8E4DA] bg-[#FAF8F5]">
+        <div className="flex items-center justify-between mb-4">
+          <div>
+            <span className="text-[10px] font-mono text-[#8C8C8C] uppercase block">
+              Fixed Investment
             </span>
-            <span className="text-[10px] text-slate-500 font-bold">USD</span>
+            <div className="flex items-baseline gap-2">
+              {hasDiscount && (
+                <span className="text-xs text-[#8C8C8C] line-through font-mono">
+                  ${service.regularPrice.toLocaleString()}
+                </span>
+              )}
+              <span className="text-2xl font-black text-[#0D0D0D] tracking-tight">
+                ${displayPrice.toLocaleString()}
+              </span>
+              <span className="text-[11px] font-mono text-[#8C8C8C]">USD</span>
+            </div>
+          </div>
+
+          <div className="text-right">
+            <span className="text-[10px] font-mono text-[#8C8C8C] uppercase block">
+              Timeline
+            </span>
+            <span className="inline-flex items-center gap-1 text-xs font-bold text-[#0D0D0D]">
+              <Clock className="w-3 h-3 text-[#0D0D0D]" />
+              <span>{service.deliveryTime}</span>
+            </span>
           </div>
         </div>
 
-        <Button
-          href={`/services/${service.slug}`}
-          variant="primary"
-          size="sm"
-          className="shadow-sm"
-        >
-          <span>Purchase / Configure</span>
-          <ArrowRight className="w-3.5 h-3.5 ml-1" />
-        </Button>
+        <div className="flex gap-2">
+          <Link
+            href={`/services/${service.slug}`}
+            className="flex-1 py-3 px-4 rounded-full bg-[#0D0D0D] hover:bg-[#262626] text-white font-bold text-xs uppercase tracking-wider text-center transition-colors flex items-center justify-center gap-1.5 shadow-sm"
+          >
+            <span>Purchase Package</span>
+            <ArrowUpRight className="w-3.5 h-3.5" />
+          </Link>
+        </div>
       </div>
     </div>
   );

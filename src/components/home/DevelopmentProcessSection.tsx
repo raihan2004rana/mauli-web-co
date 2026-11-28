@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Sparkles } from 'lucide-react';
 
 export const DevelopmentProcessSection = () => {
   const steps = [
@@ -24,7 +24,7 @@ export const DevelopmentProcessSection = () => {
     {
       step: '03',
       phase: 'Design',
-      tagline: 'Awwwards-Caliber Art Direction & Design',
+      tagline: 'High-Caliber Art Direction & Design',
       duration: 'Week 02-03',
       description:
         'We craft high-fidelity visual concepts, bespoke typography hierarchies, color palettes, and micro-interaction states that make your brand stand out globally.',
@@ -51,71 +51,70 @@ export const DevelopmentProcessSection = () => {
   ];
 
   return (
-    <section className="py-28 lg:py-36 bg-ink text-white border-b border-white/10 relative overflow-hidden">
+    <section className="py-24 px-5 sm:px-8 lg:px-12 bg-[#FAF8F5] text-[#0D0D0D] border-b border-[#E8E4DA] relative overflow-hidden">
       
-      <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-12 space-y-20">
+      {/* Subtle Sand Texture */}
+      <div className="absolute inset-0 bg-cream-grid opacity-40 pointer-events-none" />
+
+      <div className="max-w-[1400px] mx-auto relative z-10 space-y-16">
         
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 pb-8 border-b border-white/10">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 pb-8 border-b border-[#E8E4DA]">
           <div className="space-y-4 max-w-2xl">
-            <span className="text-xs font-mono uppercase tracking-widest text-royal font-bold block">
-              05 / METHODOLOGY & PROCESS
-            </span>
-            <h2 className="font-heading font-black text-4xl sm:text-6xl tracking-tightest uppercase text-white">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFFFFF] border border-[#E8E4DA] text-[#0D0D0D] text-xs font-mono uppercase tracking-widest shadow-sm">
+              <Sparkles className="w-3.5 h-3.5 text-[#0D0D0D]" />
+              <span>Methodology &amp; Production Lifecycle</span>
+            </div>
+            <h2 className="font-heading font-black text-4xl sm:text-5xl lg:text-6xl tracking-tight text-[#0D0D0D]">
               The Architecture of{' '}
-              <span className="font-serif italic font-normal text-royal lowercase tracking-normal text-5xl sm:text-7xl">
+              <span className="font-serif italic font-normal text-[#666666] lowercase text-5xl sm:text-6xl lg:text-7xl">
                 craftsmanship.
               </span>
             </h2>
-            <p className="text-softGrey text-sm sm:text-base leading-relaxed">
+            <p className="text-[#525252] text-base leading-relaxed">
               Every project follows an exacting five-stage methodology engineered to eliminate ambiguity, deliver on schedule, and guarantee world-class execution.
             </p>
           </div>
 
-          <div className="text-xs font-mono text-softGrey">
-            <span>Typical Project Sprint: <strong>3 &ndash; 6 Weeks</strong></span>
+          <div className="text-xs font-mono text-[#666666] px-4 py-2 rounded-full bg-[#FFFFFF] border border-[#E8E4DA]">
+            <span>Typical Sprint: <strong className="text-[#0D0D0D]">3 &ndash; 6 Weeks</strong></span>
           </div>
         </div>
 
-        {/* 5-Step Process Horizontal Stepper / Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6">
-          {steps.map((s, idx) => (
+        {/* 5-Step Process Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-5">
+          {steps.map((s) => (
             <div
               key={s.step}
-              className="p-6 rounded-sm bg-ink-subtle border border-white/10 hover:border-royal/60 transition-all duration-300 flex flex-col justify-between space-y-6 group"
+              className="p-6 rounded-3xl bg-[#FFFFFF] border border-[#E8E4DA] hover:border-[#0D0D0D]/30 transition-all duration-300 flex flex-col justify-between space-y-6 shadow-clean-card group"
             >
               <div className="space-y-4">
-                <div className="flex items-center justify-between pb-3 border-b border-white/10 font-mono text-xs">
-                  <span className="text-royal font-bold">{s.step}</span>
-                  <span className="text-softGrey text-[10px] uppercase">{s.duration}</span>
+                <div className="flex items-center justify-between pb-3 border-b border-[#E8E4DA] font-mono text-xs">
+                  <span className="font-bold text-[#0D0D0D] text-sm">{s.step}</span>
+                  <span className="text-[#8C8C8C] text-[10px] uppercase font-semibold">{s.duration}</span>
                 </div>
 
                 <div className="space-y-1">
-                  <h3 className="font-heading font-black text-2xl text-white uppercase tracking-tight group-hover:text-royal transition-colors">
+                  <h3 className="font-heading font-extrabold text-xl text-[#0D0D0D]">
                     {s.phase}
                   </h3>
-                  <p className="text-xs font-mono text-softGrey-light font-medium">
+                  <p className="text-xs text-[#666666] font-medium leading-snug">
                     {s.tagline}
                   </p>
                 </div>
 
-                <p className="text-xs text-softGrey leading-relaxed">
+                <p className="text-xs text-[#525252] leading-relaxed">
                   {s.description}
                 </p>
               </div>
 
-              <div className="pt-4 border-t border-white/5 space-y-2">
-                <span className="text-[10px] font-mono uppercase tracking-widest text-softGrey block">
-                  Key Deliverables:
-                </span>
-                <ul className="space-y-1.5">
-                  {s.deliverables.map((deliv, i) => (
-                    <li key={i} className="flex items-start gap-2 text-[11px] text-softGrey-light">
-                      <span className="w-1 h-1 rounded-full bg-royal mt-1.5 shrink-0" />
-                      <span>{deliv}</span>
-                    </li>
-                  ))}
-                </ul>
+              <div className="pt-3 border-t border-[#F3EFE6] space-y-1.5">
+                {s.deliverables.map((deliv, idx) => (
+                  <div key={idx} className="flex items-start gap-1.5 text-[11px] text-[#666666]">
+                    <CheckCircle2 className="w-3 h-3 text-emerald-600 shrink-0 mt-0.5" />
+                    <span>{deliv}</span>
+                  </div>
+                ))}
               </div>
             </div>
           ))}

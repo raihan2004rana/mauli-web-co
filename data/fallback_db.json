@@ -182,6 +182,23 @@
       "createdAt": "2026-11-28T05:41:55.780Z",
       "updatedAt": "2026-11-28T05:42:44.412Z",
       "adminNotes": "Spoke with Julian; scheduled initial Squarespace wireframe review."
+    },
+    {
+      "_id": "id_ca64glu60_1795845842588",
+      "id": "id_ca64glu60_1795845842588",
+      "name": "Julian Vance",
+      "email": "julian@vancestudios.com",
+      "company": "Vance Architecture Studio",
+      "websiteType": "Portfolio / Creative Monograph",
+      "preferredPlatform": "Squarespace",
+      "description": "Looking to build an editorial monograph portfolio for our high-end residential architecture firm.",
+      "budgetRange": "$2,500 – $5,000 USD",
+      "deadline": "Within 4 weeks",
+      "referenceUrl": "https://vancestudios.example.com",
+      "status": "Qualified",
+      "createdAt": "2026-11-28T06:04:02.588Z",
+      "updatedAt": "2026-11-28T06:04:51.184Z",
+      "adminNotes": "Spoke with Julian; scheduled initial Squarespace wireframe review."
     }
   ],
   "services": [
@@ -789,6 +806,52 @@
         }
       ],
       "internalAdminNotes": "Client shared brand assets. Wix Studio wireframes commenced."
+    },
+    {
+      "_id": "id_jhszxm9hw_1795845856865",
+      "id": "id_jhszxm9hw_1795845856865",
+      "orderNumber": "MWC-854855-723",
+      "customerInfo": {
+        "name": "Sophia Laurent",
+        "email": "sophia@laurentatelier.com",
+        "company": "Laurent Studio",
+        "existingUrl": "https://laurentatelier.com",
+        "projectDescription": "Full Wix Studio migration with bespoke typography and booking system.",
+        "preferredPlatform": "Wix",
+        "referenceWebsites": "https://vogue.com",
+        "specialRequirements": "Need high-res lookbook gallery support."
+      },
+      "serviceId": "id_izbx6gwn1_1795773979070",
+      "serviceName": "Wix Studio Business Flagship",
+      "serviceSlug": "wix-business-website",
+      "platform": "Wix",
+      "packageName": "Starter Essentials",
+      "packagePrice": 1450,
+      "selectedAddOns": [
+        {
+          "id": "addon_copywriting",
+          "name": "Professional Conversion Copywriting",
+          "price": 450
+        }
+      ],
+      "couponCode": "LAUNCH20",
+      "discountAmount": 380,
+      "subtotal": 1900,
+      "totalAmount": 1520,
+      "currency": "USD",
+      "orderStatus": "In Progress",
+      "paymentStatus": "Pending",
+      "orderToken": "83205437363246ddf3c3c3a3675806a1321fa994983cdf55",
+      "createdAt": "2026-11-28T06:04:16.865Z",
+      "updatedAt": "2026-11-28T06:04:33.027Z",
+      "customerMessages": [
+        {
+          "sender": "customer",
+          "message": "Updated brand assets have been uploaded to our shared Drive.",
+          "timestamp": "2026-11-28T06:04:26.978Z"
+        }
+      ],
+      "internalAdminNotes": "Client shared brand assets. Wix Studio wireframes commenced."
     }
   ],
   "payments": [],
@@ -859,6 +922,42 @@
       "timestamp": "2026-11-28T05:42:26.204Z",
       "createdAt": "2026-11-28T05:42:26.204Z",
       "updatedAt": "2026-11-28T05:42:26.204Z"
+    },
+    {
+      "_id": "id_uprzx88gj_1795845858872",
+      "id": "id_uprzx88gj_1795845858872",
+      "orderId": "id_jhszxm9hw_1795845856865",
+      "orderNumber": "MWC-854855-723",
+      "type": "order_created",
+      "description": "Order #MWC-854855-723 created for Wix Studio Business Flagship (Starter Essentials) by Sophia Laurent. Total: $1,520 USD. Awaiting payment checkout.",
+      "actor": "system",
+      "timestamp": "2026-11-28T06:04:18.872Z",
+      "createdAt": "2026-11-28T06:04:18.872Z",
+      "updatedAt": "2026-11-28T06:04:18.872Z"
+    },
+    {
+      "_id": "id_5w15ttfpq_1795845866979",
+      "id": "id_5w15ttfpq_1795845866979",
+      "orderId": "id_jhszxm9hw_1795845856865",
+      "orderNumber": "MWC-854855-723",
+      "type": "customer_message",
+      "description": "Customer submitted additional project requirement/message: \"Updated brand assets have been uploaded to our shared Drive....\"",
+      "actor": "customer",
+      "timestamp": "2026-11-28T06:04:26.979Z",
+      "createdAt": "2026-11-28T06:04:26.979Z",
+      "updatedAt": "2026-11-28T06:04:26.979Z"
+    },
+    {
+      "_id": "id_bbguja6pv_1795845873026",
+      "id": "id_bbguja6pv_1795845873026",
+      "orderId": "id_jhszxm9hw_1795845856865",
+      "orderNumber": "MWC-854855-723",
+      "type": "status_change",
+      "description": "Order status changed from \"Pending Payment\" to \"In Progress\" by Administrator.",
+      "actor": "admin",
+      "timestamp": "2026-11-28T06:04:33.026Z",
+      "createdAt": "2026-11-28T06:04:33.026Z",
+      "updatedAt": "2026-11-28T06:04:33.026Z"
     }
   ],
   "pricing": [

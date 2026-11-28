@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Plus, Minus, ArrowUpRight } from 'lucide-react';
+import { Plus, Minus, ArrowUpRight, Sparkles } from 'lucide-react';
 import Link from 'next/link';
 
 export const FaqSection = () => {
@@ -35,33 +35,34 @@ export const FaqSection = () => {
   ];
 
   return (
-    <section className="py-28 lg:py-36 bg-warm text-ink border-b border-softGrey/30">
-      <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-12 space-y-20">
+    <section className="py-24 px-5 sm:px-8 lg:px-12 bg-[#FAF8F5] text-[#0D0D0D] border-b border-[#E8E4DA]">
+      <div className="max-w-[1400px] mx-auto space-y-16">
         
         {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 pb-8 border-b border-softGrey/30">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 pb-8 border-b border-[#E8E4DA]">
           <div className="space-y-4 max-w-2xl">
-            <span className="text-xs font-mono uppercase tracking-widest text-royal font-bold block">
-              10 / FREQUENTLY ASKED QUESTIONS
-            </span>
-            <h2 className="font-heading font-black text-4xl sm:text-6xl tracking-tightest uppercase text-ink">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFFFFF] border border-[#E8E4DA] text-[#0D0D0D] text-xs font-mono uppercase tracking-widest shadow-sm">
+              <Sparkles className="w-3.5 h-3.5 text-[#0D0D0D]" />
+              <span>Clarity &amp; Common Questions</span>
+            </div>
+            <h2 className="font-heading font-black text-4xl sm:text-5xl lg:text-6xl tracking-tight text-[#0D0D0D]">
               Clarity Before{' '}
-              <span className="font-serif italic font-normal text-royal lowercase tracking-normal text-5xl sm:text-7xl">
+              <span className="font-serif italic font-normal text-[#666666] lowercase text-5xl sm:text-6xl lg:text-7xl">
                 commitment.
               </span>
             </h2>
-            <p className="text-softGrey-dark text-sm sm:text-base leading-relaxed">
+            <p className="text-[#525252] text-base leading-relaxed">
               Transparent answers regarding platform selection, intellectual property, timelines, and our direct purchasing marketplace.
             </p>
           </div>
 
-          <div className="text-xs font-mono text-softGrey-dark">
+          <div className="text-xs font-mono text-[#666666] px-4 py-2 rounded-full bg-[#FFFFFF] border border-[#E8E4DA]">
             <span>Direct Studio Dialogue &bull; Zero Sales Friction</span>
           </div>
         </div>
 
-        {/* Minimal Accordion List */}
-        <div className="max-w-4xl divide-y divide-softGrey/40 border-y border-softGrey/40">
+        {/* FAQs Accordion */}
+        <div className="max-w-4xl mx-auto divide-y divide-[#E8E4DA] border-y border-[#E8E4DA]">
           {faqs.map((faq, idx) => {
             const isOpen = openIndex === idx;
             return (
@@ -69,18 +70,18 @@ export const FaqSection = () => {
                 <button
                   type="button"
                   onClick={() => setOpenIndex(isOpen ? null : idx)}
-                  className="w-full flex items-start justify-between text-left gap-6 group"
+                  className="w-full flex items-center justify-between text-left gap-4 group"
                 >
-                  <span className="font-heading font-black text-lg sm:text-2xl text-ink uppercase tracking-tight group-hover:text-royal transition-colors">
+                  <span className="font-heading font-bold text-lg sm:text-xl text-[#0D0D0D] group-hover:underline underline-offset-4 transition-colors">
                     {faq.q}
                   </span>
-                  <span className="w-8 h-8 rounded-full border border-softGrey/50 flex items-center justify-center shrink-0 text-ink group-hover:border-royal group-hover:text-royal transition-colors">
+                  <span className="w-8 h-8 rounded-full bg-[#FFFFFF] border border-[#E8E4DA] flex items-center justify-center shrink-0 text-[#0D0D0D]">
                     {isOpen ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
                   </span>
                 </button>
 
                 {isOpen && (
-                  <div className="pt-4 pr-12 text-sm sm:text-base text-ink/80 leading-relaxed font-normal animate-in fade-in duration-200">
+                  <div className="pt-4 pr-12 text-sm text-[#525252] leading-relaxed animate-fade-in">
                     {faq.a}
                   </div>
                 )}

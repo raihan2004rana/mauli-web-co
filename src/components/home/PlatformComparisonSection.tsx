@@ -1,14 +1,14 @@
 import React from 'react';
 import Link from 'next/link';
-import { ArrowUpRight, Check, Zap } from 'lucide-react';
+import { ArrowUpRight, Check, Zap, Sparkles } from 'lucide-react';
 
 export const PlatformComparisonSection = () => {
   const comparisonData = [
     {
       feature: 'Core Philosophy',
       custom: 'Proprietary enterprise code & custom computation',
-      wix: 'Visual responsive drag-and-drop & marketing speed',
-      squarespace: 'Editorial typography & maintenance-free monographs',
+      wix: 'Visual responsive drag-and-drop & marketing agility',
+      squarespace: 'Editorial typography & zero-maintenance monographs',
     },
     {
       feature: 'Client Self-Editing',
@@ -42,95 +42,80 @@ export const PlatformComparisonSection = () => {
     },
     {
       feature: 'Investment Benchmark',
-      custom: 'Starting from $4,200 USD',
-      wix: 'Starting from $1,950 USD',
-      squarespace: 'Starting from $1,490 USD',
+      custom: 'Starting from $2,200 USD',
+      wix: 'Starting from $1,100 USD',
+      squarespace: 'Starting from $950 USD',
     },
   ];
 
   return (
-    <section id="comparison" className="py-28 lg:py-36 bg-warm text-ink border-b border-softGrey/30 scroll-mt-20">
-      <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-12 space-y-16">
+    <section id="comparison" className="py-24 px-5 sm:px-8 lg:px-12 bg-[#FAF8F5] text-[#0D0D0D] border-b border-[#E8E4DA] scroll-mt-20">
+      <div className="max-w-[1400px] mx-auto space-y-16">
         
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 pb-8 border-b border-softGrey/30">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 pb-8 border-b border-[#E8E4DA]">
           <div className="space-y-4 max-w-3xl">
-            <span className="text-xs font-mono uppercase tracking-widest text-royal font-bold block">
-              08 / PLATFORM MATRIX &bull; VENDOR-NEUTRAL EVALUATION
-            </span>
-            <h2 className="font-heading font-black text-4xl sm:text-6xl tracking-tightest uppercase text-ink">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFFFFF] border border-[#E8E4DA] text-[#0D0D0D] text-xs font-mono uppercase tracking-widest shadow-sm">
+              <Sparkles className="w-3.5 h-3.5 text-[#0D0D0D]" />
+              <span>Platform Matrix &bull; Vendor-Neutral Evaluation</span>
+            </div>
+            <h2 className="font-heading font-black text-4xl sm:text-5xl lg:text-6xl tracking-tight text-[#0D0D0D]">
               Choose the right platform.{' '}
-              <span className="font-serif italic font-normal text-royal lowercase tracking-normal text-5xl sm:text-7xl">
+              <span className="font-serif italic font-normal text-[#666666] lowercase text-5xl sm:text-6xl lg:text-7xl">
                 not
               </span>{' '}
               the developer&apos;s bias.
             </h2>
-            <p className="text-softGrey-dark text-sm sm:text-base leading-relaxed">
+            <p className="text-[#525252] text-base leading-relaxed">
               We never position ourselves as a custom-code-only agency. Each platform has distinct commercial and technical strengths. Here is an honest, side-by-side comparison to inform your decision.
             </p>
           </div>
 
           <Link
             href="/contact"
-            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-sm bg-ink hover:bg-royal text-white text-xs font-heading font-black uppercase tracking-wider transition-all duration-300 self-start md:self-auto group"
+            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#0D0D0D] hover:bg-[#262626] text-white text-xs font-heading font-bold uppercase tracking-wider transition-all duration-200 shadow-sm self-start md:self-auto group"
           >
             <span>Request Platform Audit</span>
             <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
           </Link>
         </div>
 
-        {/* Architectural Comparison Matrix Table */}
-        <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse min-w-[700px] text-xs font-mono">
+        {/* Comparison Matrix Table Card */}
+        <div className="overflow-x-auto rounded-3xl bg-[#FFFFFF] border border-[#E8E4DA] shadow-clean-card p-4 sm:p-6">
+          <table className="w-full text-left border-collapse min-w-[700px] text-xs">
             <thead>
-              <tr className="border-b-2 border-ink text-ink text-xs uppercase tracking-wider">
+              <tr className="border-b border-[#E8E4DA] text-[#0D0D0D] text-xs uppercase tracking-wider">
                 <th className="py-4 pr-6 font-heading font-black w-1/4">Evaluation Criteria</th>
-                <th className="py-4 px-6 font-heading font-black w-1/4 text-royal bg-royal/5 border-x border-royal/20">
-                  Custom Next.js & TS
+                <th className="py-4 px-6 font-heading font-black w-1/4 text-[#0D0D0D] bg-[#FAF8F5] rounded-t-xl border-x border-[#E8E4DA]">
+                  Custom Next.js &amp; TS
                 </th>
-                <th className="py-4 px-6 font-heading font-black w-1/4">
+                <th className="py-4 px-6 font-heading font-black w-1/4 text-[#0D0D0D]">
                   Wix Studio Flagship
                 </th>
-                <th className="py-4 pl-6 font-heading font-black w-1/4">
+                <th className="py-4 pl-6 font-heading font-black w-1/4 text-[#0D0D0D]">
                   Squarespace Monograph
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-softGrey/30">
+            <tbody className="divide-y divide-[#E8E4DA]">
               {comparisonData.map((row, idx) => (
-                <tr key={idx} className="hover:bg-white/40 transition-colors">
-                  <td className="py-4 pr-6 font-heading font-bold text-ink">
+                <tr key={idx} className="hover:bg-[#FAF8F5]/80 transition-colors">
+                  <td className="py-4 pr-6 font-heading font-bold text-[#0D0D0D]">
                     {row.feature}
                   </td>
-                  <td className="py-4 px-6 text-ink/80 bg-royal/[0.02] border-x border-royal/20">
+                  <td className="py-4 px-6 text-[#525252] bg-[#FAF8F5]/60 border-x border-[#E8E4DA]">
                     {row.custom}
                   </td>
-                  <td className="py-4 px-6 text-ink/80">
+                  <td className="py-4 px-6 text-[#525252]">
                     {row.wix}
                   </td>
-                  <td className="py-4 pl-6 text-ink/80">
+                  <td className="py-4 pl-6 text-[#525252]">
                     {row.squarespace}
                   </td>
                 </tr>
               ))}
             </tbody>
           </table>
-        </div>
-
-        {/* Bottom Recommendation Summary Bar */}
-        <div className="p-6 rounded-sm bg-white border border-softGrey/40 shadow-sm flex flex-col md:flex-row items-center justify-between gap-4 text-xs font-mono">
-          <div className="flex items-center gap-3">
-            <span className="w-2 h-2 rounded-full bg-royal" />
-            <span className="text-ink font-bold">Unsure which platform fits your 12-month roadmap?</span>
-            <span className="text-softGrey-dark hidden sm:inline">&mdash; Our senior architects provide free platform feasibility consultations.</span>
-          </div>
-          <Link
-            href="/contact"
-            className="text-royal font-bold uppercase tracking-wider hover:underline flex items-center gap-1 shrink-0"
-          >
-            <span>Ask Our Senior Architects</span>
-            <ArrowUpRight className="w-3.5 h-3.5" />
-          </Link>
         </div>
 
       </div>

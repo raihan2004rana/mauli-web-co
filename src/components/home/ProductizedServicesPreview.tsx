@@ -4,8 +4,7 @@ import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ProductizedService } from '@/lib/types';
-import { ArrowUpRight, ShoppingBag, CheckCircle2, Clock, Sparkles } from 'lucide-react';
-import { cn } from '@/lib/utils';
+import { ArrowUpRight, ShoppingBag, Clock, Sparkles, CheckCircle2 } from 'lucide-react';
 
 export const ProductizedServicesPreview = () => {
   const [services, setServices] = useState<ProductizedService[]>([]);
@@ -33,32 +32,37 @@ export const ProductizedServicesPreview = () => {
   }, []);
 
   return (
-    <section className="py-28 lg:py-36 bg-warm text-ink border-b border-softGrey/30 relative">
-      <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-12 space-y-20">
+    <section className="py-24 px-5 sm:px-8 lg:px-12 bg-[#FAF8F5] text-[#0D0D0D] border-b border-[#E8E4DA] relative overflow-hidden">
+      
+      {/* Subtle Sand Texture */}
+      <div className="absolute inset-0 bg-cream-grid opacity-40 pointer-events-none" />
+
+      <div className="max-w-[1400px] mx-auto relative z-10 space-y-16">
         
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 pb-8 border-b border-softGrey/30">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 pb-8 border-b border-[#E8E4DA]">
           <div className="space-y-4 max-w-2xl">
-            <span className="text-xs font-mono uppercase tracking-widest text-royal font-bold block">
-              06 / PRODUCTIZED SERVICES &bull; DIRECT CHECKOUT
-            </span>
-            <h2 className="font-heading font-black text-4xl sm:text-6xl tracking-tightest uppercase text-ink">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFFFFF] border border-[#E8E4DA] text-[#0D0D0D] text-xs font-mono uppercase tracking-widest shadow-sm">
+              <Sparkles className="w-3.5 h-3.5 text-[#0D0D0D]" />
+              <span>Direct Checkout &bull; Productized Marketplace</span>
+            </div>
+            <h2 className="font-heading font-black text-4xl sm:text-5xl lg:text-6xl tracking-tight text-[#0D0D0D]">
               Curated Packages.{' '}
-              <span className="font-serif italic font-normal text-royal lowercase tracking-normal text-5xl sm:text-7xl">
+              <span className="font-serif italic font-normal text-[#666666] lowercase text-5xl sm:text-6xl lg:text-7xl">
                 fixed
               </span>{' '}
               pricing.
             </h2>
-            <p className="text-softGrey-dark text-sm sm:text-base leading-relaxed">
+            <p className="text-[#525252] text-base leading-relaxed">
               Skip lengthy scoping cycles. Browse our ready-to-purchase, predefined website packages with guaranteed delivery schedules, transparent deliverables, and secure online checkout.
             </p>
           </div>
 
           <Link
             href="/services"
-            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-sm bg-royal hover:bg-royal-hover text-white text-xs font-heading font-black uppercase tracking-wider transition-all duration-300 self-start md:self-auto group shadow-glow-royal"
+            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#0D0D0D] hover:bg-[#262626] text-white text-xs font-heading font-bold uppercase tracking-wider transition-all duration-200 shadow-sm self-start md:self-auto group"
           >
-            <ShoppingBag className="w-4 h-4" />
+            <ShoppingBag className="w-4 h-4 text-neutral-400" />
             <span>Open Public Marketplace</span>
             <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
           </Link>
@@ -67,19 +71,19 @@ export const ProductizedServicesPreview = () => {
         {/* Productized Services Editorial Cards */}
         {services.length > 0 ? (
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            {services.map((service, idx) => {
+            {services.map((service) => {
               const currentPrice = service.salePrice || service.regularPrice;
               const hasDiscount = Boolean(service.salePrice && service.salePrice < service.regularPrice);
 
               return (
                 <div
                   key={service._id || service.id || service.slug}
-                  className="bg-white rounded-sm border border-softGrey/40 shadow-sm hover:shadow-editorial hover:border-royal/50 transition-all duration-300 flex flex-col justify-between overflow-hidden group"
+                  className="bg-[#FFFFFF] rounded-3xl border border-[#E8E4DA] shadow-clean-card hover:shadow-clean-hover hover:border-[#0D0D0D]/30 transition-all duration-300 flex flex-col justify-between overflow-hidden group"
                 >
                   <div className="space-y-6">
                     
                     {/* Thumbnail Image */}
-                    <Link href={`/services/${service.slug}`} className="block relative aspect-[16/10] overflow-hidden bg-neutral-100">
+                    <Link href={`/services/${service.slug}`} className="block relative aspect-[16/10] overflow-hidden bg-[#FAF8F5]">
                       <Image
                         src={service.thumbnail}
                         alt={service.name}
@@ -87,46 +91,46 @@ export const ProductizedServicesPreview = () => {
                         className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                         sizes="(max-width: 1024px) 100vw, 33vw"
                       />
-                      <div className="absolute top-3 left-3 bg-ink/80 backdrop-blur-md px-2.5 py-1 rounded-sm text-[10px] font-mono uppercase text-white tracking-wider border border-white/10">
+                      <div className="absolute top-4 left-4 bg-[#FFFFFF]/90 backdrop-blur-md px-3 py-1 rounded-full text-[11px] font-mono font-semibold text-[#0D0D0D] tracking-wider border border-[#E8E4DA] shadow-sm">
                         {service.platform}
                       </div>
                       {hasDiscount && (
-                        <div className="absolute top-3 right-3 bg-rose-600 text-white px-2 py-0.5 rounded-sm text-[10px] font-mono font-bold">
+                        <div className="absolute top-4 right-4 bg-emerald-600 text-white px-2.5 py-1 rounded-full text-[10px] font-mono font-bold shadow-sm">
                           {service.discountPercentage}% OFF
                         </div>
                       )}
                     </Link>
 
                     {/* Metadata & Headline */}
-                    <div className="px-6 space-y-3">
-                      <div className="flex items-center justify-between text-xs font-mono text-softGrey-dark">
+                    <div className="px-7 space-y-3">
+                      <div className="flex items-center justify-between text-xs font-mono text-[#8C8C8C]">
                         <span>{service.category}</span>
-                        <span className="flex items-center gap-1 text-royal font-bold">
-                          <Clock className="w-3 h-3" />
+                        <span className="flex items-center gap-1 text-[#0D0D0D] font-bold">
+                          <Clock className="w-3.5 h-3.5 text-[#0D0D0D]" />
                           <span>{service.deliveryTime}</span>
                         </span>
                       </div>
 
-                      <h3 className="font-heading font-black text-xl text-ink group-hover:text-royal transition-colors">
+                      <h3 className="font-heading font-black text-2xl text-[#0D0D0D] group-hover:underline underline-offset-4 transition-colors">
                         <Link href={`/services/${service.slug}`}>
                           {service.name}
                         </Link>
                       </h3>
 
-                      <p className="text-xs text-ink/70 leading-relaxed line-clamp-2">
+                      <p className="text-xs text-[#525252] leading-relaxed line-clamp-2">
                         {service.shortDescription}
                       </p>
                     </div>
 
                     {/* Included Deliverables Preview */}
-                    <div className="px-6 pt-3 border-t border-softGrey/20 space-y-2">
-                      <span className="text-[10px] font-mono uppercase tracking-widest text-softGrey-dark block">
+                    <div className="px-7 pt-4 border-t border-[#E8E4DA] space-y-2">
+                      <span className="text-[10px] font-mono uppercase tracking-widest text-[#8C8C8C] block">
                         Included Deliverables:
                       </span>
                       <ul className="space-y-1.5">
                         {service.features.slice(0, 3).map((feat, i) => (
-                          <li key={i} className="flex items-start gap-2 text-xs text-ink/80">
-                            <span className="w-1.5 h-1.5 rounded-full bg-royal mt-1.5 shrink-0" />
+                          <li key={i} className="flex items-start gap-2 text-xs text-[#525252]">
+                            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
                             <span className="line-clamp-1">{feat}</span>
                           </li>
                         ))}
@@ -136,27 +140,27 @@ export const ProductizedServicesPreview = () => {
                   </div>
 
                   {/* Pricing Bar & Action Button */}
-                  <div className="p-6 pt-6 mt-6 border-t border-softGrey/30 flex items-center justify-between bg-warm/30">
+                  <div className="p-7 pt-5 mt-6 border-t border-[#E8E4DA] flex items-center justify-between bg-[#FAF8F5]">
                     <div>
-                      <span className="text-[10px] font-mono uppercase tracking-wider text-softGrey-dark block">
+                      <span className="text-[10px] font-mono uppercase tracking-wider text-[#8C8C8C] block">
                         Fixed Price:
                       </span>
                       <div className="flex items-baseline gap-2">
                         {hasDiscount && (
-                          <span className="text-xs text-softGrey-dark line-through font-mono">
+                          <span className="text-xs text-[#8C8C8C] line-through font-mono">
                             ${service.regularPrice.toLocaleString()}
                           </span>
                         )}
-                        <span className="font-heading font-black text-2xl text-ink">
+                        <span className="font-heading font-black text-2xl text-[#0D0D0D]">
                           ${currentPrice.toLocaleString()}
                         </span>
-                        <span className="text-[10px] font-mono text-softGrey-dark">USD</span>
+                        <span className="text-[10px] font-mono text-[#8C8C8C]">USD</span>
                       </div>
                     </div>
 
                     <Link
                       href={`/services/${service.slug}`}
-                      className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-sm bg-ink hover:bg-royal text-white text-xs font-heading font-bold uppercase tracking-wider transition-colors"
+                      className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#0D0D0D] hover:bg-[#262626] text-white text-xs font-heading font-bold uppercase tracking-wider transition-colors"
                     >
                       <span>Purchase</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />
@@ -168,7 +172,7 @@ export const ProductizedServicesPreview = () => {
             })}
           </div>
         ) : (
-          <div className="text-center py-16 text-softGrey font-mono text-sm">
+          <div className="text-center py-16 text-[#8C8C8C] font-mono text-sm">
             Loading curated marketplace collection...
           </div>
         )}
