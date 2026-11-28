@@ -487,6 +487,15 @@ async function runTests() {
     if (!res.body.includes('Insights') || !res.body.includes('Product') || !res.body.includes('Growth')) {
       throw new Error('About page missing radar circle node labels');
     }
+    if (res.body.includes('Data Science')) {
+      throw new Error('About page still contains unwanted "Data Science"');
+    }
+    if (!res.body.includes('Custom Next.js') || !res.body.includes('Wix Studio') || !res.body.includes('Squarespace')) {
+      throw new Error('About page missing core platform offerings');
+    }
+    if (!res.body.includes('Vendor-Neutral Web Manifesto')) {
+      throw new Error('About page missing Vendor-Neutral Web Manifesto section');
+    }
   });
 
   await test('Wix Studio Hero (/platform/wix) renders bright yellow without black blur glow', async () => {

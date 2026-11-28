@@ -32,10 +32,10 @@ const RADAR_NODES: Record<RadarNodeId, NodeData> = {
     accentDot: { x: 375, y: 430 },
     circleConfig: { cx: 400, cy: 340, r: 245, fill: '#E8E8EE' },
     topics: [
-      { id: 'inn', name: 'Innovations', side: 'left', xPercent: 29, yPercent: 25 },
+      { id: 'brand', name: 'Brand Systems', side: 'left', xPercent: 29, yPercent: 25 },
       { id: 'ux', name: 'User Experience', side: 'left', xPercent: 27, yPercent: 41 },
       { id: 'vd', name: 'Visual Design', side: 'right', xPercent: 62, yPercent: 74 },
-      { id: 'dev', name: 'Development', side: 'right', xPercent: 81, yPercent: 65 },
+      { id: 'dev', name: 'Custom Web Craft', side: 'right', xPercent: 81, yPercent: 65 },
     ],
   },
   product: {
@@ -47,8 +47,8 @@ const RADAR_NODES: Record<RadarNodeId, NodeData> = {
     circleConfig: { cx: 460, cy: 260, r: 175, fill: '#FFFFFF' },
     topics: [
       { id: 'uxs', name: 'UX Strategy', side: 'left', xPercent: 49, yPercent: 32 },
-      { id: 'uxr', name: 'UX Research', side: 'left', xPercent: 57, yPercent: 51 },
-      { id: 'ds', name: 'Data Science', side: 'right', xPercent: 78, yPercent: 46 },
+      { id: 'uxr', name: 'UI & Prototyping', side: 'left', xPercent: 57, yPercent: 51 },
+      { id: 'fullstack', name: 'Next.js & Full-Stack', side: 'right', xPercent: 76, yPercent: 46 },
     ],
   },
   growth: {
@@ -59,9 +59,9 @@ const RADAR_NODES: Record<RadarNodeId, NodeData> = {
     accentDot: { x: 255, y: 550 },
     circleConfig: { cx: 350, cy: 370, r: 320, fill: '#F1F1F5' },
     topics: [
-      { id: 'opt', name: 'Optimization', side: 'left', xPercent: 22, yPercent: 22 },
-      { id: 'exp', name: 'Experiments', side: 'left', xPercent: 17, yPercent: 50 },
-      { id: 'ab', name: 'A/B Testing', side: 'right', xPercent: 74, yPercent: 86 },
+      { id: 'cwv', name: 'Core Web Vitals', side: 'left', xPercent: 22, yPercent: 22 },
+      { id: 'seo', name: 'Technical SEO', side: 'left', xPercent: 17, yPercent: 50 },
+      { id: 'cro', name: 'Conversion Tuning', side: 'right', xPercent: 74, yPercent: 86 },
     ],
   },
 };
