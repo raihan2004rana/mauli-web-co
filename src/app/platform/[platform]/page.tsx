@@ -174,12 +174,12 @@ const PLATFORM_DATA: Record<string, PlatformConfig> = {
     headline: 'Wix Studio Websites Engineered for High-Growth Brands',
     subheadline: 'Crafted on Wix Studio’s advanced responsive design engine. Combines fluid typography, custom CSS animations, and seamless marketing team independence without touching code.',
     icon: Layout,
-    themeColor: '#FFD84D',
-    themeBg: 'bg-[#18181B]',
-    accentGradient: 'from-[#18181B] via-[#27272A] to-[#09090B]',
-    buttonClass: 'bg-[#FFD84D] hover:bg-[#ffe066] text-[#151515] font-black',
-    cardBg: 'bg-[#FFD84D]/10 border-[#FFD84D]/30',
-    textColor: 'text-white',
+    themeColor: '#151515',
+    themeBg: 'bg-[#FFD84D]',
+    accentGradient: 'from-[#FFD84D] via-[#FACC15] to-[#EAB308]',
+    buttonClass: 'bg-[#151515] hover:bg-black text-[#FFD84D] font-black shadow-xl',
+    cardBg: 'bg-black/10 border-black/15 text-[#151515]',
+    textColor: 'text-[#151515]',
     specs: [
       { label: 'Global CDN Delivery', value: 'Sub-Second Global Edge' },
       { label: 'Client Autonomy', value: '100% No-Code Content Editing' },
@@ -276,11 +276,11 @@ const PLATFORM_DATA: Record<string, PlatformConfig> = {
     headline: 'Immaculate Typography & Curated Monograph Portfolios',
     subheadline: 'Designed on Squarespace 7.1 Fluid Engine. Perfect for architects, interior design studios, fine artists, and boutique consulting ateliers who demand editorial elegance with zero maintenance.',
     icon: Compass,
-    themeColor: '#34D399',
-    themeBg: 'bg-[#064E3B]',
-    accentGradient: 'from-[#064E3B] via-[#0D9488] to-[#022C22]',
-    buttonClass: 'bg-[#10B981] hover:bg-[#059669] text-white font-black',
-    cardBg: 'bg-[#0D9488]/20 border-emerald-400/30',
+    themeColor: '#6EE7B7',
+    themeBg: 'bg-[#0D9488]',
+    accentGradient: 'from-[#0D9488] via-[#0F766E] to-[#115E59]',
+    buttonClass: 'bg-[#151515] hover:bg-black text-white font-black shadow-xl',
+    cardBg: 'bg-white/10 border-white/20',
     textColor: 'text-white',
     specs: [
       { label: 'Hosting & Security', value: '100% Fully Managed by Squarespace' },
@@ -503,9 +503,10 @@ export default function DedicatedPlatformPage({ params }: PlatformPageProps) {
   }
 
   const Icon = platform.icon;
+  const isLight = platform.id === 'wix';
 
   return (
-    <div className={`min-h-screen ${platform.themeBg} ${platform.textColor} pt-32 pb-32 relative overflow-hidden transition-colors duration-500`}>
+    <div className={`min-h-screen ${platform.themeBg} ${isLight ? 'text-[#151515]' : platform.textColor} pt-32 pb-32 relative overflow-hidden transition-colors duration-500`}>
       
       {/* Background Architectural Ambient Glow */}
       <div 
@@ -514,40 +515,40 @@ export default function DedicatedPlatformPage({ params }: PlatformPageProps) {
       />
       
       {/* Subtle blueprint grid overlay */}
-      <div className="absolute inset-0 bg-subtle-grid opacity-15 pointer-events-none" />
+      <div className={`absolute inset-0 bg-subtle-grid ${isLight ? 'opacity-10 invert' : 'opacity-15'} pointer-events-none`} />
 
       <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 relative z-10 space-y-20">
         
         {/* Navigation Breadcrumb */}
-        <div className="flex items-center justify-between border-b border-white/10 pb-6">
+        <div className={`flex items-center justify-between border-b ${isLight ? 'border-black/10' : 'border-white/10'} pb-6`}>
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-white/70 hover:text-white transition-colors"
+            className={`inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider ${isLight ? 'text-black/70 hover:text-black' : 'text-white/70 hover:text-white'} transition-colors`}
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Return to Agency Dashboard</span>
           </Link>
 
           <div className="flex items-center gap-2 text-xs font-mono">
-            <span className="w-2 h-2 rounded-full" style={{ backgroundColor: platform.themeColor }} />
-            <span className="text-white/60">Dedicated Platform Universe</span>
+            <span className="w-2 h-2 rounded-full" style={{ backgroundColor: isLight ? '#151515' : platform.themeColor }} />
+            <span className={isLight ? 'text-black/60' : 'text-white/60'}>Dedicated Platform Universe</span>
           </div>
         </div>
 
         {/* Hero Section Immersed in Platform Color */}
         <div className="max-w-4xl space-y-6">
-          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-sm">
-            <Icon className="w-4 h-4" style={{ color: platform.themeColor }} />
+          <div className={`inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full ${isLight ? 'bg-black/10 border-black/15 text-[#151515]' : 'bg-white/10 border-white/15 text-white'} backdrop-blur-sm`}>
+            <Icon className="w-4 h-4" style={{ color: isLight ? '#151515' : platform.themeColor }} />
             <span className="text-xs font-mono uppercase tracking-wider font-bold">
               {platform.badge}
             </span>
           </div>
 
-          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-heading font-black tracking-tight leading-[1.05]">
+          <h1 className={`text-4xl sm:text-6xl lg:text-7xl font-heading font-black tracking-tight leading-[1.05] ${isLight ? 'text-[#151515]' : 'text-white'}`}>
             {platform.headline}
           </h1>
 
-          <p className="text-base sm:text-xl text-white/80 font-normal leading-relaxed max-w-2xl">
+          <p className={`text-base sm:text-xl font-normal leading-relaxed max-w-2xl ${isLight ? 'text-black/80' : 'text-white/80'}`}>
             {platform.subheadline}
           </p>
 
@@ -556,12 +557,12 @@ export default function DedicatedPlatformPage({ params }: PlatformPageProps) {
             {platform.specs.map((s, idx) => (
               <div 
                 key={idx} 
-                className={`p-4 rounded-2xl border backdrop-blur-md ${platform.cardBg}`}
+                className={`p-4 rounded-2xl border backdrop-blur-md ${isLight ? 'bg-black/5 border-black/10' : platform.cardBg}`}
               >
-                <span className="text-[10px] font-mono uppercase tracking-wider text-white/60 block">
+                <span className={`text-[10px] font-mono uppercase tracking-wider block ${isLight ? 'text-black/60' : 'text-white/60'}`}>
                   {s.label}
                 </span>
-                <strong className="text-sm sm:text-base font-bold text-white block mt-1">
+                <strong className={`text-sm sm:text-base font-bold block mt-1 ${isLight ? 'text-[#151515]' : 'text-white'}`}>
                   {s.value}
                 </strong>
               </div>
@@ -578,7 +579,7 @@ export default function DedicatedPlatformPage({ params }: PlatformPageProps) {
             </a>
             <a
               href="#platform-pricing"
-              className="px-6 py-3.5 rounded-full text-xs font-mono uppercase tracking-wider bg-white/10 hover:bg-white/20 text-white border border-white/15 transition-colors"
+              className={`px-6 py-3.5 rounded-full text-xs font-mono uppercase tracking-wider ${isLight ? 'bg-black/10 hover:bg-black/20 text-[#151515] border border-black/15' : 'bg-white/10 hover:bg-white/20 text-white border border-white/15'} transition-colors`}
             >
               <span>Review Pricing Packages</span>
             </a>
@@ -586,17 +587,17 @@ export default function DedicatedPlatformPage({ params }: PlatformPageProps) {
         </div>
 
         {/* 1. PLATFORM EXCLUSIVE PROJECTS SHOWCASE */}
-        <div className="space-y-8 pt-10 border-t border-white/10">
+        <div className={`space-y-8 pt-10 border-t ${isLight ? 'border-black/10' : 'border-white/10'}`}>
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
-              <span className="text-xs font-mono uppercase tracking-widest block" style={{ color: platform.themeColor }}>
+              <span className="text-xs font-mono uppercase tracking-widest block font-bold" style={{ color: isLight ? '#151515' : platform.themeColor }}>
                 Verified Deployments
               </span>
-              <h2 className="text-3xl sm:text-4xl font-heading font-black mt-1">
+              <h2 className={`text-3xl sm:text-4xl font-heading font-black mt-1 ${isLight ? 'text-[#151515]' : 'text-white'}`}>
                 {platform.name} Project Showcase
               </h2>
             </div>
-            <p className="text-xs text-white/60 max-w-sm">
+            <p className={`text-xs max-w-sm ${isLight ? 'text-black/70' : 'text-white/60'}`}>
               Explore real projects architected strictly using our verified {platform.name} methodologies.
             </p>
           </div>
@@ -616,15 +617,15 @@ export default function DedicatedPlatformPage({ params }: PlatformPageProps) {
         </div>
 
         {/* 2. PLATFORM EXCLUSIVE PRICING PACKAGES */}
-        <div id="platform-pricing" className="space-y-8 pt-10 border-t border-white/10 scroll-mt-24">
+        <div id="platform-pricing" className={`space-y-8 pt-10 border-t ${isLight ? 'border-black/10' : 'border-white/10'} scroll-mt-24`}>
           <div className="text-center max-w-2xl mx-auto space-y-3">
-            <span className="text-xs font-mono uppercase tracking-widest block" style={{ color: platform.themeColor }}>
+            <span className="text-xs font-mono uppercase tracking-widest block font-bold" style={{ color: isLight ? '#151515' : platform.themeColor }}>
               Investment Structure
             </span>
-            <h2 className="text-3xl sm:text-4xl font-heading font-black">
+            <h2 className={`text-3xl sm:text-4xl font-heading font-black ${isLight ? 'text-[#151515]' : 'text-white'}`}>
               Fixed-Price {platform.name} Packages
             </h2>
-            <p className="text-xs sm:text-sm text-white/70">
+            <p className={`text-xs sm:text-sm ${isLight ? 'text-black/70' : 'text-white/70'}`}>
               Clear deliverables, fixed pricing, and guaranteed delivery timelines. Zero surprise development invoices.
             </p>
           </div>
@@ -633,14 +634,17 @@ export default function DedicatedPlatformPage({ params }: PlatformPageProps) {
             {platform.pricing.map((pkg, idx) => (
               <div
                 key={idx}
-                className={`rounded-3xl p-8 border backdrop-blur-md flex flex-col justify-between relative ${platform.cardBg} ${
-                  pkg.isPopular ? 'ring-2 ring-white/40 shadow-2xl' : ''
+                className={`rounded-3xl p-8 border backdrop-blur-md flex flex-col justify-between relative ${
+                  isLight ? 'bg-white text-[#151515] border-black/10 shadow-xl' : `${platform.cardBg} text-white`
+                } ${
+                  pkg.isPopular ? (isLight ? 'ring-2 ring-black/40 shadow-2xl' : 'ring-2 ring-white/40 shadow-2xl') : ''
                 }`}
               >
                 {pkg.isPopular && (
                   <span 
-                    className="absolute -top-3.5 right-8 px-3.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider text-black shadow-lg"
-                    style={{ backgroundColor: platform.themeColor }}
+                    className={`absolute -top-3.5 right-8 px-3.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider shadow-lg ${
+                      isLight ? 'bg-[#151515] text-[#FFD84D]' : 'bg-[#FFD84D] text-[#151515]'
+                    }`}
                   >
                     Recommended Choice
                   </span>
@@ -648,42 +652,42 @@ export default function DedicatedPlatformPage({ params }: PlatformPageProps) {
 
                 <div className="space-y-6">
                   <div>
-                    <h3 className="text-2xl font-heading font-bold text-white">
+                    <h3 className={`text-2xl font-heading font-bold ${isLight ? 'text-[#151515]' : 'text-white'}`}>
                       {pkg.tier}
                     </h3>
-                    <p className="text-xs text-white/70 mt-1">
+                    <p className={`text-xs mt-1 ${isLight ? 'text-black/70' : 'text-white/70'}`}>
                       {pkg.description}
                     </p>
                   </div>
 
                   {/* Price Banner */}
-                  <div className="flex items-baseline gap-2 pb-4 border-b border-white/10">
-                    <span className="text-4xl sm:text-5xl font-heading font-black text-white">
+                  <div className={`flex items-baseline gap-2 pb-4 border-b ${isLight ? 'border-black/10' : 'border-white/10'}`}>
+                    <span className={`text-4xl sm:text-5xl font-heading font-black ${isLight ? 'text-[#151515]' : 'text-white'}`}>
                       ${pkg.price.toLocaleString()}
                     </span>
-                    <span className="text-xs font-mono text-white/60">USD Fixed</span>
+                    <span className={`text-xs font-mono ${isLight ? 'text-black/60' : 'text-white/60'}`}>USD Fixed</span>
                   </div>
 
                   {/* Delivery & Scope */}
                   <div className="grid grid-cols-2 gap-2 text-xs font-mono">
-                    <div className="p-2.5 rounded-xl bg-white/5 border border-white/10">
-                      <span className="text-white/50 block text-[10px]">Timeline:</span>
-                      <strong className="text-white">{pkg.timeline}</strong>
+                    <div className={`p-2.5 rounded-xl border ${isLight ? 'bg-black/5 border-black/10' : 'bg-white/5 border-white/10'}`}>
+                      <span className={`block text-[10px] ${isLight ? 'text-black/50' : 'text-white/50'}`}>Timeline:</span>
+                      <strong className={isLight ? 'text-[#151515]' : 'text-white'}>{pkg.timeline}</strong>
                     </div>
-                    <div className="p-2.5 rounded-xl bg-white/5 border border-white/10">
-                      <span className="text-white/50 block text-[10px]">Revisions:</span>
-                      <strong className="text-white">{pkg.revisions}</strong>
+                    <div className={`p-2.5 rounded-xl border ${isLight ? 'bg-black/5 border-black/10' : 'bg-white/5 border-white/10'}`}>
+                      <span className={`block text-[10px] ${isLight ? 'text-black/50' : 'text-white/50'}`}>Revisions:</span>
+                      <strong className={isLight ? 'text-[#151515]' : 'text-white'}>{pkg.revisions}</strong>
                     </div>
                   </div>
 
                   {/* Checklist */}
                   <div className="space-y-2.5 pt-2">
-                    <span className="text-[10px] font-mono uppercase tracking-wider text-white/50 block">
+                    <span className={`text-[10px] font-mono uppercase tracking-wider block ${isLight ? 'text-black/50' : 'text-white/50'}`}>
                       Included Deliverables:
                     </span>
                     {pkg.features.map((feat, i) => (
-                      <div key={i} className="flex items-start gap-2.5 text-xs text-white/90">
-                        <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" style={{ color: platform.themeColor }} />
+                      <div key={i} className={`flex items-start gap-2.5 text-xs ${isLight ? 'text-black/90' : 'text-white/90'}`}>
+                        <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" style={{ color: isLight ? '#151515' : platform.themeColor }} />
                         <span>{feat}</span>
                       </div>
                     ))}
@@ -705,12 +709,12 @@ export default function DedicatedPlatformPage({ params }: PlatformPageProps) {
         </div>
 
         {/* 3. PLATFORM SPECIFIC INTERACTIVE SCHEDULE CALENDAR */}
-        <div id="platform-schedule" className="pt-16 border-t border-white/15 scroll-mt-24 space-y-8">
+        <div id="platform-schedule" className={`pt-16 border-t ${isLight ? 'border-black/10' : 'border-white/15'} scroll-mt-24 space-y-8`}>
           <div className="text-center space-y-2">
-            <span className="text-sm sm:text-base font-medium text-white/70 block tracking-wide">
+            <span className={`text-sm sm:text-base font-medium block tracking-wide ${isLight ? 'text-black/70' : 'text-white/70'}`}>
               Free consultation
             </span>
-            <h2 className="text-3xl sm:text-5xl font-heading font-black tracking-tight text-white">
+            <h2 className={`text-3xl sm:text-5xl font-heading font-black tracking-tight ${isLight ? 'text-[#151515]' : 'text-white'}`}>
               Let&apos;s have a chat about your project
             </h2>
           </div>
@@ -724,12 +728,12 @@ export default function DedicatedPlatformPage({ params }: PlatformPageProps) {
         </div>
 
         {/* 4. PLATFORM SPECIFIC FAQS */}
-        <div className="space-y-6 pt-10 border-t border-white/10 max-w-4xl mx-auto">
+        <div className={`space-y-6 pt-10 border-t ${isLight ? 'border-black/10' : 'border-white/10'} max-w-4xl mx-auto`}>
           <div className="text-center space-y-2">
-            <span className="text-xs font-mono uppercase tracking-widest block" style={{ color: platform.themeColor }}>
+            <span className="text-xs font-mono uppercase tracking-widest block font-bold" style={{ color: isLight ? '#151515' : platform.themeColor }}>
               Clarity & Transparency
             </span>
-            <h3 className="text-2xl sm:text-3xl font-heading font-black text-white">
+            <h3 className={`text-2xl sm:text-3xl font-heading font-black ${isLight ? 'text-[#151515]' : 'text-white'}`}>
               {platform.name} FAQs
             </h3>
           </div>
@@ -738,12 +742,12 @@ export default function DedicatedPlatformPage({ params }: PlatformPageProps) {
             {platform.faqs.map((faq, idx) => (
               <div 
                 key={idx}
-                className={`p-6 rounded-2xl border backdrop-blur-md space-y-2 ${platform.cardBg}`}
+                className={`p-6 rounded-2xl border backdrop-blur-md space-y-2 ${isLight ? 'bg-white text-[#151515] border-black/10 shadow-sm' : `${platform.cardBg} text-white`}`}
               >
-                <h4 className="font-heading font-bold text-base text-white">
+                <h4 className={`font-heading font-bold text-base ${isLight ? 'text-[#151515]' : 'text-white'}`}>
                   {faq.q}
                 </h4>
-                <p className="text-xs sm:text-sm text-white/70 leading-relaxed">
+                <p className={`text-xs sm:text-sm leading-relaxed ${isLight ? 'text-black/70' : 'text-white/70'}`}>
                   {faq.a}
                 </p>
               </div>

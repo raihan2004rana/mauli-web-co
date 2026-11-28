@@ -50,6 +50,34 @@ export const PlatformScheduleCalendar: React.FC<PlatformScheduleCalendarProps> =
   // Time slots matching reference screenshot
   const rawSlots = ['16:30', '17:00', '17:30', '18:00', '18:30', '19:00', '19:30', '22:30', '23:00'];
 
+  const isWix = (platformName || '').toLowerCase().includes('wix');
+  const isSquarespace = (platformName || '').toLowerCase().includes('squarespace');
+  const isCustom = (platformName || '').toLowerCase().includes('custom') || (platformName || '').toLowerCase().includes('next');
+
+  const selectedDayStyle = isWix
+    ? 'bg-[#151515] text-[#FFD84D] shadow-md font-black scale-105'
+    : isSquarespace
+    ? 'bg-[#0D9488] text-white shadow-md font-bold scale-105'
+    : 'bg-[#2563EB] text-white shadow-md font-bold scale-105';
+
+  const dotColor = isWix
+    ? 'bg-[#151515]'
+    : isSquarespace
+    ? 'bg-[#0D9488]'
+    : 'bg-[#2563EB]';
+
+  const slotActiveStyle = isWix
+    ? 'border-2 border-[#151515] bg-[#FFD84D]/25 text-[#151515] font-black shadow-xs'
+    : isSquarespace
+    ? 'border-2 border-[#0D9488] bg-teal-50 text-[#0D9488] font-bold shadow-xs'
+    : 'border-2 border-[#2563EB] bg-blue-50 text-[#2563EB] font-bold shadow-xs';
+
+  const confirmBtnStyle = isWix
+    ? 'bg-[#151515] hover:bg-black text-[#FFD84D]'
+    : isSquarespace
+    ? 'bg-[#0D9488] hover:bg-[#0F766E] text-white'
+    : 'bg-[#151515] hover:bg-black text-white';
+
   const formatSlot = (slot: string, is24: boolean) => {
     if (is24) return slot;
     const [hStr, mStr] = slot.split(':');
@@ -322,7 +350,7 @@ export const PlatformScheduleCalendar: React.FC<PlatformScheduleCalendarProps> =
                       }}
                       className={`h-9 w-9 mx-auto rounded-xl flex flex-col items-center justify-center text-xs font-semibold relative transition-all ${
                         isSelected
-                          ? 'bg-[#7C3AED] text-white shadow-md font-bold scale-105'
+                          ? selectedDayStyle
                           : isPast
                           ? 'text-neutral-300 cursor-not-allowed'
                           : 'text-neutral-700 hover:bg-neutral-100 hover:text-black'
@@ -330,7 +358,7 @@ export const PlatformScheduleCalendar: React.FC<PlatformScheduleCalendarProps> =
                     >
                       <span>{dayNum}</span>
                       {isToday && !isSelected && (
-                        <span className="w-1 h-1 rounded-full bg-[#7C3AED] absolute bottom-1" />
+                        <span className={`w-1 h-1 rounded-full ${dotColor} absolute bottom-1`} />
                       )}
                     </button>
                   );
@@ -392,7 +420,7 @@ export const PlatformScheduleCalendar: React.FC<PlatformScheduleCalendarProps> =
                       onClick={() => handleSlotSelect(slot)}
                       className={`w-full py-2.5 px-3 rounded-xl border text-sm font-medium transition-all text-center flex items-center justify-center ${
                         isSelected
-                          ? 'border-2 border-[#7C3AED] bg-purple-50 text-[#7C3AED] font-bold shadow-xs'
+                          ? slotActiveStyle
                           : 'border-neutral-200 hover:border-neutral-900 text-neutral-800 hover:bg-neutral-50'
                       }`}
                     >
@@ -489,7 +517,7 @@ export const PlatformScheduleCalendar: React.FC<PlatformScheduleCalendarProps> =
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#151515] hover:bg-black text-white font-heading font-black text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-md"
+                    className={`w-full sm:w-auto px-6 py-3 rounded-xl font-heading font-black text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-md ${confirmBtnStyle}`}
                   >
                     {submitting ? (
                       <span>Scheduling Call...</span>
