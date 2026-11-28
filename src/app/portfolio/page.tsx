@@ -6,6 +6,7 @@ import Image from 'next/image';
 import { Project } from '@/lib/types';
 import { Search, ArrowUpRight, Sparkles } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { ProjectPillCard } from '@/components/portfolio/ProjectPillCard';
 
 export default function PortfolioPage() {
   const [projects, setProjects] = useState<Project[]>([]);
@@ -138,66 +139,17 @@ export default function PortfolioPage() {
             Loading digital exhibition archive...
           </div>
         ) : filteredProjects.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
             {filteredProjects.map((project, idx) => (
-              <div
+              <ProjectPillCard
                 key={project._id || project.id || project.slug}
-                className="group rounded-3xl bg-[#FFFFFF] border border-[#E8E4DA] overflow-hidden shadow-clean-card hover:shadow-clean-hover hover:border-[#0D0D0D]/30 transition-all duration-300 flex flex-col justify-between"
-              >
-                <div>
-                  <Link href={`/portfolio/${project.slug}`} className="block relative aspect-[16/10] w-full overflow-hidden bg-[#FAF8F5]">
-                    <Image
-                      src={project.coverImage}
-                      alt={project.title}
-                      fill
-                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                      sizes="(max-width: 1024px) 100vw, 50vw"
-                    />
-                    <div className="absolute top-4 left-4 bg-[#FFFFFF]/90 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-mono uppercase font-bold text-[#0D0D0D] tracking-wider border border-[#E8E4DA] shadow-sm">
-                      {project.platform}
-                    </div>
-                    {project.isPlaceholder && (
-                      <div className="absolute top-4 right-4 bg-amber-500/20 text-amber-900 border border-amber-500/40 px-2.5 py-0.5 rounded-full text-[9px] font-mono uppercase backdrop-blur-md font-bold">
-                        Concept Showcase
-                      </div>
-                    )}
-                  </Link>
-
-                  <div className="p-7 space-y-3">
-                    <div className="flex items-center justify-between text-xs font-mono text-[#8C8C8C]">
-                      <span>Piece 0{idx + 1} &bull; {project.category}</span>
-                      <span>{project.projectDuration}</span>
-                    </div>
-
-                    <h3 className="font-heading font-black text-2xl sm:text-3xl text-[#0D0D0D] tracking-tight group-hover:underline underline-offset-4 transition-colors flex items-center justify-between">
-                      <Link href={`/portfolio/${project.slug}`}>
-                        {project.title}
-                      </Link>
-                      <ArrowUpRight className="w-5 h-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform text-[#0D0D0D]" />
-                    </h3>
-
-                    <p className="text-xs sm:text-sm text-[#525252] leading-relaxed line-clamp-2">
-                      {project.shortDescription}
-                    </p>
-
-                    <div className="flex flex-wrap gap-1.5 pt-2">
-                      {project.technologies.slice(0, 4).map((tech, i) => (
-                        <span key={i} className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-[#FAF8F5] border border-[#E8E4DA] text-[#666666]">
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
-                <div className="px-7 py-4 bg-[#FAF8F5] border-t border-[#E8E4DA] flex items-center justify-between text-xs font-mono text-[#666666]">
-                  <span>Industry: <strong className="text-[#0D0D0D]">{project.industry}</strong></span>
-                  <Link href={`/portfolio/${project.slug}`} className="font-bold text-[#0D0D0D] hover:underline underline-offset-4">
-                    Case Study &rarr;
-                  </Link>
-                </div>
-
-              </div>
+                title={project.title}
+                category={project.category}
+                image={project.coverImage}
+                link={`/portfolio/${project.slug}`}
+                platform={project.platform}
+                priority={idx === 0}
+              />
             ))}
           </div>
         ) : (

@@ -20,6 +20,7 @@ import {
   Calendar
 } from 'lucide-react';
 import { PlatformScheduleCalendar } from '@/components/platform/PlatformScheduleCalendar';
+import { ProjectPillCard } from '@/components/portfolio/ProjectPillCard';
 
 interface PlatformPageProps {
   params: { platform: string };
@@ -85,21 +86,39 @@ const PLATFORM_DATA: Record<string, PlatformConfig> = {
     ],
     projects: [
       {
-        title: 'FlowPilot SaaS Portal',
-        category: 'Web Applications',
-        shortDesc: 'B2B enterprise analytics engine with real-time websocket pipelines and bespoke RBAC.',
+        title: 'SaaS — Enterprise Cloud Analytics',
+        category: 'Next.js 14 Web App',
+        shortDesc: 'B2B enterprise analytics engine with real-time telemetry and bespoke role-based access.',
         image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80',
         metrics: '99.99% Uptime • Sub-100ms Hydration',
         technologies: ['Next.js 14', 'TypeScript', 'Tailwind', 'MongoDB', 'Edge APIs'],
         link: '/portfolio/flowpilot',
       },
       {
-        title: 'Apex Capital Management',
-        category: 'Fintech Portal',
-        shortDesc: 'Institutional private equity portal with dynamic portfolio analytics and secure client vaults.',
+        title: 'AI Platform’s Onboarding Engine',
+        category: 'Next.js SaaS Portal',
+        shortDesc: 'Dark mode AI workflow orchestrator with reactive canvas pipelines and billing dashboards.',
+        image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80',
+        metrics: 'Instant Webhook Processing',
+        technologies: ['Next.js App Router', 'TypeScript', 'Framer Motion'],
+        link: '/portfolio/flowpilot',
+      },
+      {
+        title: 'Lattice — HR & Workforce Portal',
+        category: 'Enterprise Dashboard',
+        shortDesc: 'High-volume employee engagement, performance review, and organizational directory portal.',
         image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80',
-        metrics: '100/100 Lighthouse Performance',
-        technologies: ['Next.js App Router', 'Server Components', 'Tailwind CSS'],
+        metrics: '100/100 Core Web Vitals',
+        technologies: ['React 19', 'Server Actions', 'PostgreSQL'],
+        link: '/portfolio/flowpilot',
+      },
+      {
+        title: 'Apex Capital — FinTech Dashboard',
+        category: 'Private Equity Portal',
+        shortDesc: 'Institutional private wealth management portal with real-time asset allocations.',
+        image: 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=1200&q=80',
+        metrics: 'Sub-200ms Global Latency',
+        technologies: ['Next.js 14', 'Tailwind CSS', 'Edge APIs'],
         link: '/portfolio/maison-elora',
       },
     ],
@@ -169,8 +188,8 @@ const PLATFORM_DATA: Record<string, PlatformConfig> = {
     ],
     projects: [
       {
-        title: 'Maison Élora Luxury Storefront',
-        category: 'High-Fashion E-commerce',
+        title: 'Maison Élora — High-Fashion E-Commerce',
+        category: 'Wix Studio Storefront',
         shortDesc: 'Bespoke Parisian lookbook storefront with synchronized inventory and fluid checkout.',
         image: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=80',
         metrics: '35% Higher Mobile Conversion Rate',
@@ -178,13 +197,31 @@ const PLATFORM_DATA: Record<string, PlatformConfig> = {
         link: '/portfolio/maison-elora',
       },
       {
-        title: 'Verde Living Organic Platform',
-        category: 'Wellness & Bookings',
+        title: 'Social Media & Creator Community App',
+        category: 'Wix Studio Web Portal',
+        shortDesc: 'Dynamic creator ecosystem with subscription paywalls and interactive video feeds.',
+        image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80',
+        metrics: '100% Fluid Breakpoints',
+        technologies: ['Wix Studio', 'Velo JS', 'CMS Collections'],
+        link: '/portfolio/maison-elora',
+      },
+      {
+        title: 'Verde Living — Wellness & Booking Portal',
+        category: 'Wix Studio Platform',
         shortDesc: 'Subscription wellness portal with integrated appointment booking calendars.',
         image: 'https://images.unsplash.com/photo-1545205597-3d9d02c29597?auto=format&fit=crop&w=1200&q=80',
         metrics: 'Automated 24/7 Booking Engine',
         technologies: ['Wix Studio', 'Wix Bookings', 'CMS Collections'],
         link: '/portfolio/verde-living',
+      },
+      {
+        title: 'Vanguard Robotics — Industrial Showcase',
+        category: 'Wix Studio Portfolio',
+        shortDesc: 'Interactive robotics engineering monograph with custom fluid animations.',
+        image: 'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=1200&q=80',
+        metrics: 'Sub-second CDN Delivery',
+        technologies: ['Wix Studio', 'Custom CSS', 'Velo JS'],
+        link: '/portfolio/flowpilot',
       },
     ],
     pricing: [
@@ -253,8 +290,8 @@ const PLATFORM_DATA: Record<string, PlatformConfig> = {
     ],
     projects: [
       {
-        title: 'Atelier North Architecture',
-        category: 'Architecture Portfolio',
+        title: 'Atelier North — Architecture Monograph',
+        category: 'Squarespace 7.1 Fluid',
         shortDesc: 'Minimalist Nordic architecture monograph highlighting spatial narratives and full-bleed imagery.',
         image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80',
         metrics: 'Gallery-Grade Architectural Monograph',
@@ -262,8 +299,26 @@ const PLATFORM_DATA: Record<string, PlatformConfig> = {
         link: '/portfolio/atelier-north',
       },
       {
-        title: 'Solstice Luxury Atelier',
-        category: 'Boutique Consultancy',
+        title: 'Every Piece of Art Tells a Story — Gallery',
+        category: 'Squarespace Exhibition',
+        shortDesc: 'Curated editorial monograph showcasing contemporary fine art and sculptures.',
+        image: 'https://images.unsplash.com/photo-1579783902614-a3fb3927b675?auto=format&fit=crop&w=1200&q=80',
+        metrics: 'Zero-Maintenance Editorial Layout',
+        technologies: ['Squarespace 7.1', 'Typekit Grids', 'Custom Gallery CSS'],
+        link: '/portfolio/atelier-north',
+      },
+      {
+        title: 'AR Tool & Creative Optics Exhibition',
+        category: 'Squarespace Portfolio',
+        shortDesc: 'Immersive product narrative with full-width responsive media interactions.',
+        image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80',
+        metrics: 'Sub-second Fluid Engine Rendering',
+        technologies: ['Squarespace 7.1', 'Fluid Engine', 'Media Blocks'],
+        link: '/portfolio/solstice-wellness',
+      },
+      {
+        title: 'Solstice Advisory — Fine Art Monograph',
+        category: 'Squarespace Atelier',
         shortDesc: 'Editorial advisory portfolio with bespoke scheduling and publication archives.',
         image: 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=1200&q=80',
         metrics: '100% Clean Editorial Layout',
@@ -337,8 +392,8 @@ const PLATFORM_DATA: Record<string, PlatformConfig> = {
     ],
     projects: [
       {
-        title: 'Core Web Vitals 100/100 Overhaul',
-        category: 'Speed Optimization',
+        title: 'Core Web Vitals 100/100 Speed Overhaul',
+        category: 'Technical Performance',
         shortDesc: 'Reduced LCP from 4.2s to 0.8s on high-traffic e-commerce portal, lifting conversions by 28%.',
         image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80',
         metrics: '0.8s LCP • 0 Cumulative Layout Shift',
@@ -346,13 +401,31 @@ const PLATFORM_DATA: Record<string, PlatformConfig> = {
         link: '/portfolio/maison-elora',
       },
       {
-        title: 'International SEO Architecture',
+        title: 'International SEO & Search Indexing Engine',
         category: 'Organic Authority',
         shortDesc: 'Structured hreflang, multi-lingual sitemaps, and rich snippet schemas for global consultancy.',
         image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80',
         metrics: '140% Increase in Qualified Organic Inquiries',
         technologies: ['JSON-LD Schema', 'Hreflang Tags', 'Dynamic Sitemaps'],
         link: '/portfolio/flowpilot',
+      },
+      {
+        title: 'Sub-350ms Global TTFB Infrastructure',
+        category: 'Edge Performance',
+        shortDesc: 'Global edge network cache routing delivering sub-second response times worldwide.',
+        image: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1200&q=80',
+        metrics: 'Sub-350ms TTFB Worldwide',
+        technologies: ['Cloudflare Edge', 'Next.js Dynamic Cache', 'Brotli Compression'],
+        link: '/portfolio/flowpilot',
+      },
+      {
+        title: 'Enterprise Conversion Rate Optimization',
+        category: 'CRO & Analytics',
+        shortDesc: 'Behavioral analytics mapping, checkout funnel redesign, and 34% conversion lift.',
+        image: 'https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?auto=format&fit=crop&w=1200&q=80',
+        metrics: '+34% Checkout Conversion Lift',
+        technologies: ['Heatmap Telemetry', 'A/B Testing Engine', 'Event Tracking'],
+        link: '/portfolio/maison-elora',
       },
     ],
     pricing: [
@@ -528,62 +601,16 @@ export default function DedicatedPlatformPage({ params }: PlatformPageProps) {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
             {platform.projects.map((proj, idx) => (
-              <div 
-                key={idx} 
-                className={`rounded-3xl border overflow-hidden backdrop-blur-md group transition-all duration-300 hover:-translate-y-1 ${platform.cardBg}`}
-              >
-                <div className="relative aspect-[16/10] overflow-hidden bg-black/40">
-                  <Image
-                    src={proj.image}
-                    alt={proj.title}
-                    fill
-                    className="object-cover group-hover:scale-105 transition-transform duration-700"
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                  />
-                  <div className="absolute top-4 right-4 bg-black/70 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-mono uppercase border border-white/10">
-                    {proj.category}
-                  </div>
-                </div>
-
-                <div className="p-6 sm:p-8 space-y-4">
-                  <div>
-                    <h3 className="text-2xl font-heading font-bold text-white group-hover:text-white/90">
-                      {proj.title}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-white/70 leading-relaxed mt-1">
-                      {proj.shortDesc}
-                    </p>
-                  </div>
-
-                  <div className="flex items-center gap-2 text-xs font-mono text-emerald-400">
-                    <Sparkles className="w-3.5 h-3.5" />
-                    <span>{proj.metrics}</span>
-                  </div>
-
-                  <div className="flex flex-wrap gap-1.5 pt-1">
-                    {proj.technologies.map((t, i) => (
-                      <span 
-                        key={i} 
-                        className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-white/10 border border-white/10 text-white/80"
-                      >
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-
-                  <div className="pt-2">
-                    <Link
-                      href={proj.link}
-                      className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-white hover:underline"
-                    >
-                      <span>Inspect Case Study</span>
-                      <ExternalLink className="w-3.5 h-3.5" />
-                    </Link>
-                  </div>
-                </div>
-              </div>
+              <ProjectPillCard
+                key={idx}
+                title={proj.title}
+                category={proj.category}
+                image={proj.image}
+                link={proj.link}
+                platform={platform.name}
+              />
             ))}
           </div>
         </div>
