@@ -1,11 +1,12 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useSpring, useMotionValue } from 'framer-motion';
 import { 
   ArrowRight, 
   ArrowUpRight,
+  ArrowDown,
   Code2, 
   Layout, 
   Compass, 
@@ -13,335 +14,533 @@ import {
   ShieldCheck, 
   Zap, 
   ExternalLink,
-  Laptop,
-  Smartphone
+  ShoppingBag,
+  Sparkles,
+  CheckCircle2,
+  Cpu,
+  Layers,
+  Terminal,
+  MousePointer
 } from 'lucide-react';
 
-interface PlatformPreview {
+interface FeatureItem {
   id: string;
-  tabLabel: string;
-  badge: string;
+  number: string;
   title: string;
-  speed: string;
-  autonomy: string;
+  badge: string;
+  metric: string;
+  metricLabel: string;
+  description: string;
+  platform: string;
+  accentColor: string;
+  accentBg: string;
+  icon: any;
   demoUrl: string;
-  previewImage: string;
+  highlights: string[];
 }
 
-const PREVIEWS: PlatformPreview[] = [
+const DYNAMIC_FEATURES: FeatureItem[] = [
   {
-    id: 'custom',
-    tabLabel: 'Custom Next.js & SaaS',
+    id: 'custom-code',
+    number: '01',
+    title: 'Custom Next.js & SaaS Applications',
     badge: 'Enterprise Architecture',
-    title: 'Custom-Coded Platforms & Headless Web Apps',
-    speed: '100/100 Core Web Vitals',
-    autonomy: 'Full Source Code & Git Transfer',
+    metric: '100 / 100',
+    metricLabel: 'Core Web Vitals Benchmark',
+    description: 'High-performance React 19, TypeScript, Edge API routing, and bespoke headless databases.',
+    platform: 'Custom Next.js',
+    accentColor: '#315BDA',
+    accentBg: '#EBF1FF',
+    icon: Code2,
     demoUrl: '/portfolio/maison-elora',
-    previewImage: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1400&q=80',
+    highlights: ['Zero Architectural Lock-in', 'Full Git Repository Transfer', 'Sub-second Edge Hydration'],
   },
   {
-    id: 'wix',
-    tabLabel: 'Wix Studio Websites',
-    badge: 'High Design & Agility',
-    title: 'Dynamic Visual Portals & Fluid Commerce',
-    speed: 'Sub-Second Global CDN',
-    autonomy: '100% Marketing Team Independence',
+    id: 'wix-studio',
+    number: '02',
+    title: 'Wix Studio Flagship Portals',
+    badge: 'Visual Design Freedom',
+    metric: 'Sub-Second',
+    metricLabel: 'Global CDN Delivery',
+    description: 'Fluid proportional typography, responsive multi-breakpoint canvases, and 100% marketing team agility.',
+    platform: 'Wix Studio',
+    accentColor: '#059669',
+    accentBg: '#ECFDF5',
+    icon: Layout,
     demoUrl: '/portfolio/vanguard-robotics',
-    previewImage: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1400&q=80',
+    highlights: ['Custom CSS & Velo JavaScript', 'Fluid Breakpoint Physics', 'Direct Client Editing'],
   },
   {
     id: 'squarespace',
-    tabLabel: 'Squarespace 7.1 Portfolios',
+    number: '03',
+    title: 'Squarespace 7.1 Luxury Portfolios',
     badge: 'Editorial Standard',
-    title: 'Curated Monograph Portfolios & Luxury Ateliers',
-    speed: 'Zero Server Maintenance',
-    autonomy: 'Effortless Editorial Publishing',
+    metric: 'Zero',
+    metricLabel: 'Server Maintenance Overhead',
+    description: 'Curated editorial monograph layouts, high-fashion typography, and effortless content publishing.',
+    platform: 'Squarespace',
+    accentColor: '#D97706',
+    accentBg: '#FFFBEB',
+    icon: Compass,
     demoUrl: '/portfolio/solstice-wellness',
-    previewImage: 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=1400&q=80',
+    highlights: ['Editorial Typographic Grids', 'Integrated Booking & Commerce', 'Immaculate Whitespace'],
+  },
+  {
+    id: 'productized-marketplace',
+    number: '04',
+    title: 'Productized Direct Purchasing',
+    badge: 'Turnkey Commerce',
+    metric: 'Instant',
+    metricLabel: 'Fixed-Price Checkout Sprints',
+    description: 'Purchase predefined web development packages directly with guaranteed turnaround and transparent scope.',
+    platform: 'Direct Marketplace',
+    accentColor: '#7C3AED',
+    accentBg: '#F5F3FF',
+    icon: ShoppingBag,
+    demoUrl: '/services',
+    highlights: ['Automated Stripe Payments', 'Real-Time Order Tracking', 'Structured Asset Onboarding'],
+  },
+  {
+    id: 'ip-ownership',
+    number: '05',
+    title: '100% Code & Commercial Ownership',
+    badge: 'Agency Guarantee',
+    metric: '100%',
+    metricLabel: 'Intellectual Property Transfer',
+    description: 'Every line of code, custom design token, and platform account is handed over with full commercial freedom.',
+    platform: 'Client Guarantee',
+    accentColor: '#DC2626',
+    accentBg: '#FEF2F2',
+    icon: ShieldCheck,
+    demoUrl: '/contact',
+    highlights: ['Full Copyright Assignment', 'Direct Admin Handover', 'Clean Documentation'],
   },
 ];
 
 export const HeroSection = () => {
-  const [activeTab, setActiveTab] = useState<'custom' | 'wix' | 'squarespace'>('custom');
-  const [viewMode, setViewMode] = useState<'desktop' | 'mobile'>('desktop');
+  const [activeFeatureIndex, setActiveFeatureIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
 
-  const currentPreview = PREVIEWS.find((p) => p.id === activeTab) || PREVIEWS[0];
+  // Mouse Coordinates for Parallax and Follower Animation
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+
+  // Springs for smooth organic motion
+  const smoothMouseX = useSpring(mouseX, { stiffness: 45, damping: 20 });
+  const smoothMouseY = useSpring(mouseY, { stiffness: 45, damping: 20 });
+
+  // Floating layer parallax offsets
+  const [layerOffsets, setLayerOffsets] = useState({ x: 0, y: 0 });
+
+  // Handle Mouse Movement across Hero Canvas
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!containerRef.current) return;
+    const rect = containerRef.current.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+
+    // Set absolute coordinates for follower glow
+    mouseX.set(x);
+    mouseY.set(y);
+
+    // Normalized relative offset [-1, 1] for 3D parallax tilt
+    const normX = ((x / rect.width) - 0.5) * 2;
+    const normY = ((y / rect.height) - 0.5) * 2;
+    setLayerOffsets({ x: normX, y: normY });
+  };
+
+  // Automatic Feature Sequencer (changes feature every 4.5 seconds if not hovered/paused)
+  useEffect(() => {
+    if (isPaused) return;
+    const timer = setInterval(() => {
+      setActiveFeatureIndex((prev) => (prev + 1) % DYNAMIC_FEATURES.length);
+    }, 4500);
+
+    return () => clearInterval(timer);
+  }, [isPaused]);
+
+  const currentFeature = DYNAMIC_FEATURES[activeFeatureIndex];
+  const CurrentIcon = currentFeature.icon;
 
   return (
-    <section className="relative pt-32 sm:pt-36 pb-20 bg-warmWhite text-deepBlack overflow-hidden">
-      
-      {/* Subtle Architectural Grid Texture */}
-      <div className="absolute inset-0 bg-subtle-grid opacity-70 pointer-events-none" />
+    <section 
+      ref={containerRef}
+      onMouseMove={handleMouseMove}
+      className="relative pt-32 sm:pt-36 pb-24 bg-[#FAF9F6] text-[#151515] overflow-hidden select-none"
+    >
+      {/* 1. Subtle Architectural Grid Texture */}
+      <div className="absolute inset-0 bg-subtle-grid opacity-60 pointer-events-none" />
 
-      {/* Halo Lab / AWSMD Subtle Colored Ambient Glows */}
-      <div className="absolute top-10 right-10 w-96 h-96 bg-softSkyBlue/40 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute top-48 left-10 w-80 h-80 bg-vibrantYellow/20 rounded-full blur-[100px] pointer-events-none" />
+      {/* 2. Dynamic Mouse Interactive Follower Spotlight */}
+      <motion.div
+        className="pointer-events-none absolute w-[480px] h-[480px] rounded-full blur-[140px] opacity-35 -translate-x-1/2 -translate-y-1/2 transition-opacity duration-300"
+        style={{
+          left: smoothMouseX,
+          top: smoothMouseY,
+          background: 'radial-gradient(circle, #FFD84D 0%, #315BDA 50%, transparent 70%)',
+        }}
+      />
+
+      {/* 3. Floating 3D Geometric Nodes & Cables (AWSMD Inspired) */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden">
+        
+        {/* Floating 3D Node 1 (Top Right Orb) */}
+        <motion.div
+          animate={{
+            y: [0, -22, 0],
+            rotate: [0, 8, 0],
+          }}
+          transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
+          style={{
+            transform: `translate3d(${layerOffsets.x * 32}px, ${layerOffsets.y * 32}px, 0)`,
+          }}
+          className="absolute top-16 right-12 sm:right-24 w-32 h-32 sm:w-44 sm:h-44 rounded-full bg-gradient-to-br from-[#FFFFFF] via-[#F5F0E8] to-[#E8E1D5] border border-white/80 shadow-[0_20px_50px_rgba(0,0,0,0.06)] backdrop-blur-sm flex items-center justify-center"
+        >
+          <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-tr from-[#FFD84D] to-[#FFF4CC] shadow-inner opacity-80 flex items-center justify-center">
+            <Sparkles className="w-6 h-6 text-[#151515]" />
+          </div>
+        </motion.div>
+
+        {/* Floating 3D Node 2 (Bottom Left Floating Sphere) */}
+        <motion.div
+          animate={{
+            y: [0, 18, 0],
+            rotate: [0, -10, 0],
+          }}
+          transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
+          style={{
+            transform: `translate3d(${layerOffsets.x * -28}px, ${layerOffsets.y * -28}px, 0)`,
+          }}
+          className="absolute bottom-20 left-8 sm:left-20 w-24 h-24 sm:w-32 sm:h-32 rounded-full bg-gradient-to-tr from-[#151515] to-[#242424] shadow-2xl border border-white/10 flex items-center justify-center"
+        >
+          <div className="w-10 h-10 rounded-full bg-[#FFD84D] flex items-center justify-center">
+            <Zap className="w-5 h-5 text-[#151515]" />
+          </div>
+        </motion.div>
+
+        {/* Floating Cable / Curved Architectural Vector (AWSMD aesthetic) */}
+        <svg 
+          className="absolute right-0 top-1/4 w-96 h-96 opacity-20 pointer-events-none stroke-[#151515]"
+          viewBox="0 0 400 400"
+          fill="none"
+        >
+          <path 
+            d="M 50 100 C 150 150, 250 50, 350 200 C 450 350, 200 380, 100 280" 
+            strokeWidth="2.5" 
+            strokeDasharray="6 6"
+          />
+        </svg>
+
+      </div>
 
       <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 w-full relative z-10">
         
-        {/* Top Announcement Pill */}
-        <div className="flex justify-center mb-6">
+        {/* Top Status Pill */}
+        <div className="flex justify-start mb-6">
           <motion.div 
             initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white border border-[#E8E1D5] shadow-sm text-xs font-semibold text-deepBlack"
+            className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white border border-[#E8E1D5] shadow-sm text-xs font-semibold text-[#151515]"
           >
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-            <span>Available for Q1/Q2 Commissions</span>
-            <span className="text-[11px] font-mono text-royalBlue font-bold bg-[#EBF1FF] px-2 py-0.5 rounded-full">
+            <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
+            <span>Available for Q1/Q2 Agency Commissions</span>
+            <span className="text-[11px] font-mono text-[#315BDA] font-bold bg-[#EBF1FF] px-2 py-0.5 rounded-full">
               Worldwide
             </span>
           </motion.div>
         </div>
 
-        {/* Hero Headline (Bold, Expressive, Concise: <10 words) */}
-        <div className="text-center max-w-4xl mx-auto mb-10">
-          <motion.h1 
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-4xl sm:text-6xl lg:text-7xl xl:text-[80px] font-black tracking-tight leading-[1.04] text-deepBlack uppercase"
-          >
-            We build websites that <br />
-            <span className="relative inline-block text-royalBlue">
-              <span className="font-serif italic font-normal tracking-normal text-5xl sm:text-7xl lg:text-8xl xl:text-[96px] text-deepBlack mr-2">
-                Turn Your Vision Into
-              </span>
-              <span className="relative z-10 px-3 py-1 rounded-xl bg-vibrantYellow text-deepBlack font-black tracking-tight ml-1">
-                Reality.
-              </span>
-            </span>
-          </motion.h1>
-
-          {/* Supporting Text: strictly <25 words */}
-          <motion.p 
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="mt-6 text-base sm:text-lg text-[#555555] font-normal leading-relaxed max-w-xl mx-auto"
-          >
-            Award-winning design &amp; engineering across Custom Next.js, Wix Studio, and Squarespace for ambitious brands worldwide.
-          </motion.p>
-
-          {/* Action CTAs */}
-          <motion.div 
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="mt-8 flex flex-wrap items-center justify-center gap-3.5"
-          >
-            <Link
-              href="/contact"
-              className="btn-yellow px-8 py-4 text-xs font-extrabold uppercase tracking-wider group"
-            >
-              <span>Start a Project</span>
-              <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-            </Link>
-
-            <Link
-              href="/portfolio"
-              className="btn-outline-clean px-7 py-4 text-xs font-bold uppercase tracking-wider"
-            >
-              <span>Explore Our Work</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-          </motion.div>
-
-          {/* Trust strip */}
-          <motion.div 
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.7, delay: 0.4 }}
-            className="mt-10 flex flex-wrap items-center justify-center gap-6 text-xs text-[#777777]"
-          >
-            <div className="flex items-center gap-1.5">
-              <div className="flex text-amber-500">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} className="w-3.5 h-3.5 fill-amber-500" />
-                ))}
-              </div>
-              <span className="font-bold text-deepBlack">4.9/5 Rating</span>
-            </div>
-            <div className="flex items-center gap-1.5">
-              <ShieldCheck className="w-4 h-4 text-deepBlack" />
-              <span>100% Code &amp; IP Ownership</span>
-            </div>
-            <div className="flex items-center gap-1.5">
-              <Zap className="w-4 h-4 text-deepBlack" />
-              <span>Zero Platform Lock-in</span>
-            </div>
-          </motion.div>
-        </div>
-
-        {/* Visual Showcase: Device Mockup & Platform Console */}
-        <motion.div 
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.45 }}
-          className="mt-6 max-w-5xl mx-auto"
-        >
-          {/* Platform Switcher Tabs */}
-          <div className="flex flex-wrap items-center justify-between gap-3 p-2 rounded-2xl bg-white border border-[#E8E1D5] shadow-sm mb-4">
+        {/* AWSMD-INSPIRED SPLIT STAGE: Bold Left Typography + Interactive Dynamic Feature Sequencer */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          
+          {/* LEFT COLUMN: Large Bold Editorial Headline & Trust Badge */}
+          <div className="lg:col-span-7 space-y-8">
             
-            <div className="flex flex-wrap items-center gap-1.5">
-              {PREVIEWS.map((prev) => {
-                const isActive = activeTab === prev.id;
-                return (
-                  <button
-                    key={prev.id}
-                    onClick={() => setActiveTab(prev.id as any)}
-                    className={`px-4 py-2 rounded-xl text-xs font-bold transition-all duration-200 flex items-center gap-2 ${
-                      isActive
-                        ? 'bg-deepBlack text-white shadow-sm'
-                        : 'text-[#666666] hover:text-deepBlack hover:bg-[#F5F0E8]'
-                    }`}
-                  >
-                    {prev.id === 'custom' && <Code2 className="w-3.5 h-3.5 text-royalBlue" />}
-                    {prev.id === 'wix' && <Layout className="w-3.5 h-3.5 text-emerald-500" />}
-                    {prev.id === 'squarespace' && <Compass className="w-3.5 h-3.5 text-amber-500" />}
-                    <span>{prev.tabLabel}</span>
-                  </button>
-                );
-              })}
-            </div>
+            <motion.h1 
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+              className="text-4xl sm:text-6xl lg:text-7xl xl:text-[82px] font-black tracking-tight leading-[1.02] text-[#151515] uppercase"
+            >
+              We build websites that <br />
+              <span className="relative inline-flex items-center flex-wrap gap-2.5 mt-1">
+                
+                {/* AWSMD-style interactive circular arrow badge */}
+                <motion.a
+                  href="#feature-sequencer"
+                  whileHover={{ scale: 1.1, rotate: 45 }}
+                  whileTap={{ scale: 0.95 }}
+                  className="inline-flex items-center justify-center w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-[#151515] text-[#FFD84D] shadow-clean-card hover:bg-[#315BDA] hover:text-white transition-colors cursor-pointer group shrink-0"
+                  title="Discover Agency Capabilities"
+                >
+                  <ArrowDown className="w-5 h-5 sm:w-6 sm:h-6 group-hover:translate-y-0.5 transition-transform" />
+                </motion.a>
 
-            {/* View Mode Toggle */}
-            <div className="hidden sm:flex items-center gap-1 bg-[#F5F0E8] p-1 rounded-xl">
-              <button
-                onClick={() => setViewMode('desktop')}
-                className={`p-1.5 rounded-lg text-xs transition-colors ${
-                  viewMode === 'desktop' ? 'bg-white text-deepBlack shadow-sm' : 'text-[#777777] hover:text-deepBlack'
-                }`}
-                title="Desktop View"
+                <span className="font-serif italic font-normal tracking-normal text-4xl sm:text-6xl lg:text-7xl xl:text-[88px] text-[#151515]">
+                  Turn Your Vision Into
+                </span>
+
+                <span className="relative z-10 px-4 py-1 rounded-2xl bg-[#FFD84D] text-[#151515] font-black tracking-tight shadow-sm inline-block">
+                  Reality.
+                </span>
+              </span>
+            </motion.h1>
+
+            {/* Concise Supporting Copy: strictly <25 words */}
+            <motion.p 
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="text-base sm:text-lg text-[#555555] font-normal leading-relaxed max-w-xl"
+            >
+              Award-winning design &amp; engineering across Custom Next.js, Wix Studio, and Squarespace for ambitious brands worldwide.
+            </motion.p>
+
+            {/* Action CTAs */}
+            <motion.div 
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.3 }}
+              className="flex flex-wrap items-center gap-4"
+            >
+              <Link
+                href="/contact"
+                className="btn-yellow px-8 py-4 text-xs font-extrabold uppercase tracking-wider group shadow-sm"
               >
-                <Laptop className="w-4 h-4" />
-              </button>
-              <button
-                onClick={() => setViewMode('mobile')}
-                className={`p-1.5 rounded-lg text-xs transition-colors ${
-                  viewMode === 'mobile' ? 'bg-white text-deepBlack shadow-sm' : 'text-[#777777] hover:text-deepBlack'
-                }`}
-                title="Mobile View"
+                <span>Start a Project</span>
+                <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+              </Link>
+
+              <Link
+                href="/services"
+                className="btn-outline-clean px-7 py-4 text-xs font-bold uppercase tracking-wider"
               >
-                <Smartphone className="w-4 h-4" />
-              </button>
-            </div>
+                <span>Direct Services Marketplace</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </motion.div>
+
+            {/* Social Trust Badge (AWSMD Inspired Clutch / Verified Agency Strip) */}
+            <motion.div 
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.7, delay: 0.4 }}
+              className="pt-2 flex flex-wrap items-center gap-3"
+            >
+              <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white border border-[#E8E1D5] shadow-sm text-xs">
+                <div className="w-6 h-6 rounded-full bg-[#151515] text-[#FFD84D] flex items-center justify-center font-black text-[11px]">
+                  M
+                </div>
+                <div className="flex text-amber-500">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} className="w-3.5 h-3.5 fill-amber-500" />
+                  ))}
+                </div>
+                <span className="font-extrabold text-[#151515]">4.9 / 5.0</span>
+                <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
+                  GOLD VERIFIED
+                </span>
+                <span className="text-[#666666] hidden sm:inline text-xs">
+                  40+ Custom &amp; Studio Deployments Delivered
+                </span>
+              </div>
+            </motion.div>
 
           </div>
 
-          {/* Browser Chrome Frame */}
-          <div className="rounded-3xl bg-white border border-[#E8E1D5] shadow-clean-card overflow-hidden">
+          {/* RIGHT COLUMN: DYNAMIC ANIMATED FEATURE CONSOLE (Eker por ek new new feature ashbe) */}
+          <div 
+            id="feature-sequencer"
+            className="lg:col-span-5 relative"
+            onMouseEnter={() => setIsPaused(true)}
+            onMouseLeave={() => setIsPaused(false)}
+          >
             
-            {/* Header bar */}
-            <div className="px-5 py-3.5 bg-[#FAF9F6] border-b border-[#E8E1D5] flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#E2DACE]" />
-                <span className="w-2.5 h-2.5 rounded-full bg-[#E2DACE]" />
-                <span className="w-2.5 h-2.5 rounded-full bg-[#E2DACE]" />
-                <div className="ml-3 px-3 py-1 rounded-full bg-white border border-[#E8E1D5] text-[11px] font-mono text-[#666666] flex items-center gap-2">
-                  <span className="text-emerald-600 font-bold">https://</span>
-                  <span>mauliweb.co/platform/{currentPreview.id}</span>
+            {/* 3D Tilted Glass Card Frame responding to mouse */}
+            <motion.div
+              style={{
+                transform: `perspective(1000px) rotateX(${layerOffsets.y * -6}deg) rotateY(${layerOffsets.x * 6}deg)`,
+                transition: 'transform 0.15s ease-out',
+              }}
+              className="relative rounded-3xl bg-white border border-[#E8E1D5] shadow-clean-card overflow-hidden"
+            >
+              {/* Header Bar of Feature Console */}
+              <div className="px-6 py-4 bg-[#FAF9F6] border-b border-[#E8E1D5] flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <div className="w-3 h-3 rounded-full bg-rose-400" />
+                  <div className="w-3 h-3 rounded-full bg-amber-400" />
+                  <div className="w-3 h-3 rounded-full bg-emerald-400" />
+                  <span className="ml-2 font-mono text-[11px] text-[#666666] font-semibold">
+                    mauli.studio/capabilities
+                  </span>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
+                  <span className="text-[10px] font-mono uppercase tracking-wider text-[#151515] font-bold">
+                    Live Engine
+                  </span>
                 </div>
               </div>
 
-              <div className="flex items-center gap-3">
-                <span className="text-[11px] font-bold px-3 py-0.5 rounded-full bg-white border border-[#E8E1D5] text-deepBlack">
-                  {currentPreview.badge}
-                </span>
-                <Link
-                  href={currentPreview.demoUrl}
-                  className="text-xs font-semibold text-deepBlack hover:text-royalBlue flex items-center gap-1 transition-colors"
-                >
-                  <span>Case Study</span>
-                  <ExternalLink className="w-3 h-3" />
-                </Link>
-              </div>
-            </div>
+              {/* Cycling Feature Content Display */}
+              <div className="p-7 sm:p-8 min-h-[360px] flex flex-col justify-between relative overflow-hidden">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={currentFeature.id}
+                    initial={{ opacity: 0, y: 20, scale: 0.98 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: -20, scale: 0.98 }}
+                    transition={{ duration: 0.4, ease: 'easeOut' }}
+                    className="space-y-6"
+                  >
+                    {/* Top Feature Tag & Counter */}
+                    <div className="flex items-center justify-between">
+                      <span 
+                        className="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider border"
+                        style={{ 
+                          backgroundColor: currentFeature.accentBg, 
+                          color: currentFeature.accentColor,
+                          borderColor: `${currentFeature.accentColor}30` 
+                        }}
+                      >
+                        {currentFeature.badge}
+                      </span>
+                      <span className="font-mono text-xs font-bold text-[#8C8C8C]">
+                        {currentFeature.number} / 05
+                      </span>
+                    </div>
 
-            {/* Interactive Preview Body */}
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeTab + viewMode}
-                initial={{ opacity: 0, scale: 0.99 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.99 }}
-                transition={{ duration: 0.25 }}
-                className="p-6 sm:p-8"
-              >
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                  
-                  {/* Left Specs Column */}
-                  <div className="lg:col-span-5 space-y-5">
-                    <div className="space-y-2">
-                      <h3 className="text-2xl sm:text-3xl font-extrabold text-deepBlack leading-tight">
-                        {currentPreview.title}
-                      </h3>
-                      <p className="text-xs sm:text-sm text-[#666666] leading-relaxed">
-                        Engineered for speed, brand prestige, and seamless client autonomy.
+                    {/* Main Title & Description */}
+                    <div className="space-y-2.5">
+                      <div className="flex items-center gap-3">
+                        <div 
+                          className="w-10 h-10 rounded-2xl flex items-center justify-center shrink-0 shadow-sm"
+                          style={{ backgroundColor: currentFeature.accentBg, color: currentFeature.accentColor }}
+                        >
+                          <CurrentIcon className="w-5 h-5" />
+                        </div>
+                        <h3 className="font-heading font-black text-2xl sm:text-3xl text-[#151515] leading-tight">
+                          {currentFeature.title}
+                        </h3>
+                      </div>
+
+                      <p className="text-sm text-[#555555] leading-relaxed">
+                        {currentFeature.description}
                       </p>
                     </div>
 
-                    <div className="space-y-2 pt-2 border-t border-[#E8E1D5] text-xs">
-                      <div className="flex items-center justify-between p-3 rounded-xl bg-[#FAF9F6] border border-[#E8E1D5]">
-                        <span className="text-[#666666]">Speed Benchmark</span>
-                        <strong className="text-deepBlack font-bold">{currentPreview.speed}</strong>
+                    {/* Live Metric Banner */}
+                    <div className="p-4 rounded-2xl bg-[#FAF9F6] border border-[#E8E1D5] flex items-center justify-between">
+                      <div>
+                        <span className="text-[10px] font-mono uppercase tracking-wider text-[#8C8C8C] block">
+                          {currentFeature.metricLabel}
+                        </span>
+                        <span className="text-xl sm:text-2xl font-black text-[#151515] font-heading mt-0.5 block">
+                          {currentFeature.metric}
+                        </span>
                       </div>
-                      <div className="flex items-center justify-between p-3 rounded-xl bg-[#FAF9F6] border border-[#E8E1D5]">
-                        <span className="text-[#666666]">Governance</span>
-                        <strong className="text-deepBlack font-bold">{currentPreview.autonomy}</strong>
+
+                      <div className="text-right">
+                        <span className="text-[10px] font-mono uppercase tracking-wider text-[#8C8C8C] block">
+                          Platform Tier
+                        </span>
+                        <span 
+                          className="text-xs font-bold px-2.5 py-1 rounded-full inline-block mt-0.5"
+                          style={{ backgroundColor: currentFeature.accentBg, color: currentFeature.accentColor }}
+                        >
+                          {currentFeature.platform}
+                        </span>
                       </div>
                     </div>
 
+                    {/* Highlights Checklist */}
+                    <div className="space-y-2 pt-1">
+                      {currentFeature.highlights.map((h, i) => (
+                        <div key={i} className="flex items-center gap-2 text-xs font-semibold text-[#151515]">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                          <span>{h}</span>
+                        </div>
+                      ))}
+                    </div>
+
+                    {/* Direct Action Link */}
                     <div className="pt-2">
                       <Link
-                        href={`/services?platform=${currentPreview.id}`}
-                        className="inline-flex items-center gap-2 text-xs font-extrabold text-deepBlack hover:text-royalBlue uppercase tracking-wider transition-colors"
+                        href={currentFeature.demoUrl}
+                        className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#151515] hover:text-[#315BDA] transition-colors"
                       >
-                        <span>View {currentPreview.tabLabel} Pricing &rarr;</span>
+                        <span>Explore {currentFeature.platform} &rarr;</span>
                       </Link>
                     </div>
-                  </div>
 
-                  {/* Right Mockup Display */}
-                  <div className={`lg:col-span-7 ${viewMode === 'mobile' ? 'flex justify-center' : ''}`}>
-                    {viewMode === 'desktop' ? (
-                      <div className="relative rounded-2xl overflow-hidden border border-[#E8E1D5] group aspect-[16/10] shadow-sm bg-neutral-100">
-                        <img
-                          src={currentPreview.previewImage}
-                          alt={currentPreview.title}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-60" />
-                        <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white text-xs">
-                          <span className="bg-deepBlack/80 backdrop-blur-md px-3 py-1 rounded-full font-mono text-[10px]">
-                            Verified Production Build
-                          </span>
-                          <span className="bg-emerald-600 px-3 py-1 rounded-full font-bold text-[10px]">
-                            Live System
-                          </span>
-                        </div>
-                      </div>
-                    ) : (
-                      <div className="w-56 rounded-[32px] border-4 border-deepBlack bg-deepBlack p-2 shadow-xl relative">
-                        <div className="w-20 h-3 bg-charcoal rounded-b-lg mx-auto mb-2" />
-                        <div className="rounded-[22px] overflow-hidden aspect-[9/16] relative bg-white">
-                          <img
-                            src={currentPreview.previewImage}
-                            alt={currentPreview.title}
-                            className="w-full h-full object-cover"
-                          />
-                        </div>
-                      </div>
-                    )}
-                  </div>
+                  </motion.div>
+                </AnimatePresence>
+              </div>
 
+              {/* Bottom Feature Selector / Progress Ticker */}
+              <div className="p-4 bg-[#FAF9F6] border-t border-[#E8E1D5]">
+                <div className="grid grid-cols-5 gap-2">
+                  {DYNAMIC_FEATURES.map((item, idx) => {
+                    const isActive = idx === activeFeatureIndex;
+                    return (
+                      <button
+                        key={item.id}
+                        onClick={() => setActiveFeatureIndex(idx)}
+                        className={`py-2 px-1 rounded-xl text-[10px] font-mono uppercase transition-all duration-300 flex flex-col items-center gap-1 ${
+                          isActive 
+                            ? 'bg-[#151515] text-[#FFD84D] font-black shadow-sm scale-105' 
+                            : 'bg-white text-[#8C8C8C] hover:text-[#151515] border border-[#E8E1D5]'
+                        }`}
+                      >
+                        <span>{item.number}</span>
+                        <span className="h-1 w-full rounded-full overflow-hidden bg-neutral-200">
+                          {isActive && (
+                            <motion.span 
+                              initial={{ width: '0%' }}
+                              animate={{ width: '100%' }}
+                              transition={{ duration: 4.5, ease: 'linear' }}
+                              className="h-full bg-[#FFD84D] block"
+                            />
+                          )}
+                        </span>
+                      </button>
+                    );
+                  })}
                 </div>
-              </motion.div>
-            </AnimatePresence>
+              </div>
+
+            </motion.div>
+
+            {/* Floating Interactive Badge (AWSMD Inspired) */}
+            <motion.div
+              animate={{
+                y: [0, -10, 0],
+              }}
+              transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
+              style={{
+                transform: `translate3d(${layerOffsets.x * 20}px, ${layerOffsets.y * 20}px, 0)`,
+              }}
+              className="hidden sm:flex absolute -bottom-5 -left-6 bg-[#151515] text-white px-4 py-2.5 rounded-2xl shadow-xl border border-white/10 items-center gap-3 z-20"
+            >
+              <div className="w-8 h-8 rounded-xl bg-[#FFD84D] text-[#151515] flex items-center justify-center font-bold">
+                <MousePointer className="w-4 h-4 animate-pulse" />
+              </div>
+              <div>
+                <span className="text-[10px] font-mono text-[#FFD84D] block uppercase font-bold">
+                  Interactive Physics
+                </span>
+                <span className="text-xs font-bold text-white block">
+                  Move mouse to explore space
+                </span>
+              </div>
+            </motion.div>
 
           </div>
-        </motion.div>
+
+        </div>
 
       </div>
     </section>
