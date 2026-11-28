@@ -31,25 +31,25 @@ module.exports = {
         },
         // Accent colors
         vibrantYellow: {
-          DEFAULT: '#FFD84D',
-          hover: '#F5CE3E',
-          light: '#FFF0B3',
+          DEFAULT: '#FFFF00',
+          hover: '#E6E600',
+          light: '#FFFF80',
         },
         royalBlue: {
-          DEFAULT: '#315BDA',
-          hover: '#2648B8',
-          light: '#4B73E8',
+          DEFAULT: '#0000FF',
+          hover: '#0000CC',
+          light: '#3333FF',
         },
         softSkyBlue: {
-          DEFAULT: '#BFD7FF',
-          light: '#E1EDFF',
+          DEFAULT: '#8080FF',
+          light: '#CCCCFF',
         },
         // Backward-compatibility aliases for existing components
         royal: {
-          DEFAULT: '#315BDA',
-          hover: '#2648B8',
-          light: '#4B73E8',
-          subtle: '#BFD7FF',
+          DEFAULT: '#0000FF',
+          hover: '#0000CC',
+          light: '#3333FF',
+          subtle: '#E6E6FF',
         },
         ink: {
           DEFAULT: '#151515',
@@ -90,8 +90,8 @@ module.exports = {
         'clean': '0 2px 10px rgba(21, 21, 21, 0.04)',
         'clean-card': '0 4px 20px -2px rgba(21, 21, 21, 0.06), 0 0 0 1px rgba(21, 21, 21, 0.05)',
         'clean-hover': '0 16px 36px -4px rgba(21, 21, 21, 0.12), 0 0 0 1px rgba(21, 21, 21, 0.12)',
-        'yellow-glow': '0 10px 30px -5px rgba(255, 216, 77, 0.4)',
-        'blue-glow': '0 10px 30px -5px rgba(49, 91, 218, 0.35)',
+        'yellow-glow': '0 10px 30px -5px rgba(255, 255, 0, 0.4)',
+        'blue-glow': '0 10px 30px -5px rgba(0, 0, 255, 0.35)',
         'black-card': '0 20px 45px -10px rgba(0, 0, 0, 0.5)',
       },
       borderRadius: {

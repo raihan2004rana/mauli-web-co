@@ -414,7 +414,7 @@ export const BentoWelcomingGrid = () => {
           {/* ============================================================== */}
 
           {/* -------------------------------------------------------------- */}
-          {/* CARD 6: SQUARESPACE 7.1 (VIBRANT YELLOW #FFD84D!)               */}
+          {/* CARD 6: SQUARESPACE 7.1 (CANARY YELLOW #FFFF00!)               */}
           {/* DIRECTION: Flies in from BOTTOM-LEFT (x: -100, y: 100)         */}
           {/* -------------------------------------------------------------- */}
           <motion.div

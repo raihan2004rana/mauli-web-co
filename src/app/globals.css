@@ -10,13 +10,13 @@
   --white: #FFFFFF;
   --deep-black: #151515;
   --charcoal: #242424;
-  --vibrant-yellow: #FFD84D;
-  --royal-blue: #315BDA;
-  --soft-sky-blue: #BFD7FF;
+  --vibrant-yellow: #FFFF00;
+  --royal-blue: #0000FF;
+  --soft-sky-blue: #8080FF;
 }
 
 ::selection {
-  background-color: #FFD84D;
+  background-color: #FFFF00;
   color: #151515;
 }
 
@@ -90,17 +90,35 @@ h1, h2, h3, h4, h5, h6 {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  background-color: #FFD84D;
+  background-color: #FFFF00;
   color: #151515;
   font-weight: 700;
   border-radius: 9999px;
   transition: all 0.2s ease;
-  box-shadow: 0 4px 14px rgba(255, 216, 77, 0.35);
+  box-shadow: 0 4px 14px rgba(255, 255, 0, 0.35);
 }
 .btn-yellow:hover {
-  background-color: #F5CE3E;
+  background-color: #E6E600;
   transform: translateY(-1px);
-  box-shadow: 0 6px 20px rgba(255, 216, 77, 0.5);
+  box-shadow: 0 6px 20px rgba(255, 255, 0, 0.5);
+}
+
+.btn-blue {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: #0000FF;
+  color: #FFFFFF;
+  font-weight: 700;
+  border-radius: 9999px;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 14px rgba(0, 0, 255, 0.35);
+}
+.btn-blue:hover {
+  background-color: #0000CC;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(0, 0, 255, 0.5);
 }
 
 .btn-black {

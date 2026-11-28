@@ -128,7 +128,7 @@ export function InteractiveRadarCircles() {
             cx={activeData.accentDot.x}
             cy={activeData.accentDot.y}
             r="4.5"
-            fill="#3B82F6"
+            fill="#0000FF"
             initial={{ scale: 0, opacity: 0 }}
             animate={{ scale: 1, opacity: 0.9 }}
             transition={{ duration: 0.3 }}
@@ -159,14 +159,14 @@ export function InteractiveRadarCircles() {
                 {isActive && (
                   <motion.div
                     layoutId="nodeGlow"
-                    className="absolute inset-0 rounded-full bg-blue-500/25 animate-ping opacity-60"
+                    className="absolute inset-0 rounded-full bg-[#0000FF]/25 animate-ping opacity-60"
                   />
                 )}
                 {/* Node marker center dot */}
                 <div
                   className={`rounded-full transition-all duration-300 shadow-md ${
                     isActive
-                      ? 'w-4 h-4 bg-[#0000FF] ring-4 ring-blue-500/20 ring-offset-2 ring-offset-white'
+                      ? 'w-4 h-4 bg-[#0000FF] ring-4 ring-[#0000FF]/20 ring-offset-2 ring-offset-white'
                       : 'w-3 h-3 bg-[#60A5FA] group-hover:bg-[#0000FF] group-hover:scale-125'
                   }`}
                 />

@@ -149,7 +149,7 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({ initialPlatform }) => 
       {/* 1. Client Identity */}
       <div className="space-y-4">
         <h3 className="font-heading font-black text-lg text-navy pb-2 border-b border-slate-100 flex items-center gap-2">
-          <span className="w-6 h-6 rounded-full bg-royal/10 text-royal text-xs flex items-center justify-center font-mono">1</span>
+          <span className="w-6 h-6 rounded-full bg-[#0000FF]/10 text-[#0000FF] text-xs flex items-center justify-center font-mono">1</span>
           <span>Contact Information</span>
         </h3>
 
@@ -162,7 +162,7 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({ initialPlatform }) => 
               type="text"
               {...register('name')}
               placeholder="e.g. Julian Vance"
-              className="w-full h-11 px-3.5 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-royal/30 focus:border-royal text-navy bg-lightBg/50"
+              className="w-full h-11 px-3.5 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#0000FF]/30 focus:border-[#0000FF] text-navy bg-lightBg/50"
             />
             {errors.name && (
               <p className="text-xs text-rose-600 mt-1 font-medium">{errors.name.message}</p>
@@ -177,7 +177,7 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({ initialPlatform }) => 
               type="email"
               {...register('email')}
               placeholder="e.g. julian@company.com"
-              className="w-full h-11 px-3.5 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-royal/30 focus:border-royal text-navy bg-lightBg/50"
+              className="w-full h-11 px-3.5 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#0000FF]/30 focus:border-[#0000FF] text-navy bg-lightBg/50"
             />
             {errors.email && (
               <p className="text-xs text-rose-600 mt-1 font-medium">{errors.email.message}</p>
@@ -193,7 +193,7 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({ initialPlatform }) => 
             type="text"
             {...register('company')}
             placeholder="e.g. Vance Architecture Studio"
-            className="w-full h-11 px-3.5 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-royal/30 focus:border-royal text-navy bg-lightBg/50"
+            className="w-full h-11 px-3.5 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#0000FF]/30 focus:border-[#0000FF] text-navy bg-lightBg/50"
           />
         </div>
       </div>
@@ -202,7 +202,7 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({ initialPlatform }) => 
       <div className="space-y-4">
         <div className="flex items-center justify-between pb-2 border-b border-slate-100">
           <h3 className="font-heading font-black text-lg text-navy flex items-center gap-2">
-            <span className="w-6 h-6 rounded-full bg-royal/10 text-royal text-xs flex items-center justify-center font-mono">2</span>
+            <span className="w-6 h-6 rounded-full bg-[#0000FF]/10 text-[#0000FF] text-xs flex items-center justify-center font-mono">2</span>
             <span>Preferred Platform Approach</span>
           </h3>
           <span className="text-xs text-slate-400">Select one option</span>
@@ -218,19 +218,19 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({ initialPlatform }) => 
                 onClick={() => setValue('preferredPlatform', opt.value as any, { shouldValidate: true })}
                 className={`p-4 rounded-xl border cursor-pointer transition-all flex items-start gap-3.5 ${
                   isSelected
-                    ? 'border-royal bg-blue-50/60 ring-2 ring-royal/20 shadow-sm'
+                    ? 'border-[#0000FF] bg-[#0000FF]/5 ring-2 ring-[#0000FF]/25 shadow-sm'
                     : 'border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50/50'
                 }`}
               >
                 <div
                   className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${
-                    isSelected ? 'bg-royal text-white' : 'bg-slate-100 text-slate-600'
+                    isSelected ? 'bg-[#0000FF] text-white' : 'bg-slate-100 text-slate-600'
                   }`}
                 >
                   <Icon className="w-5 h-5" />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <h4 className={`text-sm font-bold ${isSelected ? 'text-royal' : 'text-navy'}`}>
+                  <h4 className={`text-sm font-bold ${isSelected ? 'text-[#0000FF]' : 'text-navy'}`}>
                     {opt.label}
                   </h4>
                   <p className="text-xs text-slate-500 mt-0.5 leading-relaxed">{opt.desc}</p>
@@ -247,7 +247,7 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({ initialPlatform }) => 
       {/* 3. Scope & Requirements */}
       <div className="space-y-4">
         <h3 className="font-heading font-black text-lg text-navy pb-2 border-b border-slate-100 flex items-center gap-2">
-          <span className="w-6 h-6 rounded-full bg-royal/10 text-royal text-xs flex items-center justify-center font-mono">3</span>
+          <span className="w-6 h-6 rounded-full bg-[#0000FF]/10 text-[#0000FF] text-xs flex items-center justify-center font-mono">3</span>
           <span>Project Specifications</span>
         </h3>
 
@@ -258,7 +258,7 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({ initialPlatform }) => 
             </label>
             <select
               {...register('websiteType')}
-              className="w-full h-11 px-3.5 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-royal/30 focus:border-royal text-navy bg-lightBg/50"
+              className="w-full h-11 px-3.5 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#0000FF]/30 focus:border-[#0000FF] text-navy bg-lightBg/50"
             >
               <option value="Business / Corporate Showcase">Business / Corporate Showcase</option>
               <option value="E-Commerce / Online Store">E-Commerce / Online Store</option>
@@ -276,7 +276,7 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({ initialPlatform }) => 
             </label>
             <select
               {...register('budgetRange')}
-              className="w-full h-11 px-3.5 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-royal/30 focus:border-royal text-navy bg-lightBg/50"
+              className="w-full h-11 px-3.5 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#0000FF]/30 focus:border-[#0000FF] text-navy bg-lightBg/50"
             >
               <option value="$1,800 – $2,500 USD">$1,800 – $2,500 USD (Typical Squarespace / Simple Wix)</option>
               <option value="$2,500 – $5,000 USD">$2,500 – $5,000 USD (Dynamic Wix Studio / E-Commerce)</option>
@@ -295,7 +295,7 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({ initialPlatform }) => 
               type="text"
               {...register('deadline')}
               placeholder="e.g. Within 4 weeks, or Q3 2026"
-              className="w-full h-11 px-3.5 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-royal/30 focus:border-royal text-navy bg-lightBg/50"
+              className="w-full h-11 px-3.5 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#0000FF]/30 focus:border-[#0000FF] text-navy bg-lightBg/50"
             />
           </div>
 
@@ -307,7 +307,7 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({ initialPlatform }) => 
               type="url"
               {...register('referenceUrl')}
               placeholder="https://example.com"
-              className="w-full h-11 px-3.5 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-royal/30 focus:border-royal text-navy bg-lightBg/50"
+              className="w-full h-11 px-3.5 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#0000FF]/30 focus:border-[#0000FF] text-navy bg-lightBg/50"
             />
             {errors.referenceUrl && (
               <p className="text-xs text-rose-600 mt-1 font-medium">{errors.referenceUrl.message}</p>
@@ -323,7 +323,7 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({ initialPlatform }) => 
             rows={4}
             {...register('description')}
             placeholder="Tell us about your brand, what key features you need, and what success looks like for this website..."
-            className="w-full p-3.5 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-royal/30 focus:border-royal text-navy bg-lightBg/50"
+            className="w-full p-3.5 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#0000FF]/30 focus:border-[#0000FF] text-navy bg-lightBg/50"
           />
           {errors.description && (
             <p className="text-xs text-rose-600 mt-1 font-medium">{errors.description.message}</p>
@@ -337,16 +337,14 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({ initialPlatform }) => 
           We protect your privacy. Your inquiry is confidential and never shared with third parties.
         </p>
 
-        <Button
+        <button
           type="submit"
-          variant="primary"
-          size="lg"
-          isLoading={isSubmitting}
-          className="w-full sm:w-auto shrink-0 shadow-lg shadow-royal/20"
+          disabled={isSubmitting}
+          className="w-full sm:w-auto shrink-0 px-8 py-3.5 rounded-full bg-[#0000FF] hover:bg-[#0000CC] text-white font-heading font-black text-xs uppercase tracking-wider shadow-lg shadow-[#0000FF]/25 hover:shadow-[#0000FF]/40 transition-all active:scale-[0.98] disabled:opacity-60 flex items-center justify-center gap-2 cursor-pointer"
         >
-          <span>Submit Project Inquiry</span>
-          <Send className="w-4 h-4 ml-2" />
-        </Button>
+          <span>{isSubmitting ? 'Submitting...' : 'Submit Project Inquiry'}</span>
+          <Send className="w-4 h-4 ml-1" />
+        </button>
       </div>
     </form>
   );

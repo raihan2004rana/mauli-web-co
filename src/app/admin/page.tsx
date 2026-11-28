@@ -262,14 +262,14 @@ export default function AdminOverviewPage() {
             <div>
               <div className="flex items-center justify-between text-xs mb-1.5">
                 <span className="font-bold text-navy flex items-center gap-1.5">
-                  <span className="w-2.5 h-2.5 rounded-full bg-blue-600" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#0000FF]" />
                   <span>Custom Development</span>
                 </span>
                 <span className="font-mono text-slate-500">{customCount} projects</span>
               </div>
               <div className="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
                 <div
-                  className="h-full bg-blue-600 rounded-full"
+                  className="h-full bg-[#0000FF] rounded-full"
                   style={{ width: `${totalProjects ? (customCount / totalProjects) * 100 : 33}%` }}
                 />
               </div>

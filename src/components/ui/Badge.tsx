@@ -21,7 +21,7 @@ export const Badge: React.FC<BadgeProps> = ({
   if (platform) {
     switch (platform) {
       case 'Custom':
-        badgeStyle = 'bg-blue-50 text-blue-700 border-blue-200 font-semibold';
+        badgeStyle = 'bg-blue-50 text-[#0000FF] border-[#0000FF]/20 font-semibold';
         break;
       case 'Wix':
         badgeStyle = 'bg-amber-50 text-amber-800 border-amber-200 font-semibold';
@@ -62,7 +62,7 @@ export const Badge: React.FC<BadgeProps> = ({
       {platform && (
         <span
           className={cn('w-1.5 h-1.5 rounded-full', {
-            'bg-blue-600': platform === 'Custom',
+            'bg-[#0000FF]': platform === 'Custom',
             'bg-amber-600': platform === 'Wix',
             'bg-emerald-600': platform === 'Squarespace',
           })}

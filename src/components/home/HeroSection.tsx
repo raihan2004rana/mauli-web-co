@@ -49,7 +49,7 @@ const DYNAMIC_FEATURES: FeatureItem[] = [
     metricLabel: 'Core Web Vitals Benchmark',
     description: 'High-performance React 19, TypeScript, Edge API routing, and bespoke headless databases.',
     platform: 'Custom Next.js',
-    accentColor: '#315BDA',
+    accentColor: '#0000FF',
     accentBg: '#EBF1FF',
     icon: Code2,
     demoUrl: '/portfolio/maison-elora',
@@ -178,7 +178,7 @@ export const HeroSection = () => {
         style={{
           left: smoothMouseX,
           top: smoothMouseY,
-          background: 'radial-gradient(circle, #FFD84D 0%, #315BDA 50%, transparent 70%)',
+          background: 'radial-gradient(circle, #FFFF00 0%, #0000FF 50%, transparent 70%)',
         }}
       />
 
@@ -197,7 +197,7 @@ export const HeroSection = () => {
           }}
           className="absolute top-16 right-12 sm:right-24 w-32 h-32 sm:w-44 sm:h-44 rounded-full bg-gradient-to-br from-[#FFFFFF] via-[#F5F0E8] to-[#E8E1D5] border border-white/80 shadow-[0_20px_50px_rgba(0,0,0,0.06)] backdrop-blur-sm flex items-center justify-center"
         >
-          <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-tr from-[#FFD84D] to-[#FFF4CC] shadow-inner opacity-80 flex items-center justify-center">
+          <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-tr from-[#FFFF00] to-[#FFFF80] shadow-inner opacity-80 flex items-center justify-center">
             <Sparkles className="w-6 h-6 text-[#151515]" />
           </div>
         </motion.div>
@@ -214,7 +214,7 @@ export const HeroSection = () => {
           }}
           className="absolute bottom-20 left-8 sm:left-20 w-24 h-24 sm:w-32 sm:h-32 rounded-full bg-gradient-to-tr from-[#151515] to-[#242424] shadow-2xl border border-white/10 flex items-center justify-center"
         >
-          <div className="w-10 h-10 rounded-full bg-[#FFD84D] flex items-center justify-center">
+          <div className="w-10 h-10 rounded-full bg-[#FFFF00] flex items-center justify-center">
             <Zap className="w-5 h-5 text-[#151515]" />
           </div>
         </motion.div>
@@ -246,7 +246,7 @@ export const HeroSection = () => {
           >
             <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
             <span>Available for Q1/Q2 Agency Commissions</span>
-            <span className="text-[11px] font-mono text-[#315BDA] font-bold bg-[#EBF1FF] px-2 py-0.5 rounded-full">
+            <span className="text-[11px] font-mono text-[#0000FF] font-bold bg-[#0000FF]/10 px-2 py-0.5 rounded-full">
               Worldwide
             </span>
           </motion.div>
@@ -272,7 +272,7 @@ export const HeroSection = () => {
                   href="#feature-sequencer"
                   whileHover={{ scale: 1.1, rotate: 45 }}
                   whileTap={{ scale: 0.95 }}
-                  className="inline-flex items-center justify-center w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-[#151515] text-[#FFD84D] shadow-clean-card hover:bg-[#315BDA] hover:text-white transition-colors cursor-pointer group shrink-0"
+                  className="inline-flex items-center justify-center w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-[#151515] text-[#FFFF00] shadow-clean-card hover:bg-[#0000FF] hover:text-white transition-colors cursor-pointer group shrink-0"
                   title="Discover Agency Capabilities"
                 >
                   <ArrowDown className="w-5 h-5 sm:w-6 sm:h-6 group-hover:translate-y-0.5 transition-transform" />
@@ -282,7 +282,7 @@ export const HeroSection = () => {
                   Turn Your Vision Into
                 </span>
 
-                <span className="relative z-10 px-4 py-1 rounded-2xl bg-[#FFD84D] text-[#151515] font-black tracking-tight shadow-sm inline-block">
+                <span className="relative z-10 px-4 py-1 rounded-2xl bg-[#FFFF00] text-[#151515] font-black tracking-tight shadow-sm inline-block">
                   Reality.
                 </span>
               </span>
@@ -330,7 +330,7 @@ export const HeroSection = () => {
               className="pt-2 flex flex-wrap items-center gap-3"
             >
               <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white border border-[#E8E1D5] shadow-sm text-xs">
-                <div className="w-6 h-6 rounded-full bg-[#151515] text-[#FFD84D] flex items-center justify-center font-black text-[11px]">
+                <div className="w-6 h-6 rounded-full bg-[#151515] text-[#FFFF00] flex items-center justify-center font-black text-[11px]">
                   M
                 </div>
                 <div className="flex text-amber-500">
@@ -470,7 +470,7 @@ export const HeroSection = () => {
                     <div className="pt-2">
                       <Link
                         href={currentFeature.demoUrl}
-                        className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#151515] hover:text-[#315BDA] transition-colors"
+                        className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#151515] hover:text-[#0000FF] transition-colors"
                       >
                         <span>Explore {currentFeature.platform} &rarr;</span>
                       </Link>
@@ -491,7 +491,7 @@ export const HeroSection = () => {
                         onClick={() => setActiveFeatureIndex(idx)}
                         className={`py-2 px-1 rounded-xl text-[10px] font-mono uppercase transition-all duration-300 flex flex-col items-center gap-1 ${
                           isActive 
-                            ? 'bg-[#151515] text-[#FFD84D] font-black shadow-sm scale-105' 
+                            ? 'bg-[#151515] text-[#FFFF00] font-black shadow-sm scale-105' 
                             : 'bg-white text-[#8C8C8C] hover:text-[#151515] border border-[#E8E1D5]'
                         }`}
                       >
@@ -502,7 +502,7 @@ export const HeroSection = () => {
                               initial={{ width: '0%' }}
                               animate={{ width: '100%' }}
                               transition={{ duration: 4.5, ease: 'linear' }}
-                              className="h-full bg-[#FFD84D] block"
+                              className="h-full bg-[#FFFF00] block"
                             />
                           )}
                         </span>
@@ -525,11 +525,11 @@ export const HeroSection = () => {
               }}
               className="hidden sm:flex absolute -bottom-5 -left-6 bg-[#151515] text-white px-4 py-2.5 rounded-2xl shadow-xl border border-white/10 items-center gap-3 z-20"
             >
-              <div className="w-8 h-8 rounded-xl bg-[#FFD84D] text-[#151515] flex items-center justify-center font-bold">
+              <div className="w-8 h-8 rounded-xl bg-[#FFFF00] text-[#151515] flex items-center justify-center font-bold">
                 <MousePointer className="w-4 h-4 animate-pulse" />
               </div>
               <div>
-                <span className="text-[10px] font-mono text-[#FFD84D] block uppercase font-bold">
+                <span className="text-[10px] font-mono text-[#FFFF00] block uppercase font-bold">
                   Interactive Physics
                 </span>
                 <span className="text-xs font-bold text-white block">
