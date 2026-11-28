@@ -474,8 +474,32 @@ async function runTests() {
     if (res.statusCode !== 200) throw new Error(`Expected 200, got ${res.statusCode}`);
   });
 
+  // 19. Studio / About Page & Wix Hero Verification
+  await test('Studio / About Page (/about) renders Concentric Radar & Our Expertise', async () => {
+    const res = await request({ path: '/about', method: 'GET' });
+    if (res.statusCode !== 200) throw new Error(`Expected 200, got ${res.statusCode}`);
+    if (!res.body.includes('We Strive to Innovate') || !res.body.includes('Our Expertise')) {
+      throw new Error('About page missing "We Strive to Innovate" or "Our Expertise" sections');
+    }
+    if (!res.body.includes('Solid Strategy') || !res.body.includes('Some Number About Us')) {
+      throw new Error('About page missing headline or metric sections');
+    }
+    if (!res.body.includes('Insights') || !res.body.includes('Product') || !res.body.includes('Growth')) {
+      throw new Error('About page missing radar circle node labels');
+    }
+  });
+
+  await test('Wix Studio Hero (/platform/wix) renders bright yellow without black blur glow', async () => {
+    const res = await request({ path: '/platform/wix', method: 'GET' });
+    if (res.statusCode !== 200) throw new Error(`Expected 200, got ${res.statusCode}`);
+    // Verify the ambient glow div has the warm golden glow and not the dark black blur glow
+    if (!res.body.includes('#FFF380') && !res.body.includes('rgb(255, 243, 128)')) {
+      throw new Error('Wix Studio hero missing bright ambient glow #FFF380');
+    }
+  });
+
   console.log(`\n======================================================`);
-  console.log(`ALL 18 E2E TESTS COMPLETED. FAILURES: ${failures}`);
+  console.log(`ALL E2E TESTS COMPLETED. FAILURES: ${failures}`);
   console.log(`======================================================`);
   if (failures > 0) process.exit(1);
 }

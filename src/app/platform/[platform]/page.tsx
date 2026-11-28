@@ -511,7 +511,7 @@ export default function DedicatedPlatformPage({ params }: PlatformPageProps) {
       {/* Background Architectural Ambient Glow */}
       <div 
         className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[500px] blur-[150px] opacity-40 pointer-events-none rounded-full"
-        style={{ backgroundColor: platform.themeColor }}
+        style={{ backgroundColor: isLight ? '#FFF380' : platform.themeColor }}
       />
       
       {/* Subtle blueprint grid overlay */}
