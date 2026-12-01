@@ -90,10 +90,17 @@ export const AdminSidebar = () => {
         <nav className="p-4 space-y-1">
           {navItems.map((item) => {
             const Icon = item.icon;
+            const hasMoreSpecificMatch = navItems.some(
+              (other) =>
+                other.href !== item.href &&
+                other.href.startsWith(`${item.href}/`) &&
+                (pathname === other.href || pathname.startsWith(`${other.href}/`))
+            );
             const isActive =
               item.href === '/admin'
                 ? pathname === '/admin'
-                : pathname === item.href || pathname.startsWith(`${item.href}/`);
+                : !hasMoreSpecificMatch &&
+                  (pathname === item.href || pathname.startsWith(`${item.href}/`));
             return (
               <Link
                 key={item.href}

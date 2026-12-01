@@ -94,11 +94,11 @@ export const Navbar = () => {
               })}
             </nav>
 
-            {/* Right Action Cluster */}
-            <div className="hidden lg:flex items-center gap-3">
+            {/* Right Action Cluster (Visible on Tablet md+ AND Desktop lg+) */}
+            <div className="hidden md:flex items-center gap-2 lg:gap-3">
               <Link
                 href="/services"
-                className="inline-flex items-center gap-2 text-xs font-bold px-4 py-2.5 rounded-full bg-[#FFFFFF] text-deepBlack border border-[#E8E1D5] hover:bg-[#F5F0E8] transition-colors shadow-sm"
+                className="hidden lg:inline-flex items-center gap-2 text-xs font-bold px-4 py-2.5 rounded-full bg-[#FFFFFF] text-deepBlack border border-[#E8E1D5] hover:bg-[#F5F0E8] transition-colors shadow-sm"
               >
                 <ShoppingBag className="w-3.5 h-3.5 text-royalBlue" />
                 <span>{chrome.navMarketplaceText}</span>
@@ -107,7 +107,7 @@ export const Navbar = () => {
               {/* Prominent Let's Talk CTA */}
               <Link
                 href="/contact"
-                className="btn-yellow px-5 py-2.5 text-xs font-extrabold uppercase tracking-wider group"
+                className="btn-yellow px-4 lg:px-5 py-2 lg:py-2.5 text-xs font-extrabold uppercase tracking-wider group"
               >
                 <span>{chrome.navCtaText}</span>
                 <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />

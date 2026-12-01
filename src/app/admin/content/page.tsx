@@ -647,7 +647,7 @@ export default function AdminFrontendContentPage() {
                     </button>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-2.5">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     <input
                       type="text"
                       value={proj.title}
@@ -684,7 +684,7 @@ export default function AdminFrontendContentPage() {
                     className="w-full p-2.5 rounded-lg border border-slate-200 text-xs bg-white"
                   />
 
-                  <div className="grid grid-cols-2 gap-2.5">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     <input
                       type="text"
                       value={proj.metrics}
@@ -709,7 +709,7 @@ export default function AdminFrontendContentPage() {
                     />
                   </div>
 
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-2">
                     <input
                       type="text"
                       value={proj.image}
@@ -719,9 +719,9 @@ export default function AdminFrontendContentPage() {
                         updatePlatformField('projects', next);
                       }}
                       placeholder="Cover Image URL"
-                      className="flex-1 h-9 px-2.5 rounded-lg border border-slate-200 text-xs bg-white"
+                      className="flex-1 min-w-0 h-9 px-2.5 rounded-lg border border-slate-200 text-xs bg-white"
                     />
-                    <label className="px-3 h-9 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-xs font-bold inline-flex items-center gap-1 cursor-pointer">
+                    <label className="px-3 h-9 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-xs font-bold inline-flex items-center justify-center gap-1 cursor-pointer shrink-0">
                       <Upload className="w-3.5 h-3.5 text-[#0000FF]" />
                       <span>{uploadingKey === `proj-${idx}` ? '...' : 'Upload'}</span>
                       <input
@@ -769,7 +769,7 @@ export default function AdminFrontendContentPage() {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
               {currentPlatform.pricing.map((pkg, idx) => (
                 <div key={idx} className="p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-3">
-                  <div className="grid grid-cols-2 gap-2.5">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     <input
                       type="text"
                       value={pkg.tier}
@@ -793,7 +793,7 @@ export default function AdminFrontendContentPage() {
                       className="h-9 px-2.5 rounded-lg border border-slate-200 text-xs font-bold bg-white"
                     />
                   </div>
-                  <div className="grid grid-cols-2 gap-2.5">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     <input
                       type="text"
                       value={pkg.timeline}

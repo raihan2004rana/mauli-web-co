@@ -201,7 +201,7 @@ export default function AdminCouponsPage() {
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
           <form
             onSubmit={handleCreateCoupon}
-            className="bg-white rounded-2xl max-w-md w-full p-6 sm:p-8 shadow-2xl space-y-4"
+            className="bg-white rounded-2xl max-w-md w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl space-y-4"
           >
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <h3 className="font-heading font-black text-xl text-navy">Create Promotional Coupon</h3>

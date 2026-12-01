@@ -32,10 +32,10 @@ const RADAR_NODES: Record<RadarNodeId, NodeData> = {
     accentDot: { x: 375, y: 430 },
     circleConfig: { cx: 400, cy: 340, r: 245, fill: '#E8E8EE' },
     topics: [
-      { id: 'brand', name: 'Brand Systems', side: 'left', xPercent: 29, yPercent: 25 },
-      { id: 'ux', name: 'User Experience', side: 'left', xPercent: 27, yPercent: 41 },
-      { id: 'vd', name: 'Visual Design', side: 'right', xPercent: 62, yPercent: 74 },
-      { id: 'dev', name: 'Custom Web Craft', side: 'right', xPercent: 81, yPercent: 65 },
+      { id: 'brand', name: 'Brand Systems', side: 'left', xPercent: 30, yPercent: 25 },
+      { id: 'ux', name: 'User Experience', side: 'left', xPercent: 28, yPercent: 41 },
+      { id: 'vd', name: 'Visual Design', side: 'right', xPercent: 60, yPercent: 74 },
+      { id: 'dev', name: 'Custom Web Craft', side: 'right', xPercent: 73, yPercent: 65 },
     ],
   },
   product: {
@@ -46,9 +46,9 @@ const RADAR_NODES: Record<RadarNodeId, NodeData> = {
     accentDot: { x: 495, y: 220 },
     circleConfig: { cx: 460, cy: 260, r: 175, fill: '#FFFFFF' },
     topics: [
-      { id: 'uxs', name: 'UX Strategy', side: 'left', xPercent: 49, yPercent: 32 },
-      { id: 'uxr', name: 'UI & Prototyping', side: 'left', xPercent: 57, yPercent: 51 },
-      { id: 'fullstack', name: 'Next.js & Full-Stack', side: 'right', xPercent: 76, yPercent: 46 },
+      { id: 'uxs', name: 'UX Strategy', side: 'left', xPercent: 48, yPercent: 32 },
+      { id: 'uxr', name: 'UI & Prototyping', side: 'left', xPercent: 55, yPercent: 52 },
+      { id: 'fullstack', name: 'Next.js & Full-Stack', side: 'right', xPercent: 70, yPercent: 44 },
     ],
   },
   growth: {
@@ -59,9 +59,9 @@ const RADAR_NODES: Record<RadarNodeId, NodeData> = {
     accentDot: { x: 255, y: 550 },
     circleConfig: { cx: 350, cy: 370, r: 320, fill: '#F1F1F5' },
     topics: [
-      { id: 'cwv', name: 'Core Web Vitals', side: 'left', xPercent: 22, yPercent: 22 },
-      { id: 'seo', name: 'Technical SEO', side: 'left', xPercent: 17, yPercent: 50 },
-      { id: 'cro', name: 'Conversion Tuning', side: 'right', xPercent: 74, yPercent: 86 },
+      { id: 'cwv', name: 'Core Web Vitals', side: 'left', xPercent: 25, yPercent: 22 },
+      { id: 'seo', name: 'Technical SEO', side: 'left', xPercent: 24, yPercent: 48 },
+      { id: 'cro', name: 'Conversion Tuning', side: 'right', xPercent: 68, yPercent: 84 },
     ],
   },
 };
@@ -227,10 +227,10 @@ export function InteractiveRadarCircles() {
                   top: `${t.yPercent}%`,
                   transform: 'translate(-50%, -50%)',
                 }}
-                className="absolute flex items-center gap-1.5 whitespace-nowrap bg-white/70 backdrop-blur-sm px-2 py-0.5 rounded-full border border-black/5 shadow-xs"
+                className="absolute flex items-center gap-1.5 whitespace-nowrap bg-white/85 backdrop-blur-sm px-2 py-0.5 rounded-full border border-black/5 shadow-xs max-w-[44%]"
               >
                 <span className="w-1.5 h-1.5 rounded-full bg-[#151515] shrink-0" />
-                <span className="font-heading font-medium text-xs sm:text-sm text-[#151515] tracking-tight">
+                <span className="font-heading font-medium text-[10px] sm:text-xs md:text-sm text-[#151515] tracking-tight truncate">
                   {t.name}
                 </span>
               </motion.div>

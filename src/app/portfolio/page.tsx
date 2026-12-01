@@ -82,9 +82,9 @@ export default function PortfolioPage() {
             <span>Selected Works &bull; 2024 &ndash; 2026</span>
           </div>
 
-          <h1 className="font-heading font-black text-5xl sm:text-7xl lg:text-8xl tracking-tight uppercase text-[#0D0D0D] leading-[0.95]">
+          <h1 className="font-heading font-black text-4xl sm:text-7xl lg:text-8xl tracking-tight uppercase text-[#0D0D0D] leading-[0.95]">
             A Digital <br />
-            <span className="font-serif italic font-normal text-[#666666] lowercase text-6xl sm:text-8xl lg:text-9xl">
+            <span className="font-serif italic font-normal text-[#666666] lowercase text-5xl sm:text-8xl lg:text-9xl">
               exhibition.
             </span>
           </h1>

@@ -433,10 +433,10 @@ export const PlatformScheduleCalendar: React.FC<PlatformScheduleCalendarProps> =
             </div>
           </div>
         ) : (
-          /* 3-Column Cal.com Style Widget */
-          <div className="grid grid-cols-1 md:grid-cols-12 divide-y md:divide-y-0 md:divide-x divide-neutral-200/80">
+          /* 3-Column Cal.com Style Widget (Responsive on Mobile / Tablet md / Desktop lg) */
+          <div className="grid grid-cols-1 md:grid-cols-12 divide-y md:divide-y-0 lg:divide-x divide-neutral-200/80">
             {/* 1. LEFT PANEL: Dynamic Host Profile from Admin Settings */}
-            <div className="md:col-span-4 p-6 sm:p-8 flex flex-col justify-between space-y-8">
+            <div className="md:col-span-5 lg:col-span-4 p-5 sm:p-8 flex flex-col justify-between space-y-6 lg:space-y-8 md:border-r lg:border-r-0 border-neutral-200/80">
               <div className="space-y-4">
                 <div className="relative w-12 h-12 rounded-full overflow-hidden border border-neutral-200 shadow-sm bg-neutral-900">
                   {consultant.avatarUrl ? (
@@ -512,7 +512,7 @@ export const PlatformScheduleCalendar: React.FC<PlatformScheduleCalendarProps> =
             </div>
 
             {/* 2. MIDDLE PANEL: Dynamic Monthly Calendar */}
-            <div className="md:col-span-5 p-6 sm:p-8 space-y-6">
+            <div className="md:col-span-7 lg:col-span-5 p-5 sm:p-8 space-y-5 sm:space-y-6">
               <div className="flex items-center justify-between">
                 <h4 className="text-base font-heading font-black text-[#151515]">
                   {monthName}{' '}
@@ -611,7 +611,7 @@ export const PlatformScheduleCalendar: React.FC<PlatformScheduleCalendarProps> =
             </div>
 
             {/* 3. RIGHT PANEL: Time Slots with Double-Booking Protection */}
-            <div className="md:col-span-3 p-6 sm:p-8 space-y-4">
+            <div className="md:col-span-12 lg:col-span-3 p-5 sm:p-8 space-y-4 md:border-t lg:border-t-0 border-neutral-200/80">
               <div className="flex items-center justify-between">
                 <span className="text-sm font-heading font-black text-[#151515]">
                   {formattedSelectedDateHeader}
@@ -643,7 +643,7 @@ export const PlatformScheduleCalendar: React.FC<PlatformScheduleCalendarProps> =
                 </div>
               </div>
 
-              <div className="space-y-2 max-h-[340px] overflow-y-auto pr-1">
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-1 gap-2 lg:max-h-[340px] lg:overflow-y-auto lg:pr-1">
                 {rawSlots.map((slot) => {
                   const unavailableReason = isSlotUnavailable(slot);
                   const isDisabled = Boolean(unavailableReason);

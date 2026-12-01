@@ -158,7 +158,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                   {service.shortDescription}
                 </p>
 
-                <div className="grid grid-cols-3 gap-3 sm:gap-4 p-4 sm:p-5 rounded-2xl bg-white/90 backdrop-blur-md border border-[#E8E1D5] shadow-sm text-xs">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 p-4 sm:p-5 rounded-2xl bg-white/90 backdrop-blur-md border border-[#E8E1D5] shadow-sm text-xs">
                   <div>
                     <span className="text-[#8C8C8C] block font-bold uppercase tracking-wider text-[10px]">Turnaround</span>
                     <span className="font-bold text-[#151515] text-sm mt-0.5 block">{service.deliveryTime}</span>

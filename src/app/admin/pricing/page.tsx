@@ -139,7 +139,7 @@ export default function AdminPricingPage() {
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
           <form
             onSubmit={handleSaveTier}
-            className="bg-white rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl space-y-5"
+            className="bg-white rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl space-y-5"
           >
             <h3 className="font-heading font-black text-xl text-navy pb-3 border-b border-slate-100">
               Edit {editingTier.name}

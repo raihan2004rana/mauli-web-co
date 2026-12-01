@@ -80,9 +80,9 @@ export function OurExpertiseSection({
                           animate={{ width: 'auto', opacity: 1, scale: 1 }}
                           exit={{ width: 0, opacity: 0, scale: 0.8 }}
                           transition={{ type: 'spring', damping: 25, stiffness: 220 }}
-                          className="overflow-hidden shrink-0 inline-flex items-center mr-4 sm:mr-6"
+                          className="overflow-hidden shrink-0 inline-flex items-center mr-3 sm:mr-6"
                         >
-                          <div className="relative w-20 h-14 sm:w-28 sm:h-20 md:w-36 md:h-24 rounded-2xl overflow-hidden shadow-2xl border border-white/20">
+                          <div className="relative w-16 h-11 sm:w-28 sm:h-20 md:w-36 md:h-24 rounded-xl sm:rounded-2xl overflow-hidden shadow-2xl border border-white/20">
                             <img
                               src={item.image}
                               alt={item.title}
@@ -96,7 +96,7 @@ export function OurExpertiseSection({
 
                     {/* Headline Typography */}
                     <span
-                      className={`font-heading font-black text-5xl sm:text-7xl md:text-8xl lg:text-9xl tracking-tight transition-colors duration-300 ${
+                      className={`font-heading font-black text-3xl sm:text-5xl md:text-7xl lg:text-8xl xl:text-9xl tracking-tight transition-colors duration-300 ${
                         isActive
                           ? 'text-white'
                           : 'text-[#383838] group-hover:text-[#666666]'
@@ -114,9 +114,9 @@ export function OurExpertiseSection({
                           animate={{ scale: 1, opacity: 1 }}
                           exit={{ scale: 0, opacity: 0 }}
                           transition={{ type: 'spring', damping: 20, stiffness: 260 }}
-                          className="ml-4 sm:ml-6 inline-flex shrink-0 items-center justify-center w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#CCFF00] text-[#111111] shadow-lg shadow-[#CCFF00]/20"
+                          className="ml-3 sm:ml-6 inline-flex shrink-0 items-center justify-center w-9 h-9 sm:w-12 sm:h-12 rounded-full bg-[#CCFF00] text-[#111111] shadow-lg shadow-[#CCFF00]/20"
                         >
-                          <ArrowUpRight className="w-5 h-5 sm:w-6 sm:h-6 stroke-[2.5]" />
+                          <ArrowUpRight className="w-4 h-4 sm:w-6 sm:h-6 stroke-[2.5]" />
                         </motion.div>
                       )}
                     </AnimatePresence>

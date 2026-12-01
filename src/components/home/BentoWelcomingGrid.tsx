@@ -77,7 +77,7 @@ export const BentoWelcomingGrid: React.FC<BentoWelcomingGridProps> = ({
             </span>
           </div>
 
-          <div className="flex items-center gap-4 text-xs font-mono text-[#666666]">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-mono text-[#666666]">
             <Link href="/portfolio" className="hover:text-[#151515] transition-colors">Portfolio</Link>
             <span>&bull;</span>
             <Link href="/services" className="hover:text-[#151515] transition-colors">Services</Link>
@@ -88,14 +88,14 @@ export const BentoWelcomingGrid: React.FC<BentoWelcomingGridProps> = ({
           </div>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-stretch">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-5 items-stretch">
           
           {/* CARD 1 (LEFT TALL VERTICAL): BRAND IDENTITY & NAVIGATION HUB */}
           <motion.div 
             initial={{ opacity: 0, x: -120 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ type: 'spring', damping: 20, stiffness: 65, delay: 0.1 }}
-            className="md:col-span-3 rounded-[32px] bg-[#181B1F] text-white p-7 sm:p-8 flex flex-col justify-between shadow-sm relative overflow-hidden group min-h-[460px] border border-white/5"
+            className="md:col-span-2 lg:col-span-3 rounded-[32px] bg-[#181B1F] text-white p-6 sm:p-7 lg:p-8 flex flex-col justify-between shadow-sm relative overflow-hidden group min-h-[420px] lg:min-h-[460px] border border-white/5"
           >
             <div className="space-y-6 relative z-10">
               <div className="flex items-center gap-3">
@@ -180,14 +180,14 @@ export const BentoWelcomingGrid: React.FC<BentoWelcomingGridProps> = ({
           </motion.div>
 
           {/* CENTER TOP / RIGHT TOP GRID */}
-          <div className="md:col-span-9 grid grid-cols-1 md:grid-cols-9 gap-5 items-stretch">
+          <div className="md:col-span-2 lg:col-span-9 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-9 gap-5 items-stretch">
             
             {/* CARD 2 (CENTER TOP): CUSTOM DESIGN & NEXT.JS */}
             <motion.div
               initial={{ opacity: 0, y: -100 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ type: 'spring', damping: 20, stiffness: 65, delay: 0.18 }}
-              className="md:col-span-5"
+              className="md:col-span-1 lg:col-span-5"
             >
               <Link
                 href="/platform/custom"
@@ -214,7 +214,7 @@ export const BentoWelcomingGrid: React.FC<BentoWelcomingGridProps> = ({
                   </p>
                 </div>
 
-                <div className="relative z-10 pt-6 border-t border-white/20 flex items-center justify-between">
+                <div className="relative z-10 pt-6 border-t border-white/20 flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <span className="text-[10px] font-mono text-blue-200 uppercase block">
                       {bento.customCard.priceLabel}
@@ -235,7 +235,7 @@ export const BentoWelcomingGrid: React.FC<BentoWelcomingGridProps> = ({
               initial={{ opacity: 0, x: 100, y: -70 }}
               animate={{ opacity: 1, x: 0, y: 0 }}
               transition={{ type: 'spring', damping: 20, stiffness: 65, delay: 0.25 }}
-              className="md:col-span-4 rounded-[32px] bg-white text-[#151515] p-7 sm:p-8 flex flex-col justify-between shadow-sm relative overflow-hidden border border-[#EAE6DF]"
+              className="md:col-span-1 lg:col-span-4 rounded-[32px] bg-white text-[#151515] p-6 sm:p-7 lg:p-8 flex flex-col justify-between shadow-sm relative overflow-hidden border border-[#EAE6DF]"
             >
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
@@ -270,7 +270,7 @@ export const BentoWelcomingGrid: React.FC<BentoWelcomingGridProps> = ({
               initial={{ opacity: 0, x: -90, y: 40 }}
               animate={{ opacity: 1, x: 0, y: 0 }}
               transition={{ type: 'spring', damping: 20, stiffness: 65, delay: 0.3 }}
-              className="md:col-span-3 rounded-[32px] bg-white text-[#151515] p-6 flex flex-col justify-between shadow-sm border border-[#EAE6DF]"
+              className="md:col-span-1 lg:col-span-3 rounded-[32px] bg-white text-[#151515] p-6 flex flex-col justify-between shadow-sm border border-[#EAE6DF]"
             >
               <span className="text-[10px] font-mono uppercase tracking-widest text-[#8C8C8C] block mb-3 font-bold">
                 Direct Channels:
@@ -340,7 +340,7 @@ export const BentoWelcomingGrid: React.FC<BentoWelcomingGridProps> = ({
               initial={{ opacity: 0, x: 120 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ type: 'spring', damping: 20, stiffness: 65, delay: 0.32 }}
-              className="md:col-span-6"
+              className="md:col-span-1 lg:col-span-6"
             >
               <Link
                 href="/platform/wix"
@@ -371,7 +371,7 @@ export const BentoWelcomingGrid: React.FC<BentoWelcomingGridProps> = ({
                   </div>
                 </div>
 
-                <div className="relative z-10 pt-8 border-t border-black/10 flex items-center justify-between">
+                <div className="relative z-10 pt-8 border-t border-black/10 flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <span className="text-[10px] font-mono text-[#444444] uppercase block">
                       {bento.wixCard.priceLabel}
@@ -396,7 +396,7 @@ export const BentoWelcomingGrid: React.FC<BentoWelcomingGridProps> = ({
             initial={{ opacity: 0, x: -100, y: 100 }}
             animate={{ opacity: 1, x: 0, y: 0 }}
             transition={{ type: 'spring', damping: 20, stiffness: 65, delay: 0.38 }}
-            className="md:col-span-4"
+            className="md:col-span-1 lg:col-span-4"
           >
             <Link
               href="/platform/squarespace"
@@ -444,7 +444,7 @@ export const BentoWelcomingGrid: React.FC<BentoWelcomingGridProps> = ({
             initial={{ opacity: 0, y: 120 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ type: 'spring', damping: 20, stiffness: 65, delay: 0.44 }}
-            className="md:col-span-4"
+            className="md:col-span-1 lg:col-span-4"
           >
             <Link
               href="/platform/seo"
@@ -490,7 +490,7 @@ export const BentoWelcomingGrid: React.FC<BentoWelcomingGridProps> = ({
             initial={{ opacity: 0, x: 100, y: 100 }}
             animate={{ opacity: 1, x: 0, y: 0 }}
             transition={{ type: 'spring', damping: 20, stiffness: 65, delay: 0.5 }}
-            className="md:col-span-4 rounded-[32px] bg-white text-[#151515] p-7 sm:p-8 flex flex-col justify-between shadow-sm relative overflow-hidden min-h-[280px] border border-[#EAE6DF]"
+            className="md:col-span-2 lg:col-span-4 rounded-[32px] bg-white text-[#151515] p-6 sm:p-7 lg:p-8 flex flex-col justify-between shadow-sm relative overflow-hidden min-h-[260px] lg:min-h-[280px] border border-[#EAE6DF]"
           >
             <div className="space-y-4">
               <div className="flex items-center justify-between">

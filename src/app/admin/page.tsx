@@ -138,7 +138,7 @@ export default function AdminOverviewPage() {
       )}
 
       {/* Metrics Row */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 sm:gap-5">
         
         {/* Total Inquiries */}
         <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex items-start justify-between">
@@ -242,7 +242,7 @@ export default function AdminOverviewPage() {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3 text-xs">
+        <div className="grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-8 gap-3 text-xs">
           {[
             { label: 'Frontend CMS', sub: 'Home, Hubs & About', href: '/admin/content', icon: SlidersHorizontal },
             { label: 'Testimonials', sub: `${testimonials.length} Entries`, href: '/admin/testimonials', icon: MessageSquareQuote },

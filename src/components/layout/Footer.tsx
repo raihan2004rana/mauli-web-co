@@ -205,7 +205,7 @@ export const Footer = () => {
           >
             {[...Array(6)].map((_, i) => (
               <div key={i} className="flex items-center gap-8 sm:gap-14">
-                <span className="text-6xl sm:text-8xl md:text-9xl lg:text-[130px] font-heading font-black text-[#151515] tracking-tighter uppercase leading-none">
+                <span className="text-5xl sm:text-8xl md:text-9xl lg:text-[130px] font-heading font-black text-[#151515] tracking-tighter uppercase leading-none">
                   {chrome.footerMarqueeText}
                 </span>
                 <span className="w-3.5 h-3.5 sm:w-5 sm:h-5 rounded-full bg-[#FFFF00] shrink-0" />
