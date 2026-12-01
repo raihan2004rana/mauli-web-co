@@ -264,6 +264,51 @@ export interface Testimonial {
   displayOrder: number;
 }
 
+export interface ConsultantProfileSettings {
+  name: string;
+  role: string;
+  avatarUrl: string;
+  meetingDurationMinutes: number;
+  meetingPlatformLabel: string;
+  meetingLink: string;
+  availableSlots: string[];
+  defaultTimezone: string;
+}
+
+export type ConsultationStatus =
+  | 'Pending'
+  | 'Confirmed'
+  | 'Rescheduled'
+  | 'Completed'
+  | 'Cancelled';
+
+export interface ConsultationBooking {
+  _id?: string;
+  id?: string;
+  bookingCode: string;
+  clientName: string;
+  clientEmail: string;
+  projectNotes?: string;
+  platformId?: string;
+  platformName: string;
+  preferredPlatform:
+    | 'Custom Development'
+    | 'Wix'
+    | 'Squarespace'
+    | 'Not Sure — Recommend the Best Platform';
+  dateKey: string; // YYYY-MM-DD
+  timeSlot: string; // HH:mm (24h)
+  timezone: string;
+  durationMinutes: number;
+  meetingLink: string;
+  consultantName: string;
+  status: ConsultationStatus;
+  adminNotes?: string;
+  inquiryId?: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
 export interface SiteSettings {
   agencyName: string;
   tagline: string;
@@ -271,6 +316,7 @@ export interface SiteSettings {
   contactPhone: string;
   officeLocation: string;
   workingHours: string;
+  consultantProfile?: ConsultantProfileSettings;
   socials: {
     linkedin?: string;
     twitter?: string;

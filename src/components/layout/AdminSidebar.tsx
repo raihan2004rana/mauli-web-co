@@ -15,6 +15,7 @@ import {
   Settings,
   LogOut,
   ExternalLink,
+  CalendarClock,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -37,6 +38,7 @@ export const AdminSidebar = () => {
     { name: 'Orders & Production', href: '/admin/orders', icon: ShoppingBag },
     { name: 'Services Marketplace', href: '/admin/services', icon: Briefcase },
     { name: 'Coupons & Promos', href: '/admin/coupons', icon: Ticket },
+    { name: 'Consultations', href: '/admin/consultations', icon: CalendarClock },
     { name: 'Client Inquiries', href: '/admin/inquiries', icon: Inbox },
     { name: 'Portfolio CMS', href: '/admin/portfolio', icon: FolderKanban },
     { name: 'Add Project', href: '/admin/portfolio/new', icon: PlusCircle },

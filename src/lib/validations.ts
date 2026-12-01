@@ -87,3 +87,23 @@ export const inquiryStatusUpdateSchema = z.object({
   status: z.enum(['New', 'Contacted', 'Qualified', 'Proposal Sent', 'Won', 'Lost']),
   adminNotes: z.string().optional(),
 });
+
+export const consultationBookingSchema = z.object({
+  clientName: z.string().trim().min(2, 'Please enter your full name'),
+  clientEmail: z.string().trim().email('Please enter a valid work email address'),
+  projectNotes: z.string().trim().optional(),
+  platformId: z.string().optional(),
+  platformName: z.string().trim().min(1, 'Platform name is required'),
+  dateKey: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Invalid meeting date format (YYYY-MM-DD)'),
+  timeSlot: z.string().regex(/^\d{2}:\d{2}$/, 'Invalid meeting time slot format (HH:mm)'),
+  timezone: z.string().trim().min(1, 'Timezone is required'),
+});
+
+export const consultationUpdateSchema = z.object({
+  status: z.enum(['Pending', 'Confirmed', 'Rescheduled', 'Completed', 'Cancelled']).optional(),
+  dateKey: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
+  timeSlot: z.string().regex(/^\d{2}:\d{2}$/).optional(),
+  timezone: z.string().trim().min(1).optional(),
+  meetingLink: z.string().trim().optional(),
+  adminNotes: z.string().optional(),
+});

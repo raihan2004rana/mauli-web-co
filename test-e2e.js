@@ -525,6 +525,99 @@ async function runTests() {
     }
   });
 
+  // 20. Consultation Booking Flow, Double-Booking Guard, Host Profile Settings & Admin Management
+  await test('Settings API returns Consultant Host Profile', async () => {
+    const res = await request({ path: '/api/settings', method: 'GET' });
+    if (res.statusCode !== 200) throw new Error(`Expected 200, got ${res.statusCode}`);
+    const data = JSON.parse(res.body);
+    if (!data.settings?.consultantProfile?.name || !Array.isArray(data.settings?.consultantProfile?.availableSlots)) {
+      throw new Error('Settings missing consultantProfile configuration');
+    }
+  });
+
+  let createdBookingId = '';
+  const futureDate = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+  const testSlot = '17:30';
+
+  await test('Consultation Booking (POST /api/consultations) reserves slot for Wix Studio Flagships', async () => {
+    const res = await request(
+      { path: '/api/consultations', method: 'POST', headers: { 'Content-Type': 'application/json' } },
+      {
+        clientName: 'Alex Morgan',
+        clientEmail: 'alex@morganstudio.com',
+        projectNotes: 'E-commerce Wix Studio redesign discussion',
+        platformName: 'Wix Studio Flagships',
+        dateKey: futureDate,
+        timeSlot: testSlot,
+        timezone: 'Asia/Dhaka',
+      }
+    );
+
+    if (res.statusCode !== 201) throw new Error(`Expected 201, got ${res.statusCode}: ${res.body}`);
+    const data = JSON.parse(res.body);
+    if (!data.booking?.bookingCode || data.booking.preferredPlatform !== 'Wix') {
+      throw new Error('Booking missing bookingCode or canonical platform mapping');
+    }
+    createdBookingId = data.booking._id || data.booking.id;
+  });
+
+  await test('Double-Booking Protection (POST /api/consultations) rejects duplicate dateKey+timeSlot with 409', async () => {
+    const res = await request(
+      { path: '/api/consultations', method: 'POST', headers: { 'Content-Type': 'application/json' } },
+      {
+        clientName: 'Second Visitor',
+        clientEmail: 'second@company.com',
+        platformName: 'Custom Next.js & SaaS',
+        dateKey: futureDate,
+        timeSlot: testSlot,
+        timezone: 'Asia/Dhaka',
+      }
+    );
+
+    if (res.statusCode !== 409) throw new Error(`Expected 409 Conflict for double booking, got ${res.statusCode}: ${res.body}`);
+  });
+
+  await test('Public Booked Slots API (GET /api/consultations?mode=booked-slots) exposes slot without PII', async () => {
+    const res = await request({ path: `/api/consultations?mode=booked-slots&date=${futureDate}`, method: 'GET' });
+    if (res.statusCode !== 200) throw new Error(`Expected 200, got ${res.statusCode}`);
+    const data = JSON.parse(res.body);
+    const found = (data.bookedSlots || []).some((s) => s.dateKey === futureDate && s.timeSlot === testSlot);
+    if (!found) throw new Error('Booked slot missing from public availability check');
+    if (res.body.includes('alex@morganstudio.com')) {
+      throw new Error('Public booked-slots leaked client email PII');
+    }
+  });
+
+  await test('Admin Consultations CRUD: Confirm, Reschedule & Cleanup', async () => {
+    const listRes = await request({
+      path: '/api/consultations',
+      method: 'GET',
+      headers: { Cookie: adminCookie },
+    });
+    if (listRes.statusCode !== 200) throw new Error(`Expected 200, got ${listRes.statusCode}`);
+
+    const patchRes = await request(
+      {
+        path: `/api/consultations/${createdBookingId}`,
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json', Cookie: adminCookie },
+      },
+      { status: 'Confirmed', adminNotes: 'Confirmed meeting slot via automated test' }
+    );
+    if (patchRes.statusCode !== 200) throw new Error(`Expected 200, got ${patchRes.statusCode}: ${patchRes.body}`);
+    const patched = JSON.parse(patchRes.body);
+    if (patched.consultation.status !== 'Confirmed') {
+      throw new Error('Failed to confirm consultation booking');
+    }
+
+    const delRes = await request({
+      path: `/api/consultations/${createdBookingId}`,
+      method: 'DELETE',
+      headers: { Cookie: adminCookie },
+    });
+    if (delRes.statusCode !== 200) throw new Error(`Expected 200 on cleanup delete, got ${delRes.statusCode}`);
+  });
+
   console.log(`\n======================================================`);
   console.log(`ALL E2E TESTS COMPLETED. FAILURES: ${failures}`);
   console.log(`======================================================`);

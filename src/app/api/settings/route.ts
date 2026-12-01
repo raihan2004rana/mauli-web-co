@@ -2,12 +2,30 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getCollection } from '@/lib/db';
 import { getAdminSession } from '@/lib/auth';
 import { ensureDbSeeded } from '@/lib/seed';
+import { INITIAL_SETTINGS } from '@/lib/seed-data';
 
 export async function GET() {
   await ensureDbSeeded();
   const col = await getCollection('settings');
   const record = await col.findOne({ key: 'main_settings' });
-  return NextResponse.json({ success: true, settings: record?.value || {} });
+  const stored = record?.value || {};
+  const mergedSettings = {
+    ...INITIAL_SETTINGS,
+    ...stored,
+    consultantProfile: {
+      ...INITIAL_SETTINGS.consultantProfile,
+      ...(stored.consultantProfile || {}),
+    },
+    socials: {
+      ...INITIAL_SETTINGS.socials,
+      ...(stored.socials || {}),
+    },
+    seo: {
+      ...INITIAL_SETTINGS.seo,
+      ...(stored.seo || {}),
+    },
+  };
+  return NextResponse.json({ success: true, settings: mergedSettings });
 }
 
 export async function PUT(req: NextRequest) {

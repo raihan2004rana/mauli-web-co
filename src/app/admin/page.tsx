@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { Project, Inquiry } from '@/lib/types';
+import { Project, Inquiry, ConsultationBooking } from '@/lib/types';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import {
@@ -17,19 +17,22 @@ import {
   DollarSign,
   TrendingUp,
   AlertTriangle,
+  CalendarClock,
 } from 'lucide-react';
 
 export default function AdminOverviewPage() {
   const [projects, setProjects] = useState<Project[]>([]);
   const [inquiries, setInquiries] = useState<Inquiry[]>([]);
+  const [consultations, setConsultations] = useState<ConsultationBooking[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     async function fetchStats() {
       try {
-        const [projRes, inqRes] = await Promise.all([
+        const [projRes, inqRes, consRes] = await Promise.all([
           fetch('/api/portfolio?status=all&admin=true'),
           fetch('/api/inquiries'),
+          fetch('/api/consultations'),
         ]);
 
         if (projRes.ok) {
@@ -39,6 +42,10 @@ export default function AdminOverviewPage() {
         if (inqRes.ok) {
           const iData = await inqRes.json();
           setInquiries(iData.inquiries || []);
+        }
+        if (consRes.ok) {
+          const cData = await consRes.json();
+          setConsultations(cData.consultations || []);
         }
       } catch (err) {
         console.error('Failed to load admin stats:', err);
@@ -52,6 +59,9 @@ export default function AdminOverviewPage() {
   const totalInquiries = inquiries.length;
   const newInquiries = inquiries.filter((i) => i.status === 'New').length;
   const wonInquiries = inquiries.filter((i) => i.status === 'Won').length;
+
+  const activeConsultations = consultations.filter((c) => c.status !== 'Cancelled').length;
+  const pendingConsultations = consultations.filter((c) => c.status === 'Pending').length;
 
   const totalProjects = projects.length;
   const publishedProjects = projects.filter((p) => p.status === 'published').length;
@@ -75,7 +85,11 @@ export default function AdminOverviewPage() {
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
+          <Button href="/admin/consultations" variant="outline" size="md">
+            <CalendarClock className="w-4 h-4 mr-2 text-[#0000FF]" />
+            <span>Consultations ({activeConsultations})</span>
+          </Button>
           <Button href="/admin/portfolio/new" variant="primary" size="md">
             <PlusCircle className="w-4 h-4 mr-2" />
             <span>Add New Project</span>
@@ -102,7 +116,7 @@ export default function AdminOverviewPage() {
       )}
 
       {/* Metrics Row */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
         
         {/* Total Inquiries */}
         <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex items-start justify-between">
@@ -122,6 +136,25 @@ export default function AdminOverviewPage() {
             <Inbox className="w-5 h-5" />
           </div>
         </div>
+
+        {/* Consultation Bookings */}
+        <Link href="/admin/consultations" className="bg-white p-6 rounded-2xl border border-slate-200 hover:border-[#0000FF]/40 shadow-sm flex items-start justify-between transition-colors">
+          <div>
+            <span className="text-xs font-bold uppercase tracking-wider text-slate-400">Consultations</span>
+            <div className="flex items-baseline gap-2 mt-2">
+              <span className="font-heading font-black text-3xl text-navy">{activeConsultations}</span>
+              {pendingConsultations > 0 && (
+                <span className="text-xs font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">
+                  {pendingConsultations} Pending
+                </span>
+              )}
+            </div>
+            <p className="text-xs text-slate-500 mt-1">Manage scheduled strategy calls</p>
+          </div>
+          <div className="w-10 h-10 rounded-xl bg-blue-50 text-[#0000FF] flex items-center justify-center">
+            <CalendarClock className="w-5 h-5" />
+          </div>
+        </Link>
 
         {/* Won Clients */}
         <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex items-start justify-between">
