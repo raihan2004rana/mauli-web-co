@@ -212,16 +212,67 @@ export default function AdminSettingsPage() {
             </div>
           </div>
 
-          <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
-              Office Locations &amp; International Operations Description
-            </label>
-            <input
-              type="text"
-              value={settings.officeLocation}
-              onChange={(e) => setSettings({ ...settings, officeLocation: e.target.value })}
-              className="w-full h-10 px-3 rounded-lg border border-slate-200 text-sm text-navy"
-            />
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
+                Office Locations &amp; International Operations Description
+              </label>
+              <input
+                type="text"
+                value={settings.officeLocation}
+                onChange={(e) => setSettings({ ...settings, officeLocation: e.target.value })}
+                className="w-full h-10 px-3 rounded-lg border border-slate-200 text-sm text-navy"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
+                Working Hours
+              </label>
+              <input
+                type="text"
+                value={settings.workingHours || ''}
+                onChange={(e) => setSettings({ ...settings, workingHours: e.target.value })}
+                placeholder="Mon - Fri: 9:00 AM - 6:00 PM EST"
+                className="w-full h-10 px-3 rounded-lg border border-slate-200 text-sm text-navy"
+              />
+            </div>
+          </div>
+
+          {/* Direct Channels & Social Links */}
+          <div className="pt-3 border-t border-slate-100 space-y-3">
+            <span className="text-xs font-bold uppercase tracking-wider text-slate-500 block">
+              Direct Channels &amp; Social Profiles (Synced to Homepage Bento Grid)
+            </span>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              {(
+                [
+                  { key: 'twitter', label: 'Twitter / X URL' },
+                  { key: 'instagram', label: 'Instagram URL' },
+                  { key: 'linkedin', label: 'LinkedIn URL' },
+                  { key: 'github', label: 'GitHub URL' },
+                  { key: 'dribbble', label: 'Dribbble URL' },
+                ] as const
+              ).map(({ key, label }) => (
+                <div key={key}>
+                  <label className="block text-[10px] font-bold uppercase text-slate-500 mb-1">
+                    {label}
+                  </label>
+                  <input
+                    type="url"
+                    value={settings.socials?.[key] || ''}
+                    onChange={(e) =>
+                      setSettings({
+                        ...settings,
+                        socials: { ...(settings.socials || {}), [key]: e.target.value },
+                      })
+                    }
+                    placeholder="https://..."
+                    className="w-full h-9 px-3 rounded-lg border border-slate-200 text-xs text-navy"
+                  />
+                </div>
+              ))}
+            </div>
           </div>
         </div>
 

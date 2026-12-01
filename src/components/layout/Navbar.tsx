@@ -5,10 +5,12 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { ArrowUpRight, Menu, X, ShoppingBag } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { INITIAL_SITE_CONTENT, ChromeContentConfig } from '@/lib/site-content';
 
 export const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [chrome, setChrome] = useState<ChromeContentConfig>(INITIAL_SITE_CONTENT.chrome);
   const pathname = usePathname();
 
   useEffect(() => {
@@ -18,6 +20,17 @@ export const Navbar = () => {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  useEffect(() => {
+    fetch('/api/site-content')
+      .then((res) => res.json())
+      .then((data) => {
+        if (data?.content?.chrome) {
+          setChrome(data.content.chrome);
+        }
+      })
+      .catch(() => {});
+  }, [pathname]);
 
   useEffect(() => {
     setIsOpen(false);
@@ -88,7 +101,7 @@ export const Navbar = () => {
                 className="inline-flex items-center gap-2 text-xs font-bold px-4 py-2.5 rounded-full bg-[#FFFFFF] text-deepBlack border border-[#E8E1D5] hover:bg-[#F5F0E8] transition-colors shadow-sm"
               >
                 <ShoppingBag className="w-3.5 h-3.5 text-royalBlue" />
-                <span>Marketplace</span>
+                <span>{chrome.navMarketplaceText}</span>
               </Link>
 
               {/* Prominent Let's Talk CTA */}
@@ -96,7 +109,7 @@ export const Navbar = () => {
                 href="/contact"
                 className="btn-yellow px-5 py-2.5 text-xs font-extrabold uppercase tracking-wider group"
               >
-                <span>Let&apos;s Talk</span>
+                <span>{chrome.navCtaText}</span>
                 <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
               </Link>
             </div>
@@ -107,7 +120,7 @@ export const Navbar = () => {
                 href="/contact"
                 className="btn-yellow px-3.5 py-1.5 text-xs font-extrabold uppercase"
               >
-                Let&apos;s Talk
+                {chrome.navCtaText}
               </Link>
               <button
                 type="button"

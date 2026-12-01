@@ -4,6 +4,8 @@ import { getAdminSession } from '@/lib/auth';
 import { ensureDbSeeded } from '@/lib/seed';
 import { INITIAL_SETTINGS } from '@/lib/seed-data';
 
+export const dynamic = 'force-dynamic';
+
 export async function GET() {
   await ensureDbSeeded();
   const col = await getCollection('settings');

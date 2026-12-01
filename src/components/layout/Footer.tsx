@@ -1,13 +1,36 @@
 'use client';
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion } from 'framer-motion';
 import { ArrowUpRight, ArrowUp } from 'lucide-react';
+import { INITIAL_SITE_CONTENT, ChromeContentConfig } from '@/lib/site-content';
 
 export const Footer = () => {
   const pathname = usePathname();
+  const [chrome, setChrome] = useState<ChromeContentConfig>(INITIAL_SITE_CONTENT.chrome);
+  const [contactEmail, setContactEmail] = useState('contact@mauliweb.co');
+  const [agencyName, setAgencyName] = useState('MAULI WEB CO.');
+
+  useEffect(() => {
+    Promise.all([
+      fetch('/api/site-content').then((r) => r.json()).catch(() => null),
+      fetch('/api/settings').then((r) => r.json()).catch(() => null),
+    ]).then(([contentData, settingsData]) => {
+      if (contentData?.content?.chrome) {
+        setChrome(contentData.content.chrome);
+      }
+      if (settingsData?.settings) {
+        if (settingsData.settings.contactEmail) {
+          setContactEmail(settingsData.settings.contactEmail);
+        }
+        if (settingsData.settings.agencyName) {
+          setAgencyName(settingsData.settings.agencyName);
+        }
+      }
+    });
+  }, [pathname]);
 
   // Exclude admin dashboard and home welcoming grid
   if (pathname?.startsWith('/admin') || pathname === '/') {
@@ -39,7 +62,7 @@ export const Footer = () => {
               </div>
             </Link>
             <p className="text-[#555555] text-sm leading-relaxed">
-              We design and engineer high-performance digital experiences across Custom Next.js, Wix Studio, and Squarespace for visionary businesses worldwide.
+              {chrome.footerDescription}
             </p>
           </div>
 
@@ -48,7 +71,7 @@ export const Footer = () => {
               href="/contact"
               className="px-7 py-3.5 rounded-full bg-[#FFFF00] hover:bg-[#E6E600] text-[#151515] text-xs font-heading font-black uppercase tracking-wider transition-all shadow-md flex items-center gap-2"
             >
-              <span>Let&apos;s Talk</span>
+              <span>{chrome.navCtaText}</span>
               <ArrowUpRight className="w-4 h-4" />
             </Link>
             <Link
@@ -63,7 +86,6 @@ export const Footer = () => {
         {/* Middle Navigation Grid */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-xs">
           
-          {/* Col 1: Platform Capabilities */}
           <div className="space-y-4">
             <span className="text-[11px] uppercase font-mono tracking-widest text-[#8C8C8C] block font-bold">
               Platforms
@@ -92,7 +114,6 @@ export const Footer = () => {
             </ul>
           </div>
 
-          {/* Col 2: Studio */}
           <div className="space-y-4">
             <span className="text-[11px] uppercase font-mono tracking-widest text-[#8C8C8C] block font-bold">
               Agency
@@ -121,26 +142,29 @@ export const Footer = () => {
             </ul>
           </div>
 
-          {/* Col 3: Direct Inquiries */}
           <div className="space-y-4">
             <span className="text-[11px] uppercase font-mono tracking-widest text-[#8C8C8C] block font-bold">
               Direct Contact
             </span>
             <div className="space-y-1.5 text-[#555555]">
-              <p className="font-bold text-[#151515] text-sm font-mono">hello@mauliweb.co</p>
-              <p className="text-[#8C8C8C] text-xs font-mono">Response &lt; 24h &bull; Worldwide</p>
+              <a
+                href={`mailto:${contactEmail}`}
+                className="font-bold text-[#151515] text-sm font-mono hover:underline block"
+              >
+                {contactEmail}
+              </a>
+              <p className="text-[#8C8C8C] text-xs font-mono">{chrome.footerResponseNote}</p>
             </div>
           </div>
 
-          {/* Col 4: Trust Policy */}
           <div className="space-y-4">
             <span className="text-[11px] uppercase font-mono tracking-widest text-[#8C8C8C] block font-bold">
               Standards
             </span>
             <ul className="space-y-2 text-[#555555] text-xs">
-              <li className="font-medium">&bull; 100% Code &amp; IP Transfer</li>
-              <li className="font-medium">&bull; Sub-Second Performance</li>
-              <li className="font-medium">&bull; Zero Vendor Lock-in</li>
+              {chrome.footerStandards.map((std, i) => (
+                <li key={i} className="font-medium">&bull; {std}</li>
+              ))}
             </ul>
           </div>
 
@@ -149,7 +173,7 @@ export const Footer = () => {
         {/* Bottom Colophon Bar */}
         <div className="pt-8 border-t border-[#EAE6DF] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#8C8C8C] font-mono">
           <div className="flex flex-wrap items-center gap-6">
-            <span>&copy; {new Date().getFullYear()} MAULI WEB CO. All rights reserved.</span>
+            <span>&copy; {new Date().getFullYear()} {agencyName} All rights reserved.</span>
             <Link href="/privacy" className="hover:text-[#151515] transition-colors">Privacy</Link>
             <Link href="/terms" className="hover:text-[#151515] transition-colors">Terms</Link>
           </div>
@@ -167,7 +191,7 @@ export const Footer = () => {
 
       </div>
 
-      {/* Edge-to-Edge Continuous Smooth Scrolling Marquee for MAULI WEB CO. */}
+      {/* Edge-to-Edge Continuous Smooth Scrolling Marquee */}
       <div className="w-full pt-10 sm:pt-14 pb-2 border-t border-[#EAE6DF] overflow-hidden select-none bg-white">
         <div className="flex whitespace-nowrap">
           <motion.div
@@ -182,7 +206,7 @@ export const Footer = () => {
             {[...Array(6)].map((_, i) => (
               <div key={i} className="flex items-center gap-8 sm:gap-14">
                 <span className="text-6xl sm:text-8xl md:text-9xl lg:text-[130px] font-heading font-black text-[#151515] tracking-tighter uppercase leading-none">
-                  MAULI WEB CO.
+                  {chrome.footerMarqueeText}
                 </span>
                 <span className="w-3.5 h-3.5 sm:w-5 sm:h-5 rounded-full bg-[#FFFF00] shrink-0" />
               </div>

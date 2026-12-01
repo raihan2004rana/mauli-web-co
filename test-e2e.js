@@ -618,6 +618,58 @@ async function runTests() {
     if (delRes.statusCode !== 200) throw new Error(`Expected 200 on cleanup delete, got ${delRes.statusCode}`);
   });
 
+  // 21. Full Frontend CMS (SiteContent) & Testimonials CMS CRUD
+  await test('Frontend CMS API (GET /api/site-content) returns Bento, Platforms, About & Chrome configs', async () => {
+    const res = await request({ path: '/api/site-content', method: 'GET' });
+    if (res.statusCode !== 200) throw new Error(`Expected 200, got ${res.statusCode}`);
+    const data = JSON.parse(res.body);
+    if (!data.content?.bento?.brandTitle || !data.content?.platforms?.wix || !data.content?.about?.heroTitle) {
+      throw new Error('Site content missing required CMS blocks');
+    }
+  });
+
+  await test('Testimonials CMS CRUD: Public Read, Admin Create, Update & Cleanup', async () => {
+    const pubRes = await request({ path: '/api/testimonials', method: 'GET' });
+    if (pubRes.statusCode !== 200) throw new Error(`Expected 200, got ${pubRes.statusCode}`);
+
+    const createRes = await request(
+      {
+        path: '/api/testimonials',
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Cookie: adminCookie },
+      },
+      {
+        clientName: 'E2E Reviewer',
+        clientRole: 'CTO',
+        companyName: 'Test Labs',
+        platformUsed: 'Custom',
+        quote: 'Seamless dashboard control and sub-second page speeds.',
+        verified: true,
+        isPublished: true,
+      }
+    );
+    if (createRes.statusCode !== 201) throw new Error(`Expected 201, got ${createRes.statusCode}: ${createRes.body}`);
+    const created = JSON.parse(createRes.body).testimonial;
+    const tid = created._id || created.id;
+
+    const patchRes = await request(
+      {
+        path: `/api/testimonials/${tid}`,
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json', Cookie: adminCookie },
+      },
+      { clientRole: 'VP Engineering' }
+    );
+    if (patchRes.statusCode !== 200) throw new Error(`Expected 200 on patch, got ${patchRes.statusCode}`);
+
+    const delRes = await request({
+      path: `/api/testimonials/${tid}`,
+      method: 'DELETE',
+      headers: { Cookie: adminCookie },
+    });
+    if (delRes.statusCode !== 200) throw new Error(`Expected 200 on delete, got ${delRes.statusCode}`);
+  });
+
   console.log(`\n======================================================`);
   console.log(`ALL E2E TESTS COMPLETED. FAILURES: ${failures}`);
   console.log(`======================================================`);

@@ -2,37 +2,44 @@
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { Project, Inquiry, ConsultationBooking } from '@/lib/types';
+import { Project, Inquiry, ConsultationBooking, Order, Testimonial } from '@/lib/types';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import {
   Inbox,
   FolderKanban,
   CheckCircle2,
-  Clock,
   Sparkles,
   ArrowUpRight,
   PlusCircle,
-  HelpCircle,
   DollarSign,
-  TrendingUp,
   AlertTriangle,
   CalendarClock,
+  SlidersHorizontal,
+  MessageSquareQuote,
+  ShoppingBag,
+  Settings,
+  Ticket,
+  Briefcase,
 } from 'lucide-react';
 
 export default function AdminOverviewPage() {
   const [projects, setProjects] = useState<Project[]>([]);
   const [inquiries, setInquiries] = useState<Inquiry[]>([]);
   const [consultations, setConsultations] = useState<ConsultationBooking[]>([]);
+  const [orders, setOrders] = useState<Order[]>([]);
+  const [testimonials, setTestimonials] = useState<Testimonial[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     async function fetchStats() {
       try {
-        const [projRes, inqRes, consRes] = await Promise.all([
+        const [projRes, inqRes, consRes, ordRes, testRes] = await Promise.all([
           fetch('/api/portfolio?status=all&admin=true'),
           fetch('/api/inquiries'),
           fetch('/api/consultations'),
+          fetch('/api/orders'),
+          fetch('/api/testimonials?admin=true'),
         ]);
 
         if (projRes.ok) {
@@ -46,6 +53,14 @@ export default function AdminOverviewPage() {
         if (consRes.ok) {
           const cData = await consRes.json();
           setConsultations(cData.consultations || []);
+        }
+        if (ordRes.ok) {
+          const oData = await ordRes.json();
+          setOrders(oData.orders || []);
+        }
+        if (testRes.ok) {
+          const tData = await testRes.json();
+          setTestimonials(tData.testimonials || []);
         }
       } catch (err) {
         console.error('Failed to load admin stats:', err);
@@ -62,6 +77,13 @@ export default function AdminOverviewPage() {
 
   const activeConsultations = consultations.filter((c) => c.status !== 'Cancelled').length;
   const pendingConsultations = consultations.filter((c) => c.status === 'Pending').length;
+
+  const totalRevenue = orders
+    .filter((o) => o.paymentStatus === 'Completed')
+    .reduce((sum, o) => sum + (o.totalAmount || 0), 0);
+  const activeOrders = orders.filter(
+    (o) => o.orderStatus !== 'Completed' && o.orderStatus !== 'Cancelled'
+  ).length;
 
   const totalProjects = projects.length;
   const publishedProjects = projects.filter((p) => p.status === 'published').length;
@@ -86,17 +108,17 @@ export default function AdminOverviewPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
+          <Button href="/admin/content" variant="primary" size="md">
+            <SlidersHorizontal className="w-4 h-4 mr-2" />
+            <span>Edit Frontend CMS</span>
+          </Button>
           <Button href="/admin/consultations" variant="outline" size="md">
             <CalendarClock className="w-4 h-4 mr-2 text-[#0000FF]" />
             <span>Consultations ({activeConsultations})</span>
           </Button>
-          <Button href="/admin/portfolio/new" variant="primary" size="md">
+          <Button href="/admin/portfolio/new" variant="outline" size="md">
             <PlusCircle className="w-4 h-4 mr-2" />
-            <span>Add New Project</span>
-          </Button>
-          <Button href="/admin/inquiries" variant="outline" size="md">
-            <Inbox className="w-4 h-4 mr-2" />
-            <span>Review Leads</span>
+            <span>Add Project</span>
           </Button>
         </div>
       </div>
@@ -191,20 +213,62 @@ export default function AdminOverviewPage() {
         {/* Draft Concepts */}
         <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex items-start justify-between">
           <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-slate-400">Draft Concepts</span>
+            <span className="text-xs font-bold uppercase tracking-wider text-slate-400">Orders &amp; Revenue</span>
             <div className="flex items-baseline gap-2 mt-2">
-              <span className="font-heading font-black text-3xl text-navy">{draftProjects}</span>
-              <span className="text-xs font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">
-                Drafts
+              <span className="font-heading font-black text-3xl text-navy">${totalRevenue.toLocaleString()}</span>
+              <span className="text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">
+                {activeOrders} Active
               </span>
             </div>
-            <p className="text-xs text-slate-500 mt-1">Pending publication/review</p>
+            <p className="text-xs text-slate-500 mt-1">{testimonials.length} testimonials &bull; {draftProjects} draft works</p>
           </div>
           <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
-            <Sparkles className="w-5 h-5" />
+            <DollarSign className="w-5 h-5" />
           </div>
         </div>
 
+      </div>
+
+      {/* Full Website Control Launchpad */}
+      <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+        <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+          <div>
+            <h2 className="font-heading font-black text-lg text-navy">
+              Complete Website Control Launchpad
+            </h2>
+            <p className="text-xs text-slate-500">
+              Jump straight to any section to update live frontend copy, showcase works, services, or host profile.
+            </p>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3 text-xs">
+          {[
+            { label: 'Frontend CMS', sub: 'Home, Hubs & About', href: '/admin/content', icon: SlidersHorizontal },
+            { label: 'Testimonials', sub: `${testimonials.length} Entries`, href: '/admin/testimonials', icon: MessageSquareQuote },
+            { label: 'Orders', sub: `${orders.length} Total`, href: '/admin/orders', icon: ShoppingBag },
+            { label: 'Consultations', sub: `${activeConsultations} Booked`, href: '/admin/consultations', icon: CalendarClock },
+            { label: 'Leads CRM', sub: `${totalInquiries} Inquiries`, href: '/admin/inquiries', icon: Inbox },
+            { label: 'Services Store', sub: 'Packages & Add-ons', href: '/admin/services', icon: Briefcase },
+            { label: 'Coupons & Price', sub: 'Promos & Tiers', href: '/admin/pricing', icon: Ticket },
+            { label: 'Host & Settings', sub: 'Meet, Slots & SEO', href: '/admin/settings', icon: Settings },
+          ].map((tile) => {
+            const TileIcon = tile.icon;
+            return (
+              <Link
+                key={tile.href}
+                href={tile.href}
+                className="p-3.5 rounded-xl bg-lightBg hover:bg-[#0000FF] text-navy hover:text-white border border-slate-200 hover:border-[#0000FF] transition-all group space-y-1.5"
+              >
+                <TileIcon className="w-4 h-4 text-[#0000FF] group-hover:text-[#CCFF00] transition-colors" />
+                <strong className="block font-bold leading-tight">{tile.label}</strong>
+                <span className="text-[10px] text-slate-500 group-hover:text-blue-100 block">
+                  {tile.sub}
+                </span>
+              </Link>
+            );
+          })}
+        </div>
       </div>
 
       {/* Platform Distribution & Recent Leads */}

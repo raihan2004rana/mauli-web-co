@@ -2,19 +2,31 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
+import { AboutMetricCardItem, INITIAL_SITE_CONTENT } from '@/lib/site-content';
 
-export function MetricCardsAnimated() {
+interface MetricCardsAnimatedProps {
+  metrics?: AboutMetricCardItem[];
+}
+
+export function MetricCardsAnimated({
+  metrics = INITIAL_SITE_CONTENT.about.metrics,
+}: MetricCardsAnimatedProps) {
+  const m0 = metrics[0] || INITIAL_SITE_CONTENT.about.metrics[0];
+  const m1 = metrics[1] || INITIAL_SITE_CONTENT.about.metrics[1];
+  const m2 = metrics[2] || INITIAL_SITE_CONTENT.about.metrics[2];
+  const m3 = metrics[3] || INITIAL_SITE_CONTENT.about.metrics[3];
+
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
       
-      {/* Card 1: +300 Projects with Continuously Spinning 3D Top */}
+      {/* Card 1: Projects */}
       <div className="p-6 rounded-3xl bg-[#F8F9FA] border border-[#E9EBEF] relative overflow-hidden flex flex-col justify-between min-h-[160px] shadow-xs hover:shadow-md transition-shadow group">
         <div className="space-y-1 z-10">
           <span className="font-heading font-black text-4xl sm:text-5xl text-[#151515] tracking-tight block">
-            +300
+            {m0.value}
           </span>
           <p className="text-xs text-[#666666] leading-relaxed max-w-[150px]">
-            We have successfully completed a total of 300+ projects
+            {m0.description}
           </p>
         </div>
 
@@ -54,14 +66,14 @@ export function MetricCardsAnimated() {
         </div>
       </div>
 
-      {/* Card 2: 100K Reviews with Continuously Bobbing/Breathing 3D Helix */}
+      {/* Card 2: Reviews */}
       <div className="p-6 rounded-3xl bg-[#F8F9FA] border border-[#E9EBEF] relative overflow-hidden flex flex-col justify-between min-h-[160px] shadow-xs hover:shadow-md transition-shadow group">
         <div className="space-y-1 z-10">
           <span className="font-heading font-black text-4xl sm:text-5xl text-[#151515] tracking-tight block">
-            100K
+            {m1.value}
           </span>
           <p className="text-xs text-[#666666] leading-relaxed max-w-[160px]">
-            We&apos;ve gathered dozens of reviews from the clients and + 100k reviews from their users
+            {m1.description}
           </p>
         </div>
 
@@ -96,14 +108,14 @@ export function MetricCardsAnimated() {
         </div>
       </div>
 
-      {/* Card 3: +10 Years with Continuously Ticking & Floating Desk Clock */}
+      {/* Card 3: Years */}
       <div className="p-6 rounded-3xl bg-[#F8F9FA] border border-[#E9EBEF] relative overflow-hidden flex flex-col justify-between min-h-[160px] shadow-xs hover:shadow-md transition-shadow group">
         <div className="space-y-1 z-10">
           <span className="font-heading font-black text-4xl sm:text-5xl text-[#151515] tracking-tight block">
-            +10
+            {m2.value}
           </span>
           <p className="text-xs text-[#666666] leading-relaxed max-w-[150px]">
-            Years of experience
+            {m2.description}
           </p>
         </div>
 
@@ -163,14 +175,14 @@ export function MetricCardsAnimated() {
         </div>
       </div>
 
-      {/* Card 4: +280 Global Team with Continuously Bouncing 3D Tennis Ball */}
+      {/* Card 4: Global Team */}
       <div className="p-6 rounded-3xl bg-[#F8F9FA] border border-[#E9EBEF] relative overflow-hidden flex flex-col justify-between min-h-[160px] shadow-xs hover:shadow-md transition-shadow group">
         <div className="space-y-1 z-10">
           <span className="font-heading font-black text-4xl sm:text-5xl text-[#151515] tracking-tight block">
-            +280
+            {m3.value}
           </span>
           <p className="text-xs text-[#666666] leading-relaxed max-w-[150px]">
-            Team members all over the world
+            {m3.description}
           </p>
         </div>
 

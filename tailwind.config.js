@@ -73,6 +73,17 @@ module.exports = {
           light: '#34D399',
           subtle: '#ECFDF5',
         },
+        navy: {
+          DEFAULT: '#0F172A',
+          dark: '#020617',
+          light: '#1E293B',
+        },
+        sky: {
+          DEFAULT: '#38BDF8',
+          light: '#7DD3FC',
+        },
+        lightBg: '#F8FAFC',
+        surfaceBorder: '#E2E8F0',
       },
       fontFamily: {
         serif: ['"Instrument Serif"', 'Georgia', 'serif'],
@@ -92,6 +103,10 @@ module.exports = {
         'clean-hover': '0 16px 36px -4px rgba(21, 21, 21, 0.12), 0 0 0 1px rgba(21, 21, 21, 0.12)',
         'yellow-glow': '0 10px 30px -5px rgba(255, 255, 0, 0.4)',
         'blue-glow': '0 10px 30px -5px rgba(0, 0, 255, 0.35)',
+        'glow-royal': '0 10px 25px -5px rgba(0, 0, 255, 0.3)',
+        'card': '0 2px 12px rgba(15, 23, 42, 0.04)',
+        'premium': '0 12px 32px -8px rgba(15, 23, 42, 0.08)',
+        'premium-hover': '0 20px 44px -10px rgba(15, 23, 42, 0.14)',
         'black-card': '0 20px 45px -10px rgba(0, 0, 0, 0.5)',
       },
       borderRadius: {
