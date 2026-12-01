@@ -69,88 +69,149 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
     { limit: 2 }
   );
 
+  // Platform-tuned subtle luminous hero accent
+  const heroBgTint =
+    service.platform === 'Wix'
+      ? 'from-[#CCFF00]/22 via-white to-[#FAF9F6]'
+      : service.platform === 'Squarespace'
+      ? 'from-[#FFFF00]/25 via-white to-[#FAF9F6]'
+      : 'from-[#0000FF]/10 via-white to-[#FAF9F6]';
+
+  const heroOrbColor =
+    service.platform === 'Wix'
+      ? 'rgba(204, 255, 0, 0.35)'
+      : service.platform === 'Squarespace'
+      ? 'rgba(255, 255, 0, 0.35)'
+      : 'rgba(0, 0, 255, 0.14)';
+
   return (
-    <div className="pt-32 pb-24 bg-[#FAF9F6] min-h-screen text-[#151515]">
+    <div className="pt-28 pb-24 bg-[#FAF9F6] min-h-screen text-[#151515]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         
-        {/* Navigation Breadcrumb */}
-        <div>
-          <Link
-            href="/services"
-            className="inline-flex items-center gap-2 text-xs font-bold text-[#666666] hover:text-[#151515] transition-colors"
+        {/* Clean Framed Service Hero Presentation */}
+        <div className={`relative rounded-[32px] sm:rounded-[40px] border border-[#E8E1D5] bg-gradient-to-br ${heroBgTint} p-6 sm:p-10 lg:p-12 overflow-hidden shadow-clean-card`}>
+          {/* Architectural Dot Matrix Background */}
+          <div
+            className="absolute inset-0 pointer-events-none"
+            style={{
+              backgroundImage: 'radial-gradient(rgba(21, 21, 21, 0.08) 1.15px, transparent 1.15px)',
+              backgroundSize: '24px 24px',
+              maskImage: 'radial-gradient(ellipse 80% 75% at 75% 30%, black 20%, transparent 95%)',
+              WebkitMaskImage: 'radial-gradient(ellipse 80% 75% at 75% 30%, black 20%, transparent 95%)',
+            }}
+          />
+
+          {/* Soft Luminous Accent Glow */}
+          <div
+            className="absolute -top-28 -right-24 w-[420px] h-[420px] rounded-full blur-[110px] pointer-events-none"
+            style={{ background: heroOrbColor }}
+          />
+
+          {/* Subtle Concentric Orbital Arc */}
+          <svg
+            className="absolute -bottom-24 -right-20 w-[440px] h-[440px] opacity-35 pointer-events-none"
+            viewBox="0 0 440 440"
+            fill="none"
           >
-            <ArrowLeft className="w-4 h-4" />
-            <span>Back to Services Marketplace</span>
-          </Link>
-        </div>
+            <circle cx="240" cy="240" r="110" stroke="rgba(21,21,21,0.12)" strokeWidth="1" strokeDasharray="4 6" />
+            <circle cx="240" cy="240" r="175" stroke="rgba(21,21,21,0.09)" strokeWidth="1" />
+          </svg>
 
-        {/* Hero Service Presentation */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          
-          {/* Left: Service Overview & Highlights */}
-          <div className="lg:col-span-7 space-y-6">
-            <div className="flex flex-wrap items-center gap-2.5">
-              <Badge platform={service.platform} size="md" />
-              <span className="text-xs font-bold uppercase tracking-wider text-[#666666] bg-white px-3 py-1 rounded-full border border-[#E8E1D5]">
-                {service.category}
-              </span>
-              {service.salePrice && service.salePrice < service.regularPrice && (
-                <span className="text-xs font-bold text-[#151515] bg-[#FFFF00] px-2.5 py-1 rounded-full">
-                  {service.discountPercentage}% Discount Active
-                </span>
-              )}
-            </div>
-
-            <h1 className="font-heading font-black text-3xl sm:text-5xl text-[#151515] tracking-tight leading-[1.1]">
-              {service.name}
-            </h1>
-
-            <p className="text-base sm:text-lg text-[#525252] leading-relaxed font-normal">
-              {service.shortDescription}
-            </p>
-
-            <div className="grid grid-cols-3 gap-4 p-5 rounded-2xl bg-white border border-[#E8E1D5] shadow-sm text-xs">
-              <div>
-                <span className="text-[#8C8C8C] block font-bold uppercase tracking-wider text-[10px]">Turnaround</span>
-                <span className="font-bold text-[#151515] text-sm mt-0.5 block">{service.deliveryTime}</span>
-              </div>
-              <div>
-                <span className="text-[#8C8C8C] block font-bold uppercase tracking-wider text-[10px]">Revisions</span>
-                <span className="font-bold text-[#151515] text-sm mt-0.5 block">{service.revisions}</span>
-              </div>
-              <div>
-                <span className="text-[#8C8C8C] block font-bold uppercase tracking-wider text-[10px]">Starting At</span>
-                <span className="font-heading font-black text-[#151515] text-base mt-0.5 block">
-                  ${(service.salePrice || service.regularPrice).toLocaleString()} USD
-                </span>
-              </div>
-            </div>
-
-            <div className="pt-2">
-              <a
-                href="#purchase-flow"
-                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#FFFF00] hover:bg-[#E6E600] text-[#151515] font-bold text-sm shadow-sm transition-all"
+          <div className="relative z-10 space-y-8">
+            {/* Navigation Breadcrumb */}
+            <div className="flex items-center justify-between border-b border-black/[0.07] pb-4">
+              <Link
+                href="/services"
+                className="inline-flex items-center gap-2 text-xs font-bold text-[#555555] hover:text-[#151515] transition-colors"
               >
-                <span>Select Package & Purchase</span>
-                <ArrowRight className="w-4 h-4" />
-              </a>
+                <ArrowLeft className="w-4 h-4" />
+                <span>Back to Services Marketplace</span>
+              </Link>
+              <span className="hidden sm:inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-widest text-[#666666]">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                Fixed-Scope Architecture
+              </span>
+            </div>
+
+            {/* Hero Content Grid */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+              
+              {/* Left: Service Overview & Highlights */}
+              <div className="lg:col-span-7 space-y-6">
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <Badge platform={service.platform} size="md" />
+                  <span className="text-xs font-bold uppercase tracking-wider text-[#555555] bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full border border-[#E8E1D5]">
+                    {service.category}
+                  </span>
+                  {service.salePrice && service.salePrice < service.regularPrice && (
+                    <span className="text-xs font-bold text-[#151515] bg-[#FFFF00] px-3 py-1 rounded-full shadow-xs">
+                      {service.discountPercentage}% Discount Active
+                    </span>
+                  )}
+                </div>
+
+                <h1 className="font-heading font-black text-3xl sm:text-5xl text-[#151515] tracking-tight leading-[1.08]">
+                  {service.name}
+                </h1>
+
+                <p className="text-base sm:text-lg text-[#454545] leading-relaxed font-normal">
+                  {service.shortDescription}
+                </p>
+
+                <div className="grid grid-cols-3 gap-3 sm:gap-4 p-4 sm:p-5 rounded-2xl bg-white/90 backdrop-blur-md border border-[#E8E1D5] shadow-sm text-xs">
+                  <div>
+                    <span className="text-[#8C8C8C] block font-bold uppercase tracking-wider text-[10px]">Turnaround</span>
+                    <span className="font-bold text-[#151515] text-sm mt-0.5 block">{service.deliveryTime}</span>
+                  </div>
+                  <div>
+                    <span className="text-[#8C8C8C] block font-bold uppercase tracking-wider text-[10px]">Revisions</span>
+                    <span className="font-bold text-[#151515] text-sm mt-0.5 block">{service.revisions}</span>
+                  </div>
+                  <div>
+                    <span className="text-[#8C8C8C] block font-bold uppercase tracking-wider text-[10px]">Starting At</span>
+                    <span className="font-heading font-black text-[#151515] text-base mt-0.5 block">
+                      ${(service.salePrice || service.regularPrice).toLocaleString()} USD
+                    </span>
+                  </div>
+                </div>
+
+                <div className="pt-1 flex flex-wrap items-center gap-3">
+                  <a
+                    href="#purchase-flow"
+                    className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#FFFF00] hover:bg-[#E6E600] text-[#151515] font-bold text-sm shadow-sm transition-all"
+                  >
+                    <span>Select Package & Purchase</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </a>
+                </div>
+              </div>
+
+              {/* Right: Framed Studio Preview */}
+              <div className="lg:col-span-5 relative">
+                <div className="rounded-[28px] bg-white p-2.5 border border-black/[0.08] shadow-xl">
+                  <div className="flex items-center justify-between px-3 pb-2.5 pt-1 text-[10px] font-mono text-[#777777]">
+                    <div className="flex items-center gap-1.5">
+                      <span className="w-2 h-2 rounded-full bg-rose-400" />
+                      <span className="w-2 h-2 rounded-full bg-amber-400" />
+                      <span className="w-2 h-2 rounded-full bg-emerald-400" />
+                    </div>
+                    <span>{service.platform} Showcase</span>
+                  </div>
+                  <div className="relative aspect-[16/11] rounded-2xl overflow-hidden bg-[#F5F0E8]">
+                    <Image
+                      src={service.thumbnail}
+                      alt={service.name}
+                      fill
+                      priority
+                      className="object-cover"
+                      sizes="(max-width: 1024px) 100vw, 40vw"
+                    />
+                  </div>
+                </div>
+              </div>
+
             </div>
           </div>
-
-          {/* Right: Large Visual Preview */}
-          <div className="lg:col-span-5 relative">
-            <div className="relative aspect-[16/11] rounded-3xl overflow-hidden border border-[#E8E1D5] shadow-clean-card bg-[#F5F0E8]">
-              <Image
-                src={service.thumbnail}
-                alt={service.name}
-                fill
-                priority
-                className="object-cover"
-                sizes="(max-width: 1024px) 100vw, 40vw"
-              />
-            </div>
-          </div>
-
         </div>
 
         {/* Complete Description & Deliverables Breakdown */}

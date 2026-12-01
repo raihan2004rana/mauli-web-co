@@ -59,7 +59,22 @@ export default async function ServicesPage({
     <div className="pt-28 pb-24 bg-[#FAF8F5] min-h-screen text-[#0D0D0D]">
       
       {/* Marketplace Header Hero */}
-      <section className="py-16 sm:py-20 relative overflow-hidden mb-12">
+      <section className="py-16 sm:py-20 relative overflow-hidden mb-12 border-b border-[#E8E4DA]">
+        {/* Architectural Dot Matrix & Luminous Halo */}
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            backgroundImage: 'radial-gradient(rgba(21, 21, 21, 0.09) 1.2px, transparent 1.2px)',
+            backgroundSize: '26px 26px',
+            maskImage: 'radial-gradient(ellipse 75% 75% at 50% 45%, black 25%, transparent 95%)',
+            WebkitMaskImage: 'radial-gradient(ellipse 75% 75% at 50% 45%, black 25%, transparent 95%)',
+          }}
+        />
+        <div
+          className="absolute -top-24 left-1/2 -translate-x-1/2 w-[620px] h-[340px] rounded-full blur-[130px] pointer-events-none"
+          style={{ background: 'rgba(204, 255, 0, 0.25)' }}
+        />
+
         <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 relative z-10 text-center max-w-4xl space-y-6">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFFFFF] border border-[#E8E4DA] text-[#0D0D0D] text-xs font-mono uppercase tracking-widest shadow-sm">
             <ShoppingBag className="w-3.5 h-3.5 text-[#0D0D0D]" />

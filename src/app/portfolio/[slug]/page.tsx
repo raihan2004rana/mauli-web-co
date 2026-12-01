@@ -6,6 +6,7 @@ import { Metadata } from 'next';
 import { getCollection } from '@/lib/db';
 import { ensureDbSeeded } from '@/lib/seed';
 import { Project } from '@/lib/types';
+import { PlatformHeroBackground } from '@/components/platform/PlatformHeroVisual';
 import {
   ArrowLeft,
   ArrowRight,
@@ -122,11 +123,11 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
   return (
     <div className={`pt-36 pb-32 ${theme.bg} ${theme.textColor} min-h-screen relative overflow-hidden transition-colors duration-500`}>
       
-      {/* Background Architectural Ambient Glow */}
-      <div className={`absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[550px] blur-[160px] opacity-35 pointer-events-none rounded-full ${theme.glowBg}`} />
-
-      {/* Background Subtle Blueprint Grid */}
-      <div className={`absolute inset-0 bg-subtle-grid ${theme.isLight ? 'opacity-10 invert' : 'opacity-15'} pointer-events-none`} />
+      {/* Clean Architectural Hero Background */}
+      <PlatformHeroBackground
+        platformId={isWix ? 'wix' : isSquarespace ? 'squarespace' : 'custom'}
+        isLight={theme.isLight}
+      />
 
       <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 relative z-10 space-y-16">
         

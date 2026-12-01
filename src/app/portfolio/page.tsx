@@ -145,6 +145,9 @@ export default function PortfolioPage() {
                 key={project._id || project.id || project.slug}
                 title={project.title}
                 category={project.category}
+                description={project.shortDescription}
+                metrics={project.projectDuration ? `${project.industry} • ${project.projectDuration}` : project.industry}
+                technologies={project.technologies}
                 image={project.coverImage}
                 link={`/portfolio/${project.slug}`}
                 platform={project.platform}

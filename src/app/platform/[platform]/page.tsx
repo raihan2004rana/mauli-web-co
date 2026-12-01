@@ -20,6 +20,7 @@ import {
   Calendar
 } from 'lucide-react';
 import { PlatformScheduleCalendar } from '@/components/platform/PlatformScheduleCalendar';
+import { PlatformHeroBackground, PlatformHeroVisual } from '@/components/platform/PlatformHeroVisual';
 import { ProjectPillCard } from '@/components/portfolio/ProjectPillCard';
 
 interface PlatformPageProps {
@@ -508,22 +509,16 @@ export default function DedicatedPlatformPage({ params }: PlatformPageProps) {
   return (
     <div className={`min-h-screen ${platform.themeBg} ${isLight ? 'text-[#151515]' : platform.textColor} pt-32 pb-32 relative overflow-hidden transition-colors duration-500`}>
       
-      {/* Background Architectural Ambient Glow */}
-      <div 
-        className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[500px] blur-[150px] opacity-40 pointer-events-none rounded-full"
-        style={{ backgroundColor: isLight ? (platform.id === 'wix' ? '#D9FF33' : '#FFEE00') : (platform.id === 'custom' ? '#0000FF' : platform.themeColor) }}
-      />
-      
-      {/* Subtle blueprint grid overlay */}
-      <div className={`absolute inset-0 bg-subtle-grid ${isLight ? 'opacity-10 invert' : 'opacity-15'} pointer-events-none`} />
+      {/* Clean Architectural Hero Background (Dot Matrix, Luminous Highlights & Concentric Rings) */}
+      <PlatformHeroBackground platformId={platform.id} isLight={isLight} />
 
       <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 relative z-10 space-y-20">
         
         {/* Navigation Breadcrumb */}
-        <div className={`flex items-center justify-between border-b ${isLight ? 'border-black/10' : 'border-white/10'} pb-6`}>
+        <div className={`flex items-center justify-between border-b ${isLight ? 'border-black/10' : 'border-white/15'} pb-6`}>
           <Link
             href="/"
-            className={`inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider ${isLight ? 'text-black/70 hover:text-black' : 'text-white/70 hover:text-white'} transition-colors`}
+            className={`inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider ${isLight ? 'text-black/75 hover:text-black' : 'text-white/75 hover:text-white'} transition-colors`}
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Return to Agency Dashboard</span>
@@ -531,35 +526,65 @@ export default function DedicatedPlatformPage({ params }: PlatformPageProps) {
 
           <div className="flex items-center gap-2 text-xs font-mono">
             <span className="w-2 h-2 rounded-full" style={{ backgroundColor: isLight ? '#151515' : platform.themeColor }} />
-            <span className={isLight ? 'text-black/60' : 'text-white/60'}>Dedicated Platform Universe</span>
+            <span className={isLight ? 'text-black/65' : 'text-white/70'}>Dedicated Platform Universe</span>
           </div>
         </div>
 
-        {/* Hero Section Immersed in Platform Color */}
-        <div className="max-w-4xl space-y-6">
-          <div className={`inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full ${isLight ? 'bg-black/10 border-black/15 text-[#151515]' : 'bg-white/10 border-white/15 text-white'} backdrop-blur-sm`}>
-            <Icon className="w-4 h-4" style={{ color: isLight ? '#151515' : platform.themeColor }} />
-            <span className="text-xs font-mono uppercase tracking-wider font-bold">
-              {platform.badge}
-            </span>
+        {/* Clean 12-Column Asymmetric Hero Stage */}
+        <div className="space-y-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            {/* Left Copy & CTA Column */}
+            <div className="lg:col-span-7 space-y-6">
+              <div className={`inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full ${isLight ? 'bg-white/70 border border-black/10 text-[#151515] shadow-xs' : 'bg-white/10 border border-white/20 text-white'} backdrop-blur-md`}>
+                <Icon className="w-4 h-4" style={{ color: isLight ? '#151515' : platform.themeColor }} />
+                <span className="text-xs font-mono uppercase tracking-wider font-bold">
+                  {platform.badge}
+                </span>
+              </div>
+
+              <h1 className={`text-4xl sm:text-5xl lg:text-6xl xl:text-[64px] font-heading font-black tracking-tight leading-[1.04] ${isLight ? 'text-[#151515]' : 'text-white'}`}>
+                {platform.headline}
+              </h1>
+
+              <p className={`text-base sm:text-lg font-normal leading-relaxed max-w-2xl ${isLight ? 'text-black/80' : 'text-white/85'}`}>
+                {platform.subheadline}
+              </p>
+
+              {/* Quick CTA Anchors */}
+              <div className="flex flex-wrap items-center gap-4 pt-2">
+                <a
+                  href="#platform-schedule"
+                  className={`px-8 py-4 rounded-full text-xs font-heading font-black uppercase tracking-wider transition-all shadow-xl ${platform.buttonClass}`}
+                >
+                  <span>Schedule {platform.name} Call &rarr;</span>
+                </a>
+                <a
+                  href="#platform-pricing"
+                  className={`px-6 py-4 rounded-full text-xs font-mono uppercase tracking-wider ${isLight ? 'bg-white/75 hover:bg-white text-[#151515] border border-black/10 shadow-xs' : 'bg-white/10 hover:bg-white/20 text-white border border-white/20'} backdrop-blur-md transition-colors`}
+                >
+                  <span>Review Pricing Packages</span>
+                </a>
+              </div>
+            </div>
+
+            {/* Right Architectural Blueprint Visual Card */}
+            <div className="lg:col-span-5">
+              <PlatformHeroVisual
+                platformId={platform.id}
+                platformName={platform.name}
+                isLight={isLight}
+              />
+            </div>
           </div>
 
-          <h1 className={`text-4xl sm:text-6xl lg:text-7xl font-heading font-black tracking-tight leading-[1.05] ${isLight ? 'text-[#151515]' : 'text-white'}`}>
-            {platform.headline}
-          </h1>
-
-          <p className={`text-base sm:text-xl font-normal leading-relaxed max-w-2xl ${isLight ? 'text-black/80' : 'text-white/80'}`}>
-            {platform.subheadline}
-          </p>
-
           {/* Quick Platform Metrics Grid */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 pt-2">
             {platform.specs.map((s, idx) => (
               <div 
                 key={idx} 
-                className={`p-4 rounded-2xl border backdrop-blur-md ${isLight ? 'bg-black/5 border-black/10' : platform.cardBg}`}
+                className={`p-4 sm:p-5 rounded-2xl border backdrop-blur-md transition-transform hover:-translate-y-0.5 ${isLight ? 'bg-white/65 border-black/10 shadow-xs' : platform.cardBg}`}
               >
-                <span className={`text-[10px] font-mono uppercase tracking-wider block ${isLight ? 'text-black/60' : 'text-white/60'}`}>
+                <span className={`text-[10px] font-mono uppercase tracking-wider block ${isLight ? 'text-black/60' : 'text-white/65'}`}>
                   {s.label}
                 </span>
                 <strong className={`text-sm sm:text-base font-bold block mt-1 ${isLight ? 'text-[#151515]' : 'text-white'}`}>
@@ -567,22 +592,6 @@ export default function DedicatedPlatformPage({ params }: PlatformPageProps) {
                 </strong>
               </div>
             ))}
-          </div>
-
-          {/* Quick CTA Anchors */}
-          <div className="flex flex-wrap items-center gap-4 pt-2">
-            <a
-              href="#platform-schedule"
-              className={`px-8 py-3.5 rounded-full text-xs font-heading font-black uppercase tracking-wider transition-all shadow-xl ${platform.buttonClass}`}
-            >
-              <span>Schedule {platform.name} Call &rarr;</span>
-            </a>
-            <a
-              href="#platform-pricing"
-              className={`px-6 py-3.5 rounded-full text-xs font-mono uppercase tracking-wider ${isLight ? 'bg-black/10 hover:bg-black/20 text-[#151515] border border-black/15' : 'bg-white/10 hover:bg-white/20 text-white border border-white/15'} transition-colors`}
-            >
-              <span>Review Pricing Packages</span>
-            </a>
           </div>
         </div>
 
@@ -608,6 +617,9 @@ export default function DedicatedPlatformPage({ params }: PlatformPageProps) {
                 key={idx}
                 title={proj.title}
                 category={proj.category}
+                description={proj.shortDesc}
+                metrics={proj.metrics}
+                technologies={proj.technologies}
                 image={proj.image}
                 link={proj.link}
                 platform={platform.name}
